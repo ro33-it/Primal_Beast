@@ -862,7 +862,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.2",
+	VERSION = "v1.1.3",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -876,13 +876,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Добавлена включаемая функция «Сбивать TP в тумане» в настройках Авто-сбива: отслеживает старт телепорта врага в тумане войны по частицам и последней позиции и сбивает через Rock Throw или Onslaught",
+			"Автообновление перенесено в правую колонку под Нейтральные предметы, а клавиши Побега и Фарма возвращены в группу Настройки побега",
 		},
 		en = {
-			"Added toggleable 'Interrupt TP in Fog' setting in Auto Interrupt: tracks enemy teleport starts in Fog of War via TP particles or last seen position and interrupts with Rock Throw or Onslaught",
+			"Moved Auto Update under Neutral Items in the right column and returned Escape and Wave Clear keybinds to Escape Settings",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.3",
+			ru = {
+				"Автообновление перенесено в правую колонку под Нейтральные предметы, а клавиши Побега и Фарма возвращены в группу Настройки побега",
+			},
+			en = {
+				"Moved Auto Update under Neutral Items in the right column and returned Escape and Wave Clear keybinds to Escape Settings",
+			},
+		},
 		{
 			ver = "v1.1.2",
 			ru = {
@@ -1294,9 +1303,9 @@ do
 	local p_main = tab:Create("Main Settings")
 	local g_combo = p_main:Create("pbp_group_combo", Enum.GroupSide.Left)
 	local g_escape = p_main:Create("pbp_group_escape", Enum.GroupSide.Left)
-	local g_upd = p_main:Create("pbp_group_update", Enum.GroupSide.Left)
 	local g_items = p_main:Create("pbp_group_items", Enum.GroupSide.Right)
 	local g_neutrals = p_main:Create("pbp_group_neutrals", Enum.GroupSide.Right)
+	local g_upd = p_main:Create("pbp_group_update", Enum.GroupSide.Right)
 
 	ui.enable = g_combo:Switch("pbp_enable", true, "\u{f011}")
 	ui.enable:ToolTip("pbp_enable_tip")
@@ -1349,14 +1358,6 @@ do
 	ui.onslaught_key:ToolTip("pbp_onslaught_key_tip")
 	ui.onslaught_key:Properties(L("pbp_bind_onslaught"))
 
-	ui.escape_key = g_combo:Bind("pbp_escape_key", Enum.ButtonCode.KEY_NONE, "\u{f70c}")
-	ui.escape_key:ToolTip("pbp_escape_key_tip")
-	ui.escape_key:Properties(L("pbp_bind_escape"))
-
-	ui.wave_clear_key = g_combo:Bind("pbp_wave_clear_key", Enum.ButtonCode.KEY_NONE, K.SPELLS.trample.icon)
-	ui.wave_clear_key:ToolTip("pbp_wave_clear_key_tip")
-	ui.wave_clear_key:Properties(L("pbp_bind_wave_clear"))
-
 	ui.combo_abilities = g_combo:MultiSelect("pbp_combo_abilities", {
 		{ K.SPELLS.onslaught.menu, K.SPELLS.onslaught.icon, true },
 		{ K.SPELLS.trample.menu, K.SPELLS.trample.icon, true },
@@ -1367,7 +1368,15 @@ do
 	ui.combo_abilities:Icon("\u{f0d0}")
 	ui.combo_abilities:ToolTip("pbp_combo_abilities_tip")
 
-	-- Escape Settings Group (Left side beneath keybinds)
+	-- Escape & Wave Clear Settings Group (Left bottom)
+	ui.escape_key = g_escape:Bind("pbp_escape_key", Enum.ButtonCode.KEY_NONE, "\u{f70c}")
+	ui.escape_key:ToolTip("pbp_escape_key_tip")
+	ui.escape_key:Properties(L("pbp_bind_escape"))
+
+	ui.wave_clear_key = g_escape:Bind("pbp_wave_clear_key", Enum.ButtonCode.KEY_NONE, K.SPELLS.trample.icon)
+	ui.wave_clear_key:ToolTip("pbp_wave_clear_key_tip")
+	ui.wave_clear_key:Properties(L("pbp_bind_wave_clear"))
+
 	ui.escape_dir = g_escape:Combo("pbp_escape_dir", { "pbp_dir_fountain", "pbp_dir_cursor", "pbp_dir_away" }, 0)
 	ui.escape_dir:Icon("\u{f124}")
 	ui.escape_dir:ToolTip("pbp_escape_dir_tip")
