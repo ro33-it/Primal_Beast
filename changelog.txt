@@ -1,3 +1,9 @@
+[v1.1.1]
+ru:
+- Убраны лишние предметы из Авто-сбива (Atos, Gleipnir, Harpoon, Orchid) — оставлены только реально сбивающие TP и ченнелинги (Rock Throw, Onslaught, Pulverize, Hex, Abyssal Blade, Eul / Wind Waker)
+en:
+- Removed non-interrupting items from Auto Interrupt (Atos, Gleipnir, Harpoon, Orchid), keeping only real TP and channel interrupts (Rock Throw, Onslaught, Pulverize, Hex, Abyssal Blade, Eul / Wind Waker)
+
 [v1.1.0]
 ru:
 - Переработана клавиша абуза Trample: плавная касательная орбита без дёрганых разворотов, умное сближение до цели и пре-прожим Phase Boots / Uproar

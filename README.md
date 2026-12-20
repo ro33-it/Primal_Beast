@@ -1,6 +1,6 @@
 # Primal Beast Pro (Umbrella API v2.0)
 
-**Версия:** `v1.1.0`  
+**Версия:** `v1.1.1`  
 **Путь в меню:** `Heroes → Hero List → Primal Beast Pro`
 
 Самодостаточный скрипт на Primal Beast (`npc_dota_hero_primal_beast`) для Umbrella v2.0 с плавной орбитой Trample, умным Onslaught, Uproar + Аганим Break, защитой Pulverize, чейн-станом Shard Rock Throw и встроенным автообновлением с GitHub.
@@ -13,7 +13,7 @@
 * **Pre-Pulverize и Shard Rock Throw:** автоматический прожим **BKB**, **Blade Mail**, **Shiva's Guard**, **Uproar** и **Trample** до ульта, защита канала `Pulverize` и чейн-стан броском камня с упреждением.
 * **Полная синергия предметов:** **Blink / Overwhelming Blink**, **Harpoon**, **Hex**, **Abyssal Blade**, **Orchid / Bloodthorn**, **Lotus Orb**, **Nullifier**, **Refresher Orb**, учёт **Eternal Shroud** / **Kaya & Sange**, сбив Linken's Sphere, авто-стики и нейтральные сейвы.
 * **Побег и Фарм:** клавиша `Escape` (диспел + обычные и нейтральные предметы побега + Onslaught в безопасную сторону) и клавиша `Wave Clear` (фарм линий, леса и Рошана).
-* **Авто-киллстил и авто-сбив:** сбив TP и прерываемых заклинаний (`Rock Throw`, `Onslaught`, `Pulverize`, `Hex`, `Abyssal`, `Eul`, `Atos`, `Gleipnir`, `Harpoon`, `Orchid`) и добивание (`Rock Throw`, `Uproar` с Аганимом, `Pulverize`, `Onslaught`, `Shiva's Guard`, `Harpoon`) с точным расчётом урона и упреждением.
+* **Авто-киллстил и авто-сбив:** сбив TP и прерываемых заклинаний (`Rock Throw`, `Onslaught`, `Pulverize`, `Hex`, `Abyssal`, `Eul`) и добивание (`Rock Throw`, `Uproar` с Аганимом, `Pulverize`, `Onslaught`, `Shiva's Guard`, `Harpoon`) с точным расчётом урона и упреждением.
 * **Визуалы и HUD:** линия разгона Onslaught, радиус Trample, стаки Uproar, радиус Rock Throw, метка `УБИВАЮ`, кликабельные кнопки `ВКЛ/ВЫКЛ` на слотах инвентаря и автообновление с GitHub.
 
 ## Горячие клавиши

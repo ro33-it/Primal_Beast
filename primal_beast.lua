@@ -858,7 +858,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.0",
+	VERSION = "v1.1.1",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -872,19 +872,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Переработан абуз Trample и клавиша Trample: сближение при дальности, плавная орбита по касательной без дергания каждые 0.18с",
-			"Починена клавиша Побега (Escape): сначала прожимаются сейв/мобильные предметы и все защитные нейтралки, затем Onslaught",
-			"Починен Rock Throw в Авто-сбиве (учёт сплеша вблизи и остатка TP), добавлены Onslaught, Harpoon, Atos и Gleipnir в сбив",
-			"Улучшен Авто-киллстил (ранний расчёт времени полёта/разгона, Spell Amp для физ. спеллов, Uproar Scepter, Pulverize) + точная проверка врагов в Uproar/Аганиме + порядок настроек и очищенные описания",
+			"Убраны лишние предметы из Авто-сбива (Atos, Gleipnir, Harpoon, Orchid) — оставлены только реально сбивающие TP и ченнелинги (Rock Throw, Onslaught, Pulverize, Hex, Abyssal Blade, Eul / Wind Waker)",
 		},
 		en = {
-			"Reworked Trample Abuse & keybind: gap-closes smoothly when out of range and orbits tangentially without 0.18s jitter reversals",
-			"Fixed Escape key: activates defensive/mobility items and all defensive neutrals before Onslaught instead of skipping them",
-			"Fixed Rock Throw in Auto Interrupt (near-range splash + TP timer check) and added Onslaught, Harpoon, Atos, Gleipnir",
-			"Improved Auto Killsteal (predictive cast lead, physical spell amp, Uproar Scepter & Pulverize), strict Uproar/Aghanim target reachability, balanced Main Settings layout, and clean descriptions",
+			"Removed non-interrupting items from Auto Interrupt (Atos, Gleipnir, Harpoon, Orchid), keeping only real TP and channel interrupts (Rock Throw, Onslaught, Pulverize, Hex, Abyssal Blade, Eul / Wind Waker)",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.1",
+			ru = {
+				"Убраны лишние предметы из Авто-сбива (Atos, Gleipnir, Harpoon, Orchid) — оставлены только реально сбивающие TP и ченнелинги (Rock Throw, Onslaught, Pulverize, Hex, Abyssal Blade, Eul / Wind Waker)",
+			},
+			en = {
+				"Removed non-interrupting items from Auto Interrupt (Atos, Gleipnir, Harpoon, Orchid), keeping only real TP and channel interrupts (Rock Throw, Onslaught, Pulverize, Hex, Abyssal Blade, Eul / Wind Waker)",
+			},
+		},
 		{
 			ver = "v1.1.0",
 			ru = {
@@ -1553,10 +1556,6 @@ do
 		{ K.ITEMS.hex.menu, K.ITEMS.hex.icon, true },
 		{ K.ITEMS.abyssal.menu, K.ITEMS.abyssal.icon, true },
 		{ K.ITEMS.eul.menu, K.ITEMS.eul.icon, true },
-		{ K.ITEMS.atos.menu, K.ITEMS.atos.icon, true },
-		{ K.ITEMS.gleipnir.menu, K.ITEMS.gleipnir.icon, true },
-		{ K.ITEMS.harpoon.menu, K.ITEMS.harpoon.icon, true },
-		{ K.ITEMS.orchid.menu, K.ITEMS.orchid.icon, true },
 	}, true)
 	ui.interrupt_tools:Icon("\u{f0d0}")
 	ui.interrupt_tools:DragAllowed(true)
@@ -4875,33 +4874,6 @@ function H.run_auto_interrupt(me, now)
 						if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, id, sent_ent, target, tr_t.pos, now); return true end
 					end
 				end
-			elseif mname == K.ITEMS.atos.menu and target_is_tp and not tr_t.rooted and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
-				local ok, it = H.can_cast_action(me, "atos", false)
-				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.atos, "atos") + 15 then
-					local sent, sent_ent = H.cast_order(me, "atos", target, tr_t.pos, true)
-					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "atos", sent_ent, target, tr_t.pos, now); return true end
-				end
-			elseif mname == K.ITEMS.gleipnir.menu and target_is_tp and not tr_t.rooted and not tr_t.immune then
-				local ok, it = H.can_cast_action(me, "gleipnir", false)
-				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.gleipnir, "gleipnir") + 180 then
-					local sent, sent_ent, used_pos = H.cast_order(me, "gleipnir", nil, tr_t.pos, true)
-					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "gleipnir", sent_ent, target, used_pos, now); return true end
-				end
-			elseif mname == K.ITEMS.harpoon.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
-				local ok, it = H.can_cast_action(me, "harpoon", false)
-				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.harpoon, "harpoon") + 15 then
-					local sent, sent_ent = H.cast_order(me, "harpoon", target, tr_t.pos, true)
-					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "harpoon", sent_ent, target, tr_t.pos, now); return true end
-				end
-			elseif mname == K.ITEMS.orchid.menu and (not target_is_tp) and not tr_t.silenced and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
-				local id = H.can_cast_action(me, "bloodthorn", false) and "bloodthorn" or (H.can_cast_action(me, "orchid", false) and "orchid" or nil)
-				if id then
-					local it, def = H.get_action_entity(me, id)
-					if it and dist <= H.spell_cast_range(me, it, def, id) + 25 then
-						local sent, sent_ent = H.cast_order(me, id, target, tr_t.pos, true)
-						if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, id, sent_ent, target, tr_t.pos, now); return true end
-					end
-				end
 			end
 		end
 	end
@@ -7069,11 +7041,6 @@ function H.migrate_tools_110()
 	if ui.ks_tools then
 		pcall(ui.ks_tools.Set, ui.ks_tools, K.SPELLS.uproar.menu, true)
 		pcall(ui.ks_tools.Set, ui.ks_tools, K.SPELLS.pulverize.menu, true)
-	end
-	if ui.interrupt_tools then
-		pcall(ui.interrupt_tools.Set, ui.interrupt_tools, K.ITEMS.atos.menu, true)
-		pcall(ui.interrupt_tools.Set, ui.interrupt_tools, K.ITEMS.gleipnir.menu, true)
-		pcall(ui.interrupt_tools.Set, ui.interrupt_tools, K.ITEMS.harpoon.menu, true)
 	end
 	H.upd_kv_set("mig_pb_110", "1")
 end
