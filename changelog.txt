@@ -1,0 +1,15 @@
+[v1.0.0]
+ru:
+- Релиз Primal Beast Pro v1.0.0 для Umbrella v2.0 (Heroes -> Hero List -> Primal Beast Pro)
+- Абуз Trample (шаг 140u): адаптивная орбита и плотный зигзаг без срыва замахом автоатаки, авто Phase Boots, опц. Shiva и Wind Waker Air-Walk, связка Onslaught + Trample на скорости 1200 u/s
+- Умный Onslaught: предикт перехвата цели, авто-руление (70°/с в размахе, 50°/с в рывке) и мгновенный авто-выпуск primal_beast_onslaught_release при гарантированном попадании, сбиве или килле
+- Умный Uproar: авто-каст на 5 стаках, волны Aghanim's Scepter Break по героям с пассивками, сейв-броня при низком HP и авто-диспел с талантом 25-го уровня
+- Pre-Pulverize комбо: BKB / Blade Mail / Shiva / Uproar / Trample перед ультом, жёсткая блокировка сбива канала Pulverize и чейн-стан Shard Rock Throw (550-1800u) с упреждением
+- Полная синергия предметов (Blink/Overwhelming Blink, Harpoon, Hex, Abyssal, Orchid/Bloodthorn, Lotus, Eternal Shroud, Kaya & Sange, нейтралки), Escape, Фарм/Пуш (Wave Clear), Авто-киллстил/сбив, визуалы в мире, бейджи слотов и автообновление с GitHub (ro33-it/Primal_Beast)
+en:
+- Initial release of Primal Beast Pro v1.0.0 for Umbrella v2.0 (Heroes -> Hero List -> Primal Beast Pro)
+- Trample 140u step-distance abuse: adaptive orbit and tight zig-zag with attack-swing suppression, auto Phase Boots, optional Shiva & Wind Waker Air-Walk, and 1200 u/s Onslaught + Trample overlap
+- Smart Onslaught engine: intercept prediction, windup/charge auto-steering (70/50 deg/s), and instant automatic release (primal_beast_onslaught_release) on guaranteed hit, interrupt, or kill
+- Smart Uproar: 5-stack burst trigger, Aghanim's Scepter Break waves against passive-reliant heroes, survival armor threshold, and talent auto-dispel
+- Pre-Pulverize combo: BKB / Blade Mail / Shiva / Uproar / Trample pre-activation, strict Pulverize channel lockout, and Shard Rock Throw (550-1800u) predictive chain stun
+- Full item synergy (Blink/Overwhelming Blink, Harpoon, Hex, Abyssal, Orchid/Bloodthorn, Lotus, Eternal Shroud, Kaya & Sange, neutral saves), Escape, Wave Clear / Jungle Trample, Auto KS/Interrupt, world visuals, inventory badges, and GitHub auto-updater (ro33-it/Primal_Beast)
