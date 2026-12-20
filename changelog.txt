@@ -1,3 +1,9 @@
+[v1.1.5]
+ru:
+- Удалена лишняя клавиша абуза Trample из Main Settings (орбита и абуз Trample по-прежнему работают внутри основного комбо)
+en:
+- Removed redundant Trample Abuse keybind from Main Settings (Trample orbit and abuse remain active inside Full Combo)
+
 [v1.1.4]
 ru:
 - Убраны лишние нейтралки из предметов побега (Polliwog Charm, Seeds of Serenity, Ash Legion Shield, Metamorphic Mandible) — оставлены только реально помогающие уйти/засейвиться предметы

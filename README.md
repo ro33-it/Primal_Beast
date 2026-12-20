@@ -1,6 +1,6 @@
 # Primal Beast Pro (Umbrella API v2.0)
 
-**Версия:** `v1.1.4`  
+**Версия:** `v1.1.5`  
 **Путь в меню:** `Heroes → Hero List → Primal Beast Pro`
 
 Самодостаточный скрипт на Primal Beast (`npc_dota_hero_primal_beast`) для Umbrella v2.0 с плавной орбитой Trample, умным Onslaught, Uproar + Аганим Break, защитой Pulverize, чейн-станом Shard Rock Throw и встроенным автообновлением с GitHub.
@@ -20,7 +20,6 @@
 
 Настраиваются в **Main Settings** (`Heroes → Hero List → Primal Beast Pro`):
 * **Клавиша комбо** (по умолчанию `Mouse5`) — полное комбо (инициация, предметы, Trample, Pulverize, Rock Throw).
-* **Клавиша абуза Trample** — сближение, активация Trample и плавная орбита/зигзаг по цели.
 * **Клавиша прицела Onslaught** — разгон, авто-руление и авто-выпуск Onslaught в цель.
 * **Клавиша побега (Escape)** — диспел, предметы и нейтралки побега, отход на Onslaught / Blink.
 * **Клавиша фарма / пуша (Wave Clear)** — фарм волн, нейтралов и Рошана.

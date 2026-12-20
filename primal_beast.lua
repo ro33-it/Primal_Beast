@@ -384,9 +384,6 @@ local localization = qLocalization.new({
 		pbp_aoe_cluster = "Cluster AoE Aim",
 		pbp_aoe_cluster_tip = "Bias Onslaught, Rock Throw, and Blink toward grouped enemies.",
 
-		pbp_trample_key = "Trample Abuse Key",
-		pbp_trample_key_tip = "Hold to cast Trample and continuously circle/zig-zag the target for max damage.",
-		pbp_bind_trample = "Trample Abuse",
 		pbp_onslaught_key = "Onslaught Aim Key",
 		pbp_onslaught_key_tip = "Hold to cast, steer, and auto-release Onslaught at the target.",
 		pbp_bind_onslaught = "Onslaught Aim",
@@ -668,9 +665,6 @@ local localization = qLocalization.new({
 		pbp_aoe_cluster = "Смещение под кластер врагов",
 		pbp_aoe_cluster_tip = "Сдвигать точку Blink, Onslaught и Rock Throw, чтобы задеть больше врагов.",
 
-		pbp_trample_key = "Клавиша абуза Trample",
-		pbp_trample_key_tip = "Удерживайте для активации Trample и непрерывного кружения вокруг цели для макс. урона.",
-		pbp_bind_trample = "Абуз Trample",
 		pbp_onslaught_key = "Клавиша прицела Onslaught",
 		pbp_onslaught_key_tip = "Удерживайте для разгона, авто-руления и раннего выпуска Onslaught в цель.",
 		pbp_bind_onslaught = "Прицел Onslaught",
@@ -862,7 +856,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.4",
+	VERSION = "v1.1.5",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -876,13 +870,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Убраны лишние нейтралки из предметов побега (Polliwog Charm, Seeds of Serenity, Ash Legion Shield, Metamorphic Mandible) — оставлены только реально помогающие уйти/засейвиться предметы",
+			"Удалена лишняя клавиша абуза Trample из Main Settings (орбита и абуз Trample по-прежнему работают внутри основного комбо)",
 		},
 		en = {
-			"Removed unsuitable neutrals from Escape items (Polliwog Charm, Seeds of Serenity, Ash Legion Shield, Metamorphic Mandible), keeping only items that actually help escape",
+			"Removed redundant Trample Abuse keybind from Main Settings (Trample orbit and abuse remain active inside Full Combo)",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.5",
+			ru = {
+				"Удалена лишняя клавиша абуза Trample из Main Settings (орбита и абуз Trample по-прежнему работают внутри основного комбо)",
+			},
+			en = {
+				"Removed redundant Trample Abuse keybind from Main Settings (Trample orbit and abuse remain active inside Full Combo)",
+			},
+		},
 		{
 			ver = "v1.1.4",
 			ru = {
@@ -1358,10 +1361,6 @@ do
 	ui.aoe_cluster = g_combo_cfg:Switch("pbp_aoe_cluster", true, "\u{f0c0}")
 	ui.aoe_cluster:ToolTip("pbp_aoe_cluster_tip")
 
-	ui.trample_key = g_combo:Bind("pbp_trample_key", Enum.ButtonCode.KEY_NONE, K.SPELLS.trample.icon)
-	ui.trample_key:ToolTip("pbp_trample_key_tip")
-	ui.trample_key:Properties(L("pbp_bind_trample"))
-
 	ui.onslaught_key = g_combo:Bind("pbp_onslaught_key", Enum.ButtonCode.KEY_NONE, K.SPELLS.onslaught.icon)
 	ui.onslaught_key:ToolTip("pbp_onslaught_key_tip")
 	ui.onslaught_key:Properties(L("pbp_bind_onslaught"))
@@ -1695,7 +1694,6 @@ do
 		ui.combo_pre_blademail:Disabled(not on)
 		ui.combo_bkb_pierce_ult:Disabled(not on)
 		ui.aoe_cluster:Disabled(not on)
-		ui.trample_key:Disabled(not on)
 		ui.onslaught_key:Disabled(not on)
 		ui.combo_abilities:Disabled(not on)
 
@@ -3399,7 +3397,7 @@ function H.compute_trample_waypoint(me, mp, target_pos, trample_rad, now)
 	return wp
 end
 
-function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_windwaker, is_manual_key)
+function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_windwaker)
 	if H.is_pulverizing(me) then return false end
 	local ons_phase = H.get_onslaught_phase(me)
 	if ons_phase ~= nil then return false end
@@ -3415,10 +3413,6 @@ function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_wind
 	local d = H.dist2d(mp, tp)
 	local trampling = H.is_trampling(me)
 
-	if is_manual_key and target and d <= (tr_rad + 280) and ui.auto_uproar:Get() then
-		H.run_smart_uproar(me, now, false, true)
-	end
-
 	if allow_cast_trample and (not trampling) and target and d <= (tr_rad + 220) then
 		local ok_tr, ent_tr = H.can_cast_action(me, "trample", true)
 		if ok_tr and ent_tr then
@@ -3430,29 +3424,7 @@ function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_wind
 		end
 	end
 
-	if not trampling then
-		if is_manual_key then
-			if ui.trample_auto_phase:Get() and target and d <= 950 and (now - (state.trample_phase_at or 0)) >= 0.25 then
-				local ok_pb, pb = H.can_cast_action(me, "phase_boots", true)
-				if ok_pb and pb and H.cast_order(me, "phase_boots", nil, nil, true) then
-					state.trample_phase_at = now
-					return true
-				end
-			end
-			if (not target) or (d > tr_rad + 140) or ui.trample_no_attack:Get() then
-				if (now - (state.trample_last_move_at or 0)) >= 0.08 and H.queue_len() < 3 then
-					local dest = H.find_traversable_near(mp, tp, 200)
-					if dest then
-						NPC.MoveTo(me, dest, false, false, false, false, K.ORDER_ID, false)
-						state.trample_last_move_at = now
-						state.last_move_at = now
-					end
-				end
-				return true
-			end
-		end
-		return false
-	end
+	if not trampling then return false end
 
 	-- Pop speed & control boosters (Phase Boots / Shiva / optional Wind Waker Air-Walk)
 	H.try_trample_boosters(me, target, d, now, allow_windwaker)
@@ -6980,7 +6952,6 @@ function script.OnUpdate()
 
 	local input_blocked = Input.IsInputCaptured()
 	local combo_down = (not input_blocked) and ui.combo_key:IsDown()
-	local trample_down = (not input_blocked) and ui.trample_key:IsDown()
 	local onslaught_down = (not input_blocked) and ui.onslaught_key:IsDown()
 	local escape_down = (not input_blocked) and ui.escape_key:IsDown()
 	local wave_down = (not input_blocked) and ui.wave_clear_key:IsDown()
@@ -7035,19 +7006,7 @@ function script.OnUpdate()
 		return
 	end
 
-	-- 3. Dedicated Trample Orbit / Abuse key
-	if trample_down then
-		local target = H.select_target(me, true, now)
-		local tr = target and state.enemies[target] or nil
-		H.run_auto_wand_faerie(me, now)
-		if H.run_trample_orbit(me, target, tr, now, true, true, true) then
-			return
-		end
-		H.try_attack_or_move(me, target, tr, now)
-		return
-	end
-
-	-- 4. Wave Clear / Jungle Trample key
+	-- 3. Wave Clear / Jungle Trample key
 	if wave_down then
 		H.run_wave_clear(me, now)
 		return
