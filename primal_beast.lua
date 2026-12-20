@@ -872,7 +872,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.2.0",
+	VERSION = "v1.2.1",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -886,13 +886,30 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Добавлен блок «Контроль юнитов» в Additional Settings: автоматическая атака цели комбо иллюзиями (Manta / Illusion / Prism) и призываемыми юнитами (Book of the Dead), включая работу во время канала Pulverize и Onslaught",
+			"Исправлен обрыв старта Onslaught: увеличен таймер ожидания windup-модификатора и блокировка каста в анимации, чтобы Rock Throw или движение не сбивали разбег",
+			"Исправлены повторные приказы на Rock Throw и Pulverize при задержке сервера (добавлена проверка анимации каста и увеличено окно анти-дубля)",
+			"Убран спам повторных команд MoveTo в одну и ту же точку при рулении Onslaught (меньше флуда ордерами и сбросов фронта)",
 		},
 		en = {
-			"Added 'Units Controller' section in Additional Settings: automatically commands illusions (Manta / Illusion / Prism) and summons (Book of the Dead) to attack the combo target, including during Pulverize and Onslaught",
+			"Fixed early Onslaught startup cancellation: extended windup confirmation timeout and phase guard so Rock Throw or movement orders cannot interrupt charge start",
+			"Fixed duplicate Rock Throw and Pulverize orders under server latency by checking Ability.IsInAbilityPhase and extending per-ability re-order cooldowns",
+			"Eliminated redundant MoveTo order spam to identical coordinates while steering Onslaught",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.1",
+			ru = {
+				"Исправлен обрыв старта Onslaught: увеличен таймер ожидания windup-модификатора и блокировка каста в анимации, чтобы Rock Throw или движение не сбивали разбег",
+				"Исправлены повторные приказы на Rock Throw и Pulverize при задержке сервера (добавлена проверка анимации каста и увеличено окно анти-дубля)",
+				"Убран спам повторных команд MoveTo в одну и ту же точку при рулении Onslaught (меньше флуда ордерами и сбросов фронта)",
+			},
+			en = {
+				"Fixed early Onslaught startup cancellation: extended windup confirmation timeout and phase guard so Rock Throw or movement orders cannot interrupt charge start",
+				"Fixed duplicate Rock Throw and Pulverize orders under server latency by checking Ability.IsInAbilityPhase and extending per-ability re-order cooldowns",
+				"Eliminated redundant MoveTo order spam to identical coordinates while steering Onslaught",
+			},
+		},
 		{
 			ver = "v1.2.0",
 			ru = {
@@ -2031,6 +2048,7 @@ local state = {
 	onslaught_windup_at = 0,
 	onslaught_charge_at = 0,
 	onslaught_last_steer_at = 0,
+	onslaught_last_steer_pos = nil,
 	onslaught_last_release_at = 0,
 	onslaught_aim_pos = nil,
 	onslaught_pred_pos = nil,
@@ -2773,6 +2791,7 @@ function H.can_cast_action(me, id, allow_ignore_channel)
 		if (id == "onslaught") and H.is_rooted_or_leashed(me) then return false, ent, def end
 		if id ~= "release" and Ability.IsHidden(ent) then return false, ent, def end
 		if not Ability.IsActivated(ent) then return false, ent, def end
+		if id ~= "release" and Ability.IsInAbilityPhase and Ability.IsInAbilityPhase(ent) then return false, ent, def end
 		if id == "uproar" and H.get_uproar_stacks(me) <= 0 then return false, ent, def end
 		if Ability.GetCooldown(ent) > 0.05 then return false, ent, def end
 		if mana < Ability.GetManaCost(ent) then return false, ent, def end
@@ -2919,9 +2938,11 @@ function H.cast_order(me, id, target, pos, fast)
 	elseif def.target == "enemy" then
 		if not target or not Entity.IsEntity(target) then return false end
 		Ability.CastTarget(ent, target, false, false, ef, K.ORDER_ID)
-		state.item_cast_cd[ent] = now + 0.16
 		if id == "pulverize" then
 			state.pulverize_started_at = now
+			state.item_cast_cd[ent] = now + 0.55
+		else
+			state.item_cast_cd[ent] = now + 0.16
 		end
 		return true, ent, Entity.GetAbsOrigin(target)
 	elseif pos then
@@ -2966,7 +2987,9 @@ function H.cast_order(me, id, target, pos, fast)
 		if K.ITEMS[id] then
 			state.item_cast_cd[ent] = now + 0.16
 		elseif id == "onslaught" then
-			state.item_cast_cd[ent] = now + 0.25
+			state.item_cast_cd[ent] = now + 0.50
+		elseif id == "rock_throw" then
+			state.item_cast_cd[ent] = now + 0.55
 		end
 		if id == "blood_grenade" and target then
 			state.grenade_target_cd[target] = now + 1.4
@@ -2984,15 +3007,17 @@ function H.begin_pending_cast(me, id, ent, target, pos, now)
 	local cd = valid_ent and Ability.GetCooldown(ent) or 0
 	local cp = (valid_ent and Ability.GetCastPoint(ent)) or (K.SPELLS[id] and K.SPELLS[id].delay) or 0.05
 	local turn_t = 0
-	if pos and id ~= "onslaught" then
+	if pos then
 		turn_t = (NPC.GetTimeToFacePosition and NPC.GetTimeToFacePosition(me, pos)) or 0
 	end
 
 	local wait_cap
 	if id == "pulverize" then
-		wait_cap = math.min(0.55, cp + turn_t + H.ping() + 0.15)
+		wait_cap = math.min(0.60, cp + turn_t + H.ping() + 0.20)
 	elseif id == "onslaught" then
-		wait_cap = math.min(0.28, 0.14 + H.ping())
+		wait_cap = math.min(0.45, math.max(0.28, 0.25 + turn_t + H.ping() + 0.04))
+	elseif id == "rock_throw" then
+		wait_cap = math.min(0.55, cp + turn_t + H.ping() + 0.20)
 	else
 		wait_cap = math.min(0.40, math.max(0.14, cp + turn_t + H.ping() + 0.06))
 	end
@@ -3456,6 +3481,7 @@ function H.update_onslaught_tracker(me, now)
 		state.onslaught_windup_at = 0
 		state.onslaught_charge_at = 0
 		state.onslaught_pred_pos = nil
+		state.onslaught_last_steer_pos = nil
 	end
 
 	if H.is_trampling(me) then
@@ -3664,8 +3690,12 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		local aim_pt = esc_pos or H.get_fountain_pos(me)
 		if aim_pt and ui.onslaught_steer:Get() and (now - (state.onslaught_last_steer_at or 0)) >= 0.07 and H.queue_len() < 3 then
 			local steer = (phase == "charge") and H.extend2d(mp, aim_pt, 450, fwd) or aim_pt
-			NPC.MoveTo(me, steer, false, false, false, false, K.ORDER_ID, false)
-			state.onslaught_last_steer_at = now
+			local same_steer = state.onslaught_last_steer_pos and H.dist2d(steer, state.onslaught_last_steer_pos) < 35 and (now - (state.onslaught_last_steer_at or 0)) < 0.35
+			if not same_steer then
+				NPC.MoveTo(me, steer, false, false, false, false, K.ORDER_ID, false)
+				state.onslaught_last_steer_at = now
+				state.onslaught_last_steer_pos = H.copy_vec(steer)
+			end
 			state.onslaught_aim_pos = H.copy_vec(aim_pt)
 		end
 		if phase == "windup" then
@@ -3741,8 +3771,12 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 	-- Steer during windup (70 deg/s) and active charge (50 deg/s)
 	if pred and ui.onslaught_steer:Get() and (now - (state.onslaught_last_steer_at or 0)) >= 0.06 and H.queue_len() < 3 then
 		local steer_pt = (phase == "charge") and H.extend2d(mp, pred, 450, fwd) or pred
-		NPC.MoveTo(me, steer_pt, false, false, false, false, K.ORDER_ID, false)
-		state.onslaught_last_steer_at = now
+		local same_steer = state.onslaught_last_steer_pos and H.dist2d(steer_pt, state.onslaught_last_steer_pos) < 35 and (now - (state.onslaught_last_steer_at or 0)) < 0.35
+		if not same_steer then
+			NPC.MoveTo(me, steer_pt, false, false, false, false, K.ORDER_ID, false)
+			state.onslaught_last_steer_at = now
+			state.onslaught_last_steer_pos = H.copy_vec(steer_pt)
+		end
 		state.onslaught_aim_pos = H.copy_vec(pred)
 	end
 
@@ -6059,6 +6093,7 @@ function H.reset_state()
 	state.onslaught_windup_at = 0
 	state.onslaught_charge_at = 0
 	state.onslaught_last_steer_at = 0
+	state.onslaught_last_steer_pos = nil
 	state.onslaught_last_release_at = 0
 	state.onslaught_aim_pos = nil
 	state.onslaught_pred_pos = nil

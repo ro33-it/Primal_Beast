@@ -1,3 +1,13 @@
+[v1.2.1]
+ru:
+- Исправлен обрыв старта Onslaught: увеличен таймер ожидания windup-модификатора и блокировка каста в анимации, чтобы Rock Throw или движение не сбивали разбег
+- Исправлены повторные приказы на Rock Throw и Pulverize при задержке сервера (добавлена проверка анимации каста и увеличено окно анти-дубля)
+- Убран спам повторных команд MoveTo в одну и ту же точку при рулении Onslaught (меньше флуда ордерами и сбросов фронта)
+en:
+- Fixed early Onslaught startup cancellation: extended windup confirmation timeout and phase guard so Rock Throw or movement orders cannot interrupt charge start
+- Fixed duplicate Rock Throw and Pulverize orders under server latency by checking Ability.IsInAbilityPhase and extending per-ability re-order cooldowns
+- Eliminated redundant MoveTo order spam to identical coordinates while steering Onslaught
+
 [v1.2.0]
 ru:
 - Добавлен блок «Контроль юнитов» в Additional Settings: автоматическая атака цели комбо иллюзиями (Manta / Illusion / Prism) и призываемыми юнитами (Book of the Dead), включая работу во время канала Pulverize и Onslaught
