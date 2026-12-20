@@ -1,3 +1,9 @@
+[v1.1.8]
+ru:
+- BKB перед Pulverize теперь проверяет конкретные сбивающие способности и предметы врагов рядом (стан, хекс, циклон, подброс/нокбэк, страх, сон, изгнание + КД, мана, сайленс, мут и дальность каста) и не прожимается зря, если сбивать некому или всё на КД
+en:
+- Pre-Pulverize BKB now inspects nearby enemies' actual interrupt spells and items (stun, hex, cyclone, knockback/lift, fear, sleep, banish plus cooldown, mana, silence, mute, and cast range) and avoids wasting BKB when no ready interrupt is nearby
+
 [v1.1.7]
 ru:
 - BKB перед Pulverize теперь прожимается только при реальной угрозе сбива или фокуса (другой свободный враг рядом, порог врагов, низкое HP или активный каст цели) и не тратится впустую 1х1 без угрозы

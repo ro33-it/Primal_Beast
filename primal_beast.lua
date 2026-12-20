@@ -856,7 +856,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.7",
+	VERSION = "v1.1.8",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -870,13 +870,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"BKB перед Pulverize теперь прожимается только при реальной угрозе сбива или фокуса (другой свободный враг рядом, порог врагов, низкое HP или активный каст цели) и не тратится впустую 1х1 без угрозы",
+			"BKB перед Pulverize теперь сканирует реальные сбивающие скиллы и предметы врагов рядом (стан, хекс, циклон, подброс/нокбэк, страх, сон, изгнание + КД, мана, сайленс, мут и дистанция): без готового сбития у врагов BKB больше не тратится впустую",
 		},
 		en = {
-			"Pre-Pulverize BKB now triggers only on actual interrupt or focus threat (another free enemy nearby, enemy count threshold, low HP, or target mid-cast) instead of wasting BKB in safe 1v1s",
+			"Pre-Pulverize BKB now inspects nearby enemies' actual interrupt spells and items (stun, hex, cyclone, knockback/lift, fear, sleep, banish plus cooldown, mana, silence, mute, and cast range), avoiding wasted BKB when enemies have no ready interrupts",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.8",
+			ru = {
+				"BKB перед Pulverize теперь сканирует реальные сбивающие скиллы и предметы врагов рядом (стан, хекс, циклон, подброс/нокбэк, страх, сон, изгнание + КД, мана, сайленс, мут и дистанция): без готового сбития у врагов BKB больше не тратится впустую",
+			},
+			en = {
+				"Pre-Pulverize BKB now inspects nearby enemies' actual interrupt spells and items (stun, hex, cyclone, knockback/lift, fear, sleep, banish plus cooldown, mana, silence, mute, and cast range), avoiding wasted BKB when enemies have no ready interrupts",
+			},
+		},
 		{
 			ver = "v1.1.7",
 			ru = {
@@ -1272,6 +1281,123 @@ local K = {
 		veil = true,
 		gleipnir = true,
 		atos = true,
+	},
+
+	-- Items & spells on enemies that actually interrupt Pulverize and are blocked by BKB
+	INTERRUPT_THREAT_ITEMS = {
+		item_sheepstick = true,
+		item_cyclone = true,
+		item_wind_waker = true,
+		item_fallen_sky = true,
+	},
+	BKB_PIERCE_INTERRUPTS = {
+		bane_fiends_grip = true,
+		pudge_dismember = true,
+		pudge_meat_hook = true,
+		enigma_black_hole = true,
+		faceless_void_chronosphere = true,
+		magnataur_reverse_polarity = true,
+		beastmaster_primal_roar = true,
+		batrider_flaming_lasso = true,
+		axe_berserkers_call = true,
+		legion_commander_duel = true,
+		warlock_rain_of_chaos = true,
+		rattletrap_hookshot = true,
+		spirit_breaker_nether_strike = true,
+		primal_beast_pulverize = true,
+		tusk_walrus_punch = true,
+		phoenix_supernova = true,
+	},
+	INTERRUPT_THREAT_SPELLS = {
+		earthshaker_fissure = true,
+		earthshaker_enchant_totem = true,
+		earthshaker_echo_slam = true,
+		sven_storm_bolt = true,
+		tiny_avalanche = true,
+		tiny_toss = true,
+		sandking_burrowstrike = true,
+		storm_spirit_electric_vortex = true,
+		vengefulspirit_magic_missile = true,
+		vengefulspirit_nether_swap = true,
+		windrunner_shackleshot = true,
+		mirana_arrow = true,
+		morphling_adaptive_strike_agi = true,
+		puck_dream_coil = true,
+		zuus_lightning_bolt = true,
+		kunkka_torrent = true,
+		kunkka_x_marks_the_spot = true,
+		kunkka_ghostship = true,
+		lina_light_strike_array = true,
+		lion_impale = true,
+		lion_voodoo = true,
+		shadow_shaman_voodoo = true,
+		shadow_shaman_shackles = true,
+		slardar_slithereen_crush = true,
+		tidehunter_ravage = true,
+		tidehunter_arm_of_the_deep = true,
+		witch_doctor_paralyzing_cask = true,
+		enigma_malefice = true,
+		bane_nightmare = true,
+		sniper_concussive_grenade = true,
+		skeleton_king_hellfire_blast = true,
+		luna_lucent_beam = true,
+		dragon_knight_dragon_tail = true,
+		leshrac_split_earth = true,
+		dark_seer_vacuum = true,
+		huskar_inner_fire = true,
+		jakiro_ice_path = true,
+		batrider_flamebreak = true,
+		doom_bringer_infernal_blade = true,
+		spirit_breaker_charge_of_darkness = true,
+		gyrocopter_homing_missile = true,
+		alchemist_unstable_concoction = true,
+		alchemist_unstable_concoction_throw = true,
+		invoker_tornado = true,
+		invoker_cold_snap = true,
+		invoker_deafening_blast = true,
+		nevermore_requiem = true,
+		brewmaster_earth_hurl_boulder = true,
+		chaos_knight_chaos_bolt = true,
+		ogre_magi_fireblast = true,
+		ogre_magi_unrefined_fireblast = true,
+		rubick_telekinesis = true,
+		disruptor_glimpse = true,
+		nyx_assassin_impale = true,
+		nyx_assassin_spiked_carapace = true,
+		keeper_of_the_light_blinding_light = true,
+		lone_druid_savage_roar = true,
+		shadow_demon_disruption = true,
+		obsidian_destroyer_astral_imprisonment = true,
+		centaur_hoof_stomp = true,
+		magnataur_skewer = true,
+		magnataur_shockwave = true,
+		tusk_snowball = true,
+		tusk_ice_shards = true,
+		elder_titan_echo_stomp = true,
+		elder_titan_echo_stomp_spirit = true,
+		earth_spirit_boulder_smash = true,
+		earth_spirit_rolling_boulder = true,
+		terrorblade_terror_wave = true,
+		techies_suicide = true,
+		monkey_king_boundless_strike = true,
+		pangolier_gyroshell = true,
+		pangolier_shield_crash = true,
+		dark_willow_cursed_crown = true,
+		dark_willow_terrorize = true,
+		mars_spear = true,
+		mars_gods_rebuke = true,
+		snapfire_firesnap_cookie = true,
+		snapfire_gobble_up = true,
+		hoodwink_bushwhack = true,
+		marci_companion_run = true,
+		marci_grapple = true,
+		primal_beast_onslaught = true,
+		primal_beast_rock_throw = true,
+		muerta_dead_shot = true,
+		ringmaster_tame_the_beasts = true,
+		ringmaster_wheel = true,
+		largo_frogstomp = true,
+		bex_howling_mass = true,
 	},
 
 	IMMUNE_STATE_MAP = {
@@ -3113,6 +3239,12 @@ function H.update_enemies(me, now)
 				tr.tp_rem = tp_rem
 				tr.fog_tp_until = 0
 				tr.fog_tp_fired_at = 0
+				if (not tr.int_scan_at) or now < tr.int_scan_at or (now - tr.int_scan_at) >= 0.15 then
+					tr.int_scan_at = now
+					local has_int, int_r = H.scan_enemy_interrupts(u, tr)
+					tr.has_ready_interrupt = has_int
+					tr.interrupt_range = int_r
+				end
 			elseif tr.alive and tr.dormant then
 				if tr.channel_tp then
 					local rem = (tr.tp_rem and tr.tp_rem > 0) and math.min(tr.tp_rem, 3.0) or 2.8
@@ -4224,6 +4356,74 @@ end
 -- ============================================================================
 -- Main Combo Engine (Initiation -> Pre-Pulverize -> Trample -> Pulverize -> Rock Throw)
 -- ============================================================================
+function H.is_interrupt_threat_ability(ab, name)
+	if not ab or not name or name == "" then return false end
+	if K.BKB_PIERCE_INTERRUPTS[name] then return false end
+	if K.INTERRUPT_THREAT_SPELLS[name] then return true end
+	if Ability.IsPassive and Ability.IsPassive(ab) then return false end
+	if Ability.GetLevelSpecialValueFor then
+		local stun_v = Ability.GetLevelSpecialValueFor(ab, "stun_duration") or 0
+		if stun_v > 0 then return true end
+		for _, fld in ipairs({ "hex_duration", "lift_duration", "sleep_duration", "fear_duration", "cyclone_duration", "knockback_duration", "taunt_duration" }) do
+			if (Ability.GetLevelSpecialValueFor(ab, fld) or 0) > 0 then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+function H.scan_enemy_interrupts(u, tr)
+	if not u or not Entity.IsEntity(u) or not H.is_real_enemy_hero(u) then return false, 0 end
+	local mana = NPC.GetMana(u) or 0
+	local silenced = tr and tr.silenced or NPC.IsSilenced(u)
+	local muted = NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_MUTED)
+	local cr_bonus = (NPC.GetCastRangeBonus and NPC.GetCastRangeBonus(u)) or 0
+	local has_int, max_r = false, 0
+
+	if not silenced then
+		for i = 0, 10 do
+			local ab = NPC.GetAbilityByIndex(u, i)
+			if ab and (Ability.GetLevel(ab) or 0) > 0 and Ability.IsActivated(ab) and not Ability.IsHidden(ab) then
+				local cd = Ability.GetCooldown(ab) or 0
+				local mc = Ability.GetManaCost(ab) or 0
+				if cd <= 0.4 and mana >= mc then
+					local nm = Ability.GetName(ab)
+					if H.is_interrupt_threat_ability(ab, nm) then
+						local cr = Ability.GetCastRange(ab) or 0
+						local eff = (cr > 0) and (cr + cr_bonus + 260) or 750
+						if eff > 1800 then eff = 1800 end
+						if eff < 650 then eff = 650 end
+						has_int = true
+						if eff > max_r then max_r = eff end
+					end
+				end
+			end
+		end
+	end
+
+	if not muted then
+		for _, slot in ipairs({ 0, 1, 2, 3, 4, 5, 16 }) do
+			local it = NPC.GetItemByIndex(u, slot)
+			if it and Item.IsItemEnabled(it) then
+				local cd = Ability.GetCooldown(it) or 0
+				local mc = Ability.GetManaCost(it) or 0
+				if cd <= 0.4 and mana >= mc then
+					local iname = Ability.GetName(it) or ""
+					if K.INTERRUPT_THREAT_ITEMS[iname] then
+						local cr = Ability.GetCastRange(it) or 800
+						local eff = math.min(1550, math.max(700, cr + cr_bonus + 260))
+						has_int = true
+						if eff > max_r then max_r = eff end
+					end
+				end
+			end
+		end
+	end
+
+	return has_int, max_r
+end
+
 function H.should_pre_bkb_for_ult(me, target, tr, center_pos, now)
 	if not ui.items_enable:Get() or not ui.combo_pre_bkb:Get() then return false end
 	if NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE)
@@ -4233,32 +4433,39 @@ function H.should_pre_bkb_for_ult(me, target, tr, center_pos, now)
 	local cpos = center_pos or Entity.GetAbsOrigin(me)
 	if not cpos then return false end
 
-	local other_threat = 0
+	local other_interrupt_threat = 0
 	local total_active = 0
 	for h, etr in pairs(state.enemies) do
 		if etr.alive and not etr.invuln and not etr.out_of_game and H.is_real_enemy_hero(h) and etr.pos then
 			local vis_ok = (not etr.dormant) or ((now - (etr.last_seen or 0)) <= 0.8)
-			if vis_ok and H.dist2d(cpos, etr.pos) <= 1150 then
+			if vis_ok then
+				local ed = H.dist2d(cpos, etr.pos)
 				local hard_rem = math.max((etr.hard_disable_end or 0) - now, (etr.cyclone_end or 0) - now)
-				if hard_rem < 1.25 then
-					total_active = total_active + 1
-					if (not target or not H.same_entity(h, target)) and not etr.silenced then
-						other_threat = other_threat + 1
+				if ed <= 1650 and hard_rem < 1.25 then
+					if ed <= 1150 then
+						total_active = total_active + 1
+					end
+					if (not target or not H.same_entity(h, target)) and etr.has_ready_interrupt then
+						local reach = etr.interrupt_range or 950
+						if ed <= reach then
+							other_interrupt_threat = other_interrupt_threat + 1
+						end
 					end
 				end
 			end
 		end
 	end
 
-	if other_threat >= 1 then return true end
-	if total_active >= (ui.bkb_enemies:Get() or 2) then return true end
+	if other_interrupt_threat >= 1 then return true end
 	if total_active >= 1 and H.hp_pct(me) <= (ui.bkb_hp:Get() or 50) then return true end
 
 	if target and tr and not tr.dormant and not tr.stunned and not tr.is_hex and not tr.silenced then
 		for i = 0, 10 do
 			local ab = NPC.GetAbilityByIndex(target, i)
 			if ab and Ability.IsInAbilityPhase and Ability.IsInAbilityPhase(ab) then
-				return true
+				if H.is_interrupt_threat_ability(ab, Ability.GetName(ab)) then
+					return true
+				end
 			end
 		end
 	end
