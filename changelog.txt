@@ -1,3 +1,9 @@
+[v1.1.9]
+ru:
+- Добавлено крупное предупреждение на пол-экрана «ВЫКЛЮЧИ ОСНОВНОЙ СКРИПТ!», если включён встроенный скрипт на Primal Beast (Heroes -> Hero List -> Primal Beast -> Enable)
+en:
+- Added a large center-screen warning banner if Umbrella's built-in Primal Beast script is enabled (Heroes -> Hero List -> Primal Beast -> Enable)
+
 [v1.1.8]
 ru:
 - BKB перед Pulverize теперь проверяет конкретные сбивающие способности и предметы врагов рядом (стан, хекс, циклон, подброс/нокбэк, страх, сон, изгнание + КД, мана, сайленс, мут и дальность каста) и не прожимается зря, если сбивать некому или всё на КД

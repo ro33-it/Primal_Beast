@@ -519,6 +519,9 @@ local localization = qLocalization.new({
 		pbp_hud_uproar = "UPROAR",
 		pbp_badge_on = "ON",
 		pbp_badge_off = "OFF",
+		pbp_builtin_warn_title = "DISABLE BUILT-IN SCRIPT!",
+		pbp_builtin_warn_sub = "Built-in Primal Beast script is ON and conflicts with Primal Beast Pro.",
+		pbp_builtin_warn_path = "Disable: Heroes -> Hero List -> Primal Beast -> Hero Settings -> Enable",
 
 		-- Target & HitRun & HUD
 		pbp_target_style = "Target Lock Style",
@@ -800,6 +803,9 @@ local localization = qLocalization.new({
 		pbp_hud_uproar = "UPROAR",
 		pbp_badge_on = "ВКЛ",
 		pbp_badge_off = "ВЫКЛ",
+		pbp_builtin_warn_title = "ВЫКЛЮЧИ ОСНОВНОЙ СКРИПТ!",
+		pbp_builtin_warn_sub = "Включён основной скрипт на Primal Beast — он конфликтует с Primal Beast Pro.",
+		pbp_builtin_warn_path = "Отключи: Heroes -> Hero List -> Primal Beast -> Hero Settings -> Enable",
 
 		-- Target & HitRun & HUD
 		pbp_target_style = "Фиксация цели",
@@ -856,7 +862,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.8",
+	VERSION = "v1.1.9",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -870,13 +876,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"BKB перед Pulverize теперь сканирует реальные сбивающие скиллы и предметы врагов рядом (стан, хекс, циклон, подброс/нокбэк, страх, сон, изгнание + КД, мана, сайленс, мут и дистанция): без готового сбития у врагов BKB больше не тратится впустую",
+			"Добавлено крупное предупреждение на пол-экрана «ВЫКЛЮЧИ ОСНОВНОЙ СКРИПТ!», если включён встроенный скрипт на Primal Beast (Heroes -> Hero List -> Primal Beast -> Enable)",
 		},
 		en = {
-			"Pre-Pulverize BKB now inspects nearby enemies' actual interrupt spells and items (stun, hex, cyclone, knockback/lift, fear, sleep, banish plus cooldown, mana, silence, mute, and cast range), avoiding wasted BKB when enemies have no ready interrupts",
+			"Added a large center-screen warning banner if Umbrella's built-in Primal Beast script is enabled (Heroes -> Hero List -> Primal Beast -> Enable)",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.9",
+			ru = {
+				"Добавлено крупное предупреждение на пол-экрана «ВЫКЛЮЧИ ОСНОВНОЙ СКРИПТ!», если включён встроенный скрипт на Primal Beast (Heroes -> Hero List -> Primal Beast -> Enable)",
+			},
+			en = {
+				"Added a large center-screen warning banner if Umbrella's built-in Primal Beast script is enabled (Heroes -> Hero List -> Primal Beast -> Enable)",
+			},
+		},
 		{
 			ver = "v1.1.8",
 			ru = {
@@ -1987,6 +2002,9 @@ local state = {
 	onslaught_auto_pos = nil,
 	onslaught_auto_until = 0,
 	fog_tp_starts = {},
+	builtin_pb_widget = nil,
+	builtin_pb_conflict = false,
+	builtin_pb_checked_at = -1,
 	trample_sign = 1,
 	trample_flip_at = 0,
 	trample_orbit_ang = 0,
@@ -5439,6 +5457,77 @@ end
 -- ============================================================================
 -- Rendering, World Visuals & Inventory On/Off Badges
 -- ============================================================================
+function H.check_builtin_conflict()
+	local clk = os and type(os.clock) == "function" and os.clock() or 0
+	if state.builtin_pb_checked_at and (clk - state.builtin_pb_checked_at) < 0.25 and (clk >= state.builtin_pb_checked_at) then
+		return state.builtin_pb_conflict == true
+	end
+	state.builtin_pb_checked_at = clk
+	if not ui.enable or not ui.enable:Get() then
+		state.builtin_pb_conflict = false
+		return false
+	end
+	if (not state.builtin_pb_widget) and Menu and type(Menu.Find) == "function" then
+		state.builtin_pb_widget = Menu.Find("Heroes", "Hero List", "Primal Beast", "Main Settings", "Hero Settings", "Enable")
+			or Menu.Find("Heroes", "Hero List", "Primal Beast", "Main Settings", "Main", "Enable")
+	end
+	local active = false
+	if state.builtin_pb_widget and type(state.builtin_pb_widget.Get) == "function" then
+		local ok_g, val = pcall(state.builtin_pb_widget.Get, state.builtin_pb_widget)
+		if ok_g and val == true then
+			active = true
+		end
+	end
+	state.builtin_pb_conflict = active
+	return active
+end
+
+function R.draw_builtin_warning(scr)
+	if state.builtin_pb_conflict ~= true then return end
+	local f = R.font_b or R.font_n
+	if not f then return end
+
+	local main_txt = L("pbp_builtin_warn_title")
+	local sub_txt = L("pbp_builtin_warn_sub")
+	local path_txt = L("pbp_builtin_warn_path")
+
+	local fs1 = math.max(36, math.min(64, math.floor(scr.y * 0.052)))
+	local fs2 = math.max(19, math.min(30, math.floor(scr.y * 0.023)))
+	local fs3 = math.max(16, math.min(24, math.floor(scr.y * 0.018)))
+
+	local s1 = Render.TextSize(f, fs1, main_txt)
+	local s2 = Render.TextSize(f, fs2, sub_txt)
+	local s3 = Render.TextSize(f, fs3, path_txt)
+
+	local max_tw = math.max(s1.x, s2.x, s3.x)
+	local box_w = math.max(math.floor(scr.x * 0.50), max_tw + 84)
+	box_w = math.min(box_w, math.floor(scr.x * 0.90))
+	local total_th = s1.y + s2.y + s3.y + 22
+	local box_h = math.max(math.floor(scr.y * 0.24), total_th + 56)
+
+	local bx = math.floor((scr.x - box_w) * 0.5)
+	local by = math.floor((scr.y - box_h) * 0.42)
+
+	Render.FilledRect(Vec2(bx, by), Vec2(bx + box_w, by + box_h), Color(26, 6, 8, 232), 14)
+	Render.Rect(Vec2(bx, by), Vec2(bx + box_w, by + box_h), Color(255, 48, 48, 250), 14, Enum.DrawFlags.None, 3.0)
+	Render.Rect(Vec2(bx + 4, by + 4), Vec2(bx + box_w - 4, by + box_h - 4), Color(255, 90, 90, 95), 11, Enum.DrawFlags.None, 1.0)
+
+	local y1 = by + math.floor((box_h - total_th) * 0.5)
+	local x1 = math.floor((scr.x - s1.x) * 0.5)
+	Render.Text(f, fs1, main_txt, Vec2(x1 + 3, y1 + 3), Color(0, 0, 0, 230))
+	Render.Text(f, fs1, main_txt, Vec2(x1, y1), Color(255, 52, 52, 255))
+
+	local y2 = y1 + s1.y + 12
+	local x2 = math.floor((scr.x - s2.x) * 0.5)
+	Render.Text(f, fs2, sub_txt, Vec2(x2 + 2, y2 + 2), Color(0, 0, 0, 210))
+	Render.Text(f, fs2, sub_txt, Vec2(x2, y2), Color(255, 215, 215, 250))
+
+	local y3 = y2 + s2.y + 10
+	local x3 = math.floor((scr.x - s3.x) * 0.5)
+	Render.Text(f, fs3, path_txt, Vec2(x3 + 1, y3 + 1), Color(0, 0, 0, 200))
+	Render.Text(f, fs3, path_txt, Vec2(x3, y3), Color(255, 165, 165, 240))
+end
+
 function R.ensure_fonts()
 	if R.fonts_loaded then return end
 	R.font_n = Render.LoadFont("Inter", Enum.FontCreate.FONTFLAG_ANTIALIAS, Enum.FontWeight.NORMAL)
@@ -7359,11 +7448,13 @@ function script.OnDraw()
 	local me = H.get_me()
 	if not me then return end
 
+	H.check_builtin_conflict()
 	R.ensure_fonts()
 	local scr = Render.ScreenSize()
 	local now = H.now()
 	R.draw_world_visuals(me, scr, now)
 	R.draw_inventory_badges(me, scr, now)
+	R.draw_builtin_warning(scr)
 end
 
 function script.OnKeyEvent(data)
