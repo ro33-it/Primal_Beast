@@ -1,3 +1,9 @@
+[v1.1.4]
+ru:
+- Убраны лишние нейтралки из предметов побега (Polliwog Charm, Seeds of Serenity, Ash Legion Shield, Metamorphic Mandible) — оставлены только реально помогающие уйти/засейвиться предметы
+en:
+- Removed unsuitable neutrals from Escape items (Polliwog Charm, Seeds of Serenity, Ash Legion Shield, Metamorphic Mandible), keeping only items that actually help escape
+
 [v1.1.3]
 ru:
 - Автообновление перенесено в правую колонку под Нейтральные предметы, а клавиши Побега и Фарма возвращены в группу Настройки побега

@@ -862,7 +862,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.3",
+	VERSION = "v1.1.4",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -876,13 +876,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Автообновление перенесено в правую колонку под Нейтральные предметы, а клавиши Побега и Фарма возвращены в группу Настройки побега",
+			"Убраны лишние нейтралки из предметов побега (Polliwog Charm, Seeds of Serenity, Ash Legion Shield, Metamorphic Mandible) — оставлены только реально помогающие уйти/засейвиться предметы",
 		},
 		en = {
-			"Moved Auto Update under Neutral Items in the right column and returned Escape and Wave Clear keybinds to Escape Settings",
+			"Removed unsuitable neutrals from Escape items (Polliwog Charm, Seeds of Serenity, Ash Legion Shield, Metamorphic Mandible), keeping only items that actually help escape",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.4",
+			ru = {
+				"Убраны лишние нейтралки из предметов побега (Polliwog Charm, Seeds of Serenity, Ash Legion Shield, Metamorphic Mandible) — оставлены только реально помогающие уйти/засейвиться предметы",
+			},
+			en = {
+				"Removed unsuitable neutrals from Escape items (Polliwog Charm, Seeds of Serenity, Ash Legion Shield, Metamorphic Mandible), keeping only items that actually help escape",
+			},
+		},
 		{
 			ver = "v1.1.3",
 			ru = {
@@ -1094,8 +1103,7 @@ local K = {
 	ESCAPE_ITEMS_ORDER = {
 		"blink", "fallen_sky", "phase_boots", "flicker", "wind_waker", "eul", "force_staff", "hurricane_pike",
 		"caduceus", "psychic_headband", "disperser", "manta", "lotus", "bkb", "minotaur_horn",
-		"ash_legion_shield", "idol_of_screeauk", "metamorphic_mandible", "polliwog_charm", "seeds_of_serenity",
-		"glimmer", "silver_edge", "shadow_blade",
+		"idol_of_screeauk", "glimmer", "silver_edge", "shadow_blade",
 	},
 	LINK_ORDER = {
 		"force_staff", "caduceus", "hurricane_pike", "harpoon", "atos", "eul", "wind_waker",
@@ -4661,10 +4669,7 @@ function H.run_escape(me, now)
 								need, tgt, pos = true, closest_enemy, ctr.pos
 							end
 						end
-					elseif id == "seeds_of_serenity" then
-						need = (near_danger and (hp_pct <= 85 or closest_d <= 800)) or hp_pct <= 65
-						tgt, pos = nil, mp
-					elseif id == "polliwog_charm" or id == "lotus" then
+					elseif id == "lotus" then
 						need = (near_danger and (hp_pct <= 85 or closest_d <= 800)) or hp_pct <= 65
 						tgt = me
 					elseif id == "glimmer" then
@@ -4675,7 +4680,7 @@ function H.run_escape(me, now)
 						tgt = me
 					elseif id == "bkb" or id == "minotaur_horn" or id == "manta" then
 						need = silenced or rooted_me or (near_danger and (hp_pct <= 75 or closest_d <= 750))
-					elseif id == "ash_legion_shield" or id == "idol_of_screeauk" or id == "metamorphic_mandible" then
+					elseif id == "idol_of_screeauk" then
 						need = (near_danger and (hp_pct <= 85 or closest_d <= 800)) or hp_pct <= 65
 					elseif is_invis then
 						need = near_danger and not invis and (closest_d <= 950 or hp_pct <= 85)
@@ -7241,7 +7246,7 @@ end
 function H.migrate_tools_110()
 	if H.upd_kv_get("mig_pb_110", "") == "1" then return end
 	if ui.escape_items then
-		for _, id in ipairs({ "blink", "flicker", "psychic_headband", "ash_legion_shield", "idol_of_screeauk", "metamorphic_mandible", "polliwog_charm", "seeds_of_serenity" }) do
+		for _, id in ipairs({ "blink", "flicker", "psychic_headband", "idol_of_screeauk" }) do
 			if K.ITEMS[id] then pcall(ui.escape_items.Set, ui.escape_items, K.ITEMS[id].menu, true) end
 		end
 	end
