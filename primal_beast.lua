@@ -495,6 +495,8 @@ local localization = qLocalization.new({
 		pbp_auto_interrupt = "Auto Interrupt",
 		pbp_auto_interrupt_tip = "Interrupt enemy TP scrolls and channeled abilities.",
 		pbp_interrupt_tp = "Interrupt TP Scrolls",
+		pbp_interrupt_tp_fog = "Interrupt TP in Fog",
+		pbp_interrupt_tp_fog_tip = "Interrupt enemy teleports in Fog of War by TP particles or last seen position using Rock Throw or Onslaught.",
 		pbp_interrupt_channels = "Interrupt Abilities",
 		pbp_interrupt_tools = "Interrupt Tools",
 
@@ -777,6 +779,8 @@ local localization = qLocalization.new({
 		pbp_auto_interrupt = "Авто-сбив кастов и TP",
 		pbp_auto_interrupt_tip = "Автоматически сбивает телепорты и ченнелинг-способности врагов.",
 		pbp_interrupt_tp = "Сбивать TP",
+		pbp_interrupt_tp_fog = "Сбивать TP в тумане",
+		pbp_interrupt_tp_fog_tip = "Сбивает телепорт врага в тумане войны по частицам TP или последней позиции с помощью Rock Throw или Onslaught.",
 		pbp_interrupt_channels = "Сбивать способности",
 		pbp_interrupt_tools = "Инструменты сбива",
 
@@ -858,7 +862,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.1",
+	VERSION = "v1.1.2",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -872,13 +876,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Убраны лишние предметы из Авто-сбива (Atos, Gleipnir, Harpoon, Orchid) — оставлены только реально сбивающие TP и ченнелинги (Rock Throw, Onslaught, Pulverize, Hex, Abyssal Blade, Eul / Wind Waker)",
+			"Добавлена включаемая функция «Сбивать TP в тумане» в настройках Авто-сбива: отслеживает старт телепорта врага в тумане войны по частицам и последней позиции и сбивает через Rock Throw или Onslaught",
 		},
 		en = {
-			"Removed non-interrupting items from Auto Interrupt (Atos, Gleipnir, Harpoon, Orchid), keeping only real TP and channel interrupts (Rock Throw, Onslaught, Pulverize, Hex, Abyssal Blade, Eul / Wind Waker)",
+			"Added toggleable 'Interrupt TP in Fog' setting in Auto Interrupt: tracks enemy teleport starts in Fog of War via TP particles or last seen position and interrupts with Rock Throw or Onslaught",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.2",
+			ru = {
+				"Добавлена включаемая функция «Сбивать TP в тумане» в настройках Авто-сбива: отслеживает старт телепорта врага в тумане войны по частицам и последней позиции и сбивает через Rock Throw или Onslaught",
+			},
+			en = {
+				"Added toggleable 'Interrupt TP in Fog' setting in Auto Interrupt: tracks enemy teleport starts in Fog of War via TP particles or last seen position and interrupts with Rock Throw or Onslaught",
+			},
+		},
 		{
 			ver = "v1.1.1",
 			ru = {
@@ -1548,6 +1561,8 @@ do
 	ui.auto_interrupt = g_auto:Switch("pbp_auto_interrupt", true, "\u{f0e7}")
 	ui.auto_interrupt:ToolTip("pbp_auto_interrupt_tip")
 	ui.interrupt_tp = g_auto:Switch("pbp_interrupt_tp", true, "\u{f3c5}")
+	ui.interrupt_tp_fog = g_auto:Switch("pbp_interrupt_tp_fog", false, "\u{f06e}")
+	ui.interrupt_tp_fog:ToolTip("pbp_interrupt_tp_fog_tip")
 	ui.interrupt_channels = g_auto:Switch("pbp_interrupt_channels", true, "\u{f05e}")
 	ui.interrupt_tools = g_auto:MultiSelect("pbp_interrupt_tools", {
 		{ K.SPELLS.rock_throw.menu, K.SPELLS.rock_throw.icon, true },
@@ -1717,6 +1732,7 @@ do
 		ui.ks_tools:Disabled(not ks_on)
 		ui.auto_interrupt:Disabled(not on)
 		ui.interrupt_tp:Disabled(not int_on)
+		ui.interrupt_tp_fog:Disabled(not (int_on and ui.interrupt_tp:Get()))
 		ui.interrupt_channels:Disabled(not int_on)
 		ui.interrupt_tools:Disabled(not int_on)
 
@@ -1762,6 +1778,7 @@ do
 	ui.auto_uproar:SetCallback(refresh_disabled)
 	ui.auto_ks:SetCallback(refresh_disabled)
 	ui.auto_interrupt:SetCallback(refresh_disabled)
+	ui.interrupt_tp:SetCallback(refresh_disabled)
 	ui.vis_enable:SetCallback(refresh_disabled)
 	ui.target_indicator:SetCallback(refresh_disabled)
 	ui.target_tracer:SetCallback(refresh_disabled)
@@ -1808,7 +1825,9 @@ local state = {
 	onslaught_aim_pos = nil,
 	onslaught_pred_pos = nil,
 	onslaught_auto_target = nil,
+	onslaught_auto_pos = nil,
 	onslaught_auto_until = 0,
+	fog_tp_starts = {},
 	trample_sign = 1,
 	trample_flip_at = 0,
 	trample_orbit_ang = 0,
@@ -2988,8 +3007,6 @@ function H.update_enemies(me, now)
 				tr.nightmared = NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_NIGHTMARED)
 				tr.pulverized = NPC.HasModifier(u, K.MODS.pulverize_target)
 
-				local cyclone_end, hard_end, cc_end, reflect_end, bkb_end = 0, 0, 0, 0, 0
-				local is_hex, lotus, channel_tp, channel_spell = false, false, false, false
 				local cyclone_end, hard_end, cc_end, reflect_end, bkb_end, tp_rem = 0, 0, 0, 0, 0, 0
 				local is_hex, lotus, channel_tp, channel_spell = false, false, false, false
 				local mods = NPC.GetModifiers(u)
@@ -3061,6 +3078,18 @@ function H.update_enemies(me, now)
 				tr.channel_tp = channel_tp
 				tr.channel_spell = channel_spell
 				tr.tp_rem = tp_rem
+				tr.fog_tp_until = 0
+				tr.fog_tp_fired_at = 0
+			elseif tr.alive and tr.dormant then
+				if tr.channel_tp then
+					local rem = (tr.tp_rem and tr.tp_rem > 0) and math.min(tr.tp_rem, 3.0) or 2.8
+					tr.fog_tp_until = math.max(tr.fog_tp_until or 0, now + rem)
+					tr.channel_tp = false
+				end
+			else
+				tr.fog_tp_until = 0
+				tr.channel_tp = false
+				tr.channel_spell = false
 			end
 		end
 	end
@@ -3488,6 +3517,7 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 	end
 
 	local pred = nil
+	local is_fog_aim = false
 	if tgt and ttr then
 		local raw_p = H.target_pos(tgt, ttr)
 		if raw_p then
@@ -3496,6 +3526,9 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 			pred = H.predict_enemy_pos(tgt, math.min(0.9, t_fly * 0.85), now) or raw_p
 			pred = H.cluster_aim(me, tgt, pred, kb_r, 0.35)
 		end
+	elseif esc_pos then
+		pred = H.copy_vec(esc_pos)
+		is_fog_aim = true
 	else
 		pred = Input.GetWorldCursorPos() or (mp + fwd:Scaled(650))
 	end
@@ -3537,7 +3570,7 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		local dot = (nl > 1) and (fwd.x * nx + fwd.y * ny) or 1.0
 		local aligned = dot >= 0.94 -- ~20 deg cone
 
-		local target_channeling = ttr ~= nil and (ttr.channel_tp or ttr.channel_spell)
+		local target_channeling = is_fog_aim or (ttr ~= nil and (ttr.channel_tp or ttr.channel_spell))
 		local target_hp = (tgt and Entity.IsEntity(tgt) and not (ttr and ttr.dormant)) and Entity.GetHealth(tgt) or 99999
 		local lethal = (tgt ~= nil) and (H.phys_damage_to(me, tgt, est_dmg) >= target_hp * 0.95)
 		local min_c = (ui.onslaught_min_charge and ui.onslaught_min_charge:Get()) or 0.45
@@ -4766,6 +4799,28 @@ end
 -- ============================================================================
 -- Passive Automations: Auto Interrupt & Auto Killsteal
 -- ============================================================================
+function H.set_fog_tp_pos(rec, p)
+	if not rec or not p then return false end
+	if math.abs(p.x or 0) <= 1 and math.abs(p.y or 0) <= 1 then return false end
+	rec.pos = H.copy_vec(p)
+	rec.pos.z = H.ground_z(rec.pos.x, rec.pos.y, rec.pos.z)
+	return true
+end
+
+function H.is_ally_tp_near(me, pos)
+	if not pos then return false end
+	for _, u in ipairs(Heroes.GetAll() or {}) do
+		if u and Entity.IsEntity(u) and Entity.IsAlive(u) and not Entity.IsDormant(u)
+			and Entity.IsSameTeam(me, u) and NPC.HasModifier(u, "modifier_teleporting") then
+			local up = Entity.GetAbsOrigin(u)
+			if up and H.dist2d(up, pos) <= 220 then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 function H.run_auto_interrupt(me, now)
 	if not ui.auto_interrupt:Get() then return false end
 	if H.is_pulverizing(me) or H.get_onslaught_phase(me) ~= nil then return false end
@@ -4776,26 +4831,76 @@ function H.run_auto_interrupt(me, now)
 	local tools = ui.interrupt_tools:ListEnabled() or {}
 	if #tools == 0 then return false end
 
+	local want_tp = ui.interrupt_tp:Get()
+	local want_fog_tp = want_tp and ui.interrupt_tp_fog and ui.interrupt_tp_fog:Get()
+	local want_chan = ui.interrupt_channels:Get()
 	local cands = {}
+
 	for h, tr in pairs(state.enemies) do
-		if tr.alive and not tr.dormant and not tr.invuln and not tr.out_of_game and tr.pos then
+		if tr.alive and tr.pos then
 			local d = H.dist2d(mp, tr.pos)
 			if d <= 2150 then
-				local is_tp = ui.interrupt_tp:Get() and (tr.channel_tp or NPC.HasModifier(h, "modifier_teleporting"))
-				local is_chan = ui.interrupt_channels:Get() and (tr.channel_spell or (NPC.IsChannellingAbility(h) and not NPC.HasModifier(h, "modifier_teleporting")))
-				if is_tp or is_chan then
-					cands[#cands + 1] = { h = h, tr = tr, d = d, is_tp_only = (is_tp and not is_chan) }
+				if not tr.dormant then
+					if not tr.invuln and not tr.out_of_game then
+						local is_tp = want_tp and (tr.channel_tp or NPC.HasModifier(h, "modifier_teleporting"))
+						local is_chan = want_chan and (tr.channel_spell or (NPC.IsChannellingAbility(h) and not NPC.HasModifier(h, "modifier_teleporting")))
+						if is_tp or is_chan then
+							cands[#cands + 1] = { h = h, tr = tr, d = d, is_tp_only = (is_tp and not is_chan), in_fog = false }
+						end
+					end
+				elseif want_fog_tp and (tr.fog_tp_until or 0) > now and now >= (tr.fog_tp_fired_at or 0) then
+					cands[#cands + 1] = {
+						h = h,
+						tr = { pos = tr.pos, tp_rem = math.max(0.1, tr.fog_tp_until - now), immune = false },
+						d = d,
+						is_tp_only = true,
+						in_fog = true,
+						enemy_tr = tr,
+					}
 				end
 			end
 		end
 	end
+
+	if want_fog_tp then
+		for idx, rec in pairs(state.fog_tp_starts) do
+			if (not rec) or now > (rec.end_at or 0) then
+				state.fog_tp_starts[idx] = nil
+			elseif rec.pos and now >= ((rec.created_at or 0) + 0.04) and now >= (rec.fired_until or 0) then
+				local d = H.dist2d(mp, rec.pos)
+				if d <= 2150 and not H.is_ally_tp_near(me, rec.pos) then
+					local vis_dup = false
+					for _, e_tr in pairs(state.enemies) do
+						if e_tr.alive and not e_tr.dormant and e_tr.pos and H.dist2d(e_tr.pos, rec.pos) <= 260 then
+							vis_dup = true
+							break
+						end
+					end
+					if not vis_dup then
+						cands[#cands + 1] = {
+							h = rec.hero,
+							tr = { pos = rec.pos, tp_rem = math.max(0.1, rec.end_at - now), immune = false },
+							d = d,
+							is_tp_only = true,
+							in_fog = true,
+							fog_rec = rec,
+						}
+					end
+				end
+			end
+		end
+	end
+
 	if #cands == 0 then return false end
-	table.sort(cands, function(a, b) return a.d < b.d end)
+	table.sort(cands, function(a, b)
+		if a.in_fog ~= b.in_fog then return not a.in_fog end
+		return a.d < b.d
+	end)
 
 	local ping = H.ping()
 	for ci = 1, #cands do
 		local c = cands[ci]
-		local target, tr_t, dist, target_is_tp = c.h, c.tr, c.d, c.is_tp_only
+		local target, tr_t, dist, target_is_tp, in_fog = c.h, c.tr, c.d, c.is_tp_only, c.in_fog
 		for ti = 1, #tools do
 			local mname = tools[ti]
 			if mname == K.SPELLS.rock_throw.menu and H.has_shard(me) and not tr_t.immune then
@@ -4814,9 +4919,11 @@ function H.run_auto_interrupt(me, now)
 							if tp_ok then
 								local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, aim, true)
 								if sent then
+									if c.fog_rec then c.fog_rec.fired_until = now + 2.5 end
+									if c.enemy_tr then c.enemy_tr.fog_tp_fired_at = now + 2.5 end
 									H.mark_auto_order_tick()
 									H.begin_pending_cast(me, "rock_throw", sent_ent, target, used_pos, now)
-									H.dbg("Auto Interrupt: Rock Throw")
+									H.dbg(in_fog and "Auto Interrupt: Rock Throw (Fog TP)" or "Auto Interrupt: Rock Throw")
 									return true
 								end
 							end
@@ -4833,45 +4940,50 @@ function H.run_auto_interrupt(me, now)
 					if tp_ok and need_t <= 1.15 then
 						local sent, sent_ent, used_pos = H.cast_order(me, "onslaught", nil, tr_t.pos, true)
 						if sent then
+							if c.fog_rec then c.fog_rec.fired_until = now + 2.5 end
+							if c.enemy_tr then c.enemy_tr.fog_tp_fired_at = now + 2.5 end
 							state.onslaught_auto_target = target
+							state.onslaught_auto_pos = in_fog and H.copy_vec(tr_t.pos) or nil
 							state.onslaught_auto_until = now + 2.2
 							H.mark_auto_order_tick()
 							H.begin_pending_cast(me, "onslaught", sent_ent, target, used_pos, now)
-							H.dbg("Auto Interrupt: Onslaught")
+							H.dbg(in_fog and "Auto Interrupt: Onslaught (Fog TP)" or "Auto Interrupt: Onslaught")
 							return true
 						end
 					end
 				end
-			elseif mname == K.SPELLS.pulverize.menu and not tr_t.linken and not tr_t.lotus then
-				local ok, ult = H.can_cast_action(me, "pulverize", false)
-				if ok and ult and dist <= H.spell_cast_range(me, ult, K.SPELLS.pulverize, "pulverize") + 40 then
-					local sent, sent_ent = H.cast_order(me, "pulverize", target, tr_t.pos, true)
-					if sent then
-						H.mark_auto_order_tick()
-						H.begin_pending_cast(me, "pulverize", sent_ent, target, tr_t.pos, now)
-						H.dbg("Auto Interrupt: Pulverize")
-						return true
+			elseif not in_fog then
+				if mname == K.SPELLS.pulverize.menu and not tr_t.linken and not tr_t.lotus then
+					local ok, ult = H.can_cast_action(me, "pulverize", false)
+					if ok and ult and dist <= H.spell_cast_range(me, ult, K.SPELLS.pulverize, "pulverize") + 40 then
+						local sent, sent_ent = H.cast_order(me, "pulverize", target, tr_t.pos, true)
+						if sent then
+							H.mark_auto_order_tick()
+							H.begin_pending_cast(me, "pulverize", sent_ent, target, tr_t.pos, now)
+							H.dbg("Auto Interrupt: Pulverize")
+							return true
+						end
 					end
-				end
-			elseif mname == K.ITEMS.hex.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
-				local ok, it = H.can_cast_action(me, "hex", false)
-				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.hex, "hex") + 25 then
-					local sent, sent_ent = H.cast_order(me, "hex", target, tr_t.pos, true)
-					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "hex", sent_ent, target, tr_t.pos, now); return true end
-				end
-			elseif mname == K.ITEMS.abyssal.menu and not tr_t.linken and not tr_t.lotus then
-				local ok, it = H.can_cast_action(me, "abyssal", false)
-				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.abyssal, "abyssal") + 25 then
-					local sent, sent_ent = H.cast_order(me, "abyssal", target, tr_t.pos, true)
-					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "abyssal", sent_ent, target, tr_t.pos, now); return true end
-				end
-			elseif mname == K.ITEMS.eul.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
-				local id = H.can_cast_action(me, "wind_waker", false) and "wind_waker" or (H.can_cast_action(me, "eul", false) and "eul" or nil)
-				if id then
-					local it, def = H.get_action_entity(me, id)
-					if it and dist <= H.spell_cast_range(me, it, def, id) + 25 then
-						local sent, sent_ent = H.cast_order(me, id, target, tr_t.pos, true)
-						if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, id, sent_ent, target, tr_t.pos, now); return true end
+				elseif mname == K.ITEMS.hex.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
+					local ok, it = H.can_cast_action(me, "hex", false)
+					if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.hex, "hex") + 25 then
+						local sent, sent_ent = H.cast_order(me, "hex", target, tr_t.pos, true)
+						if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "hex", sent_ent, target, tr_t.pos, now); return true end
+					end
+				elseif mname == K.ITEMS.abyssal.menu and not tr_t.linken and not tr_t.lotus then
+					local ok, it = H.can_cast_action(me, "abyssal", false)
+					if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.abyssal, "abyssal") + 25 then
+						local sent, sent_ent = H.cast_order(me, "abyssal", target, tr_t.pos, true)
+						if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "abyssal", sent_ent, target, tr_t.pos, now); return true end
+					end
+				elseif mname == K.ITEMS.eul.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
+					local id = H.can_cast_action(me, "wind_waker", false) and "wind_waker" or (H.can_cast_action(me, "eul", false) and "eul" or nil)
+					if id then
+						local it, def = H.get_action_entity(me, id)
+						if it and dist <= H.spell_cast_range(me, it, def, id) + 25 then
+							local sent, sent_ent = H.cast_order(me, id, target, tr_t.pos, true)
+							if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, id, sent_ent, target, tr_t.pos, now); return true end
+						end
 					end
 				end
 			end
@@ -5506,7 +5618,9 @@ function H.reset_state()
 	state.onslaught_aim_pos = nil
 	state.onslaught_pred_pos = nil
 	state.onslaught_auto_target = nil
+	state.onslaught_auto_pos = nil
 	state.onslaught_auto_until = 0
+	state.fog_tp_starts = {}
 	state.trample_sign = 1
 	state.trample_flip_at = 0
 	state.trample_orbit_ang = 0
@@ -6830,6 +6944,7 @@ function script.OnUpdate()
 		state.onslaught_windup_at = 0
 		state.onslaught_charge_at = 0
 		state.onslaught_auto_target = nil
+		state.onslaught_auto_pos = nil
 		state.onslaught_auto_until = 0
 		state.was_in_combo = false
 		state.was_in_escape = false
@@ -6938,14 +7053,21 @@ function script.OnUpdate()
 	local preview = H.select_target(me, false, now)
 	if H.get_onslaught_phase(me) ~= nil and not H.is_manual_paused(now) then
 		local ons_tgt = preview
-		if state.onslaught_auto_target and state.enemies[state.onslaught_auto_target] and now <= (state.onslaught_auto_until or 0) then
-			local atr = state.enemies[state.onslaught_auto_target]
-			if atr and atr.alive and not atr.dormant then
-				ons_tgt = state.onslaught_auto_target
+		local fog_aim = nil
+		if now <= (state.onslaught_auto_until or 0) then
+			if state.onslaught_auto_target and state.enemies[state.onslaught_auto_target] then
+				local atr = state.enemies[state.onslaught_auto_target]
+				if atr and atr.alive and not atr.dormant then
+					ons_tgt = state.onslaught_auto_target
+				end
+			end
+			if (not ons_tgt or (state.enemies[ons_tgt] and state.enemies[ons_tgt].dormant)) and state.onslaught_auto_pos then
+				ons_tgt = nil
+				fog_aim = state.onslaught_auto_pos
 			end
 		end
 		local ptr = ons_tgt and state.enemies[ons_tgt] or nil
-		H.run_smart_onslaught(me, ons_tgt, ptr, now, false, nil)
+		H.run_smart_onslaught(me, ons_tgt, ptr, now, false, fog_aim)
 		return
 	end
 
@@ -7029,6 +7151,82 @@ function script.OnProjectile(data)
 			state.last_atk_launch_at = H.now()
 		end
 	end
+end
+
+function script.OnParticleCreate(data)
+	if not ui.enable:Get() or not data or not data.index then return end
+	if not (ui.auto_interrupt:Get() and ui.interrupt_tp:Get() and ui.interrupt_tp_fog and ui.interrupt_tp_fog:Get()) then
+		return
+	end
+	local fn = data.fullName or data.name
+	if not fn or fn == "" then return end
+	local lfn = tostring(fn):lower()
+	local is_tp_end = (lfn:find("teleport_end", 1, true) ~= nil) or (lfn:find("courier", 1, true) ~= nil)
+	local is_tp_start = (not is_tp_end) and (
+		(lfn:find("teleport_start", 1, true) ~= nil)
+		or (lfn:find("furion_teleport", 1, true) ~= nil and lfn:find("end", 1, true) == nil and lfn:find("finish", 1, true) == nil)
+	)
+	if not is_tp_start then return end
+
+	local me = H.get_me()
+	if not me then return end
+	local ent = data.entity or data.entityForModifiers
+	if ent and Entity.IsEntity(ent) and Entity.IsSameTeam(me, ent) then return end
+
+	local now = H.now()
+	local rec = {
+		pos = nil,
+		hero = (ent and Entity.IsEntity(ent) and Entity.IsHero(ent)) and ent or nil,
+		created_at = now,
+		end_at = now + 3.0,
+		fired_until = 0,
+	}
+	if not H.set_fog_tp_pos(rec, data.position) and ent and Entity.IsEntity(ent) then
+		H.set_fog_tp_pos(rec, Entity.GetAbsOrigin(ent))
+	end
+	state.fog_tp_starts[data.index] = rec
+end
+
+function script.OnParticleUpdate(data)
+	if not data or data.controlPoint ~= 0 or not data.position or not data.index then return end
+	local rec = state.fog_tp_starts[data.index]
+	if rec and not rec.pos then
+		H.set_fog_tp_pos(rec, data.position)
+	end
+end
+
+function script.OnParticleUpdateFallback(data)
+	if not data or data.controlPoint ~= 0 or not data.position or not data.index then return end
+	local rec = state.fog_tp_starts[data.index]
+	if rec and not rec.pos then
+		H.set_fog_tp_pos(rec, data.position)
+	end
+end
+
+function script.OnParticleUpdateEntity(data)
+	if not data or not data.index then return end
+	local rec = state.fog_tp_starts[data.index]
+	if not rec then return end
+	local me = H.get_me()
+	if not me then return end
+	local ent = data.entity
+	if ent and Entity.IsEntity(ent) then
+		if Entity.IsSameTeam(me, ent) then
+			state.fog_tp_starts[data.index] = nil
+			return
+		end
+		if Entity.IsHero(ent) and not rec.hero then
+			rec.hero = ent
+		end
+	end
+	if data.position and not rec.pos then
+		H.set_fog_tp_pos(rec, data.position)
+	end
+end
+
+function script.OnParticleDestroy(data)
+	if not data or not data.index then return end
+	state.fog_tp_starts[data.index] = nil
 end
 
 function H.migrate_tools_110()

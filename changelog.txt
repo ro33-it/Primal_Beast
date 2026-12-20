@@ -1,3 +1,9 @@
+[v1.1.2]
+ru:
+- Добавлена включаемая функция «Сбивать TP в тумане» в настройках Авто-сбива: ловит старт телепорта врага в тумане войны по частицам или последней позиции и сбивает через Rock Throw или Onslaught
+en:
+- Added toggleable 'Interrupt TP in Fog' setting in Auto Interrupt: detects enemy teleport starts in Fog of War via TP particles or last seen position and interrupts with Rock Throw or Onslaught
+
 [v1.1.1]
 ru:
 - Убраны лишние предметы из Авто-сбива (Atos, Gleipnir, Harpoon, Orchid) — оставлены только реально сбивающие TP и ченнелинги (Rock Throw, Onslaught, Pulverize, Hex, Abyssal Blade, Eul / Wind Waker)
