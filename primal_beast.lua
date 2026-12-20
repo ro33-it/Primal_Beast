@@ -284,11 +284,12 @@ end)()
 local localization = qLocalization.new({
 	en = {
 		-- Groups
-		pbp_group_combo = "Combo & Initiation",
+		pbp_group_combo = "Core & Keybinds",
 		pbp_group_items = "Items & Priority",
-		pbp_group_escape = "Escape & Farming",
+		pbp_group_neutrals = "Neutral Items",
+		pbp_group_escape = "Escape Settings",
 		pbp_group_update = "Auto Update",
-		pbp_group_trample = "Trample Step Abuse (140u)",
+		pbp_group_trample = "Trample Orbit & Abuse",
 		pbp_group_onslaught = "Smart Onslaught",
 		pbp_group_uproar = "Smart Uproar & Aghanim",
 		pbp_group_auto = "Auto Killsteal & Interrupt",
@@ -299,17 +300,17 @@ local localization = qLocalization.new({
 
 		-- Auto Update
 		pbp_upd_mode = "Mode",
-		pbp_upd_mode_tip = "Ask: shows a compact card with changelog and choice. Auto: installs silently in main menu. Off: manual check only.",
+		pbp_upd_mode_tip = "Ask: shows update card. Auto: installs silently in main menu. Off: manual check only.",
 		pbp_upd_m_ask = "Ask me",
 		pbp_upd_m_auto = "Auto",
 		pbp_upd_m_off = "Off",
-		pbp_upd_status_lbl = "v1.0.0",
+		pbp_upd_status_lbl = "v1.1.0",
 		pbp_upd_check = "Check / Update",
-		pbp_upd_check_tip = "Check GitHub for a newer version and open the update card if available.",
+		pbp_upd_check_tip = "Check GitHub for a newer version.",
 		pbp_upd_changelog = "What's New",
-		pbp_upd_changelog_tip = "Open a compact summary of changes for the current or available version.",
+		pbp_upd_changelog_tip = "Show changelog for the current or new version.",
 		pbp_upd_reload = "Reload Scripts",
-		pbp_upd_reload_tip = "Reload Umbrella scripts now to apply the downloaded update.",
+		pbp_upd_reload_tip = "Reload scripts to apply the downloaded update.",
 		pbp_upd_st_idle = "%s (latest)",
 		pbp_upd_st_checking = "%s (checking...)",
 		pbp_upd_st_downloading = "Downloading %s...",
@@ -334,32 +335,32 @@ local localization = qLocalization.new({
 		pbp_upd_toast_ready = "[Primal Beast Pro] Updated to %s! Reloading...",
 		pbp_upd_toast_avail = "[Primal Beast Pro] New version %s is available",
 		pbp_upd_toast_latest = "[Primal Beast Pro] Already on the latest version (%s)",
-		pbp_upd_toast_dedup = "[Primal Beast Pro] Removed %d duplicate copy(ies), kept primal_beast.lua.",
-		pbp_upd_toast_dedup_lock = "[Primal Beast Pro] Found %d duplicate script file(s) in scripts/ that could not be removed automatically. Delete extra primal_beast*.lua files manually.",
+		pbp_upd_toast_dedup = "[Primal Beast Pro] Removed %d duplicate file(s), kept primal_beast.lua.",
+		pbp_upd_toast_dedup_lock = "[Primal Beast Pro] Found %d duplicate script file(s). Delete extra primal_beast*.lua manually.",
 
 		-- Main / Combo
 		pbp_enable = "Enable",
 		pbp_enable_tip = "Master switch for Primal Beast Pro.",
 		pbp_gear_core = "Timing & Safety",
 		pbp_debug = "Debug Log",
-		pbp_debug_tip = "Write combo, Trample, Onslaught, Uproar, and updater diagnostics to debug.log.",
+		pbp_debug_tip = "Write diagnostic logs for combo and abilities.",
 		pbp_manual_pause = "Manual Cast Auto-Pause",
-		pbp_manual_pause_tip = "Pause passive auto-features briefly after a manual spell or item cast.",
+		pbp_manual_pause_tip = "Pause passive automations briefly after a manual ability cast.",
 		pbp_fog_combo_time = "Fog Target Memory",
-		pbp_fog_combo_time_tip = "Keep tracking and aiming at a combo target that recently entered Fog of War.",
-		pbp_protect_pulverize = "Lock Orders During Pulverize",
-		pbp_protect_pulverize_tip = "Prevent movement, attacks, Blink, and non-IGNORE_CHANNEL items from cancelling active Pulverize.",
+		pbp_fog_combo_time_tip = "Keep tracking a combo target that recently entered Fog of War.",
+		pbp_protect_pulverize = "Protect Pulverize Channel",
+		pbp_protect_pulverize_tip = "Prevent movement, attacks, Blink, and unsafe items from cancelling Pulverize.",
 		pbp_shield_smart = "Smart Shield / Lotus / BKB",
 		pbp_shield_smart_tip = "Skip targeted items into active Lotus Orb, Mirror Shield, Counterspell, or BKB.",
 		pbp_umbrella_synergy = "Humanizer Queue Synergy",
-		pbp_umbrella_synergy_tip = "Respect Humanizer order queue depth so movement and casts stay smooth without flooding.",
+		pbp_umbrella_synergy_tip = "Balance order queue depth so movement and casts stay responsive.",
 
 		pbp_combo_key = "Combo Key",
-		pbp_combo_key_tip = "Hold to run full Primal Beast initiation, item synergy, Trample orbit, Pulverize, and Rock Throw chain.",
+		pbp_combo_key_tip = "Hold for full initiation, items, Trample orbit, Pulverize, and Rock Throw.",
 		pbp_bind_combo = "Full Combo",
 		pbp_gear_combo = "Combo Behavior",
 		pbp_combo_blink_mode = "Blink Mode",
-		pbp_combo_blink_mode_tip = "Off: never Blink. Engage: Blink to initiate. Smart: Blink to gap-close or avoid running blindly.",
+		pbp_combo_blink_mode_tip = "Off: never Blink. Engage: Blink to initiate. Smart: Blink to gap-close or chase.",
 		pbp_blink_off = "Off",
 		pbp_blink_init = "Engage",
 		pbp_blink_smart = "Smart",
@@ -368,150 +369,150 @@ local localization = qLocalization.new({
 		pbp_ons_off = "Off",
 		pbp_ons_gap = "Gap-Close / Chase",
 		pbp_ons_always = "Always in Range",
-		pbp_combo_trample_overlap = "Onslaught + Trample Overlap",
-		pbp_combo_trample_overlap_tip = "Activate Trample right before releasing Onslaught to proc 140u Trample slams at 1200 u/s.",
-		pbp_combo_rock_chain = "Shard Rock Throw Chain Stun",
-		pbp_combo_rock_chain_tip = "Automatically throw Shard Rock at predicted intercept (550-1800u) after Pulverize or on fleeing targets.",
+		pbp_combo_trample_overlap = "Onslaught + Trample Combo",
+		pbp_combo_trample_overlap_tip = "Activate Trample right before releasing Onslaught for extra Trample hits.",
+		pbp_combo_rock_chain = "Rock Throw Chain Stun (Shard)",
+		pbp_combo_rock_chain_tip = "Automatically throw Rock Throw on fleeing targets or after Pulverize.",
 		pbp_combo_pre_bkb = "Pre-Pulverize BKB",
-		pbp_combo_pre_bkb_tip = "Activate Black King Bar right before Pulverize when threats or multiple enemies are nearby.",
-		pbp_combo_pre_shiva = "Pre-Pulverize Shiva",
-		pbp_combo_pre_shiva_tip = "Activate Shiva's Guard before/during Pulverize for slow and magic damage amp.",
+		pbp_combo_pre_bkb_tip = "Activate Black King Bar before Pulverize when threats or enemies are near.",
+		pbp_combo_pre_shiva = "Pre-Pulverize Shiva's Guard",
+		pbp_combo_pre_shiva_tip = "Activate Shiva's Guard before/during Pulverize.",
 		pbp_combo_pre_blademail = "Pre-Pulverize Blade Mail",
-		pbp_combo_pre_blademail_tip = "Activate Blade Mail right before Pulverize or heavy Trample dive.",
+		pbp_combo_pre_blademail_tip = "Activate Blade Mail right before Pulverize or diving into enemies.",
 		pbp_combo_bkb_pierce_ult = "Pulverize Through BKB",
-		pbp_combo_bkb_pierce_ult_tip = "Allow Pulverize to grab debuff-immune targets to lock them in place.",
+		pbp_combo_bkb_pierce_ult_tip = "Allow Pulverize to grab debuff-immune targets for control.",
 		pbp_aoe_cluster = "Cluster AoE Aim",
-		pbp_aoe_cluster_tip = "Bias Onslaught / Rock Throw / Blink points slightly toward nearby grouped enemies.",
+		pbp_aoe_cluster_tip = "Bias Onslaught, Rock Throw, and Blink toward grouped enemies.",
 
-		pbp_trample_key = "Trample Abuse / Orbit Key",
-		pbp_trample_key_tip = "Hold to cast Trample (if ready) and run max-frequency 140u step-distance orbit/zig-zag on the target.",
-		pbp_bind_trample = "Trample Orbit",
-		pbp_onslaught_key = "Onslaught Aim / Release Key",
-		pbp_onslaught_key_tip = "Hold to cast, steer, and auto-release Onslaught toward the best predicted intercept.",
+		pbp_trample_key = "Trample Abuse Key",
+		pbp_trample_key_tip = "Hold to cast Trample and continuously circle/zig-zag the target for max damage.",
+		pbp_bind_trample = "Trample Abuse",
+		pbp_onslaught_key = "Onslaught Aim Key",
+		pbp_onslaught_key_tip = "Hold to cast, steer, and auto-release Onslaught at the target.",
 		pbp_bind_onslaught = "Onslaught Aim",
 		pbp_combo_abilities = "Combo Abilities",
-		pbp_combo_abilities_tip = "Select which Primal Beast abilities Combo may cast.",
+		pbp_combo_abilities_tip = "Select Primal Beast abilities allowed in Combo.",
 
 		-- Items
 		pbp_items_enable = "Use Items",
 		pbp_items_enable_tip = "Master switch for offensive, defensive, Blink, and Linken-breaker items.",
 		pbp_gear_items = "Item Conditions",
 		pbp_bkb_enemies = "BKB Min Enemies",
-		pbp_bkb_enemies_tip = "Minimum nearby enemies to trigger BKB automatically in combat.",
+		pbp_bkb_enemies_tip = "Minimum nearby enemies to activate BKB in combat.",
 		pbp_bkb_hp = "BKB HP Threshold",
-		pbp_bkb_hp_tip = "Activate BKB when HP drops below this percentage in combat.",
+		pbp_bkb_hp_tip = "Activate BKB when HP drops below this %.",
 		pbp_self_items_outside = "Defensive Items Outside Combo",
-		pbp_self_items_outside_tip = "Allow enabled defensive items (Lotus, Blade Mail, Pipe, Crimson, BKB) outside Combo.",
+		pbp_self_items_outside_tip = "Allow defensive items to trigger automatically outside Combo.",
 		pbp_auto_wand_faerie = "Auto Magic Wand / Stick / Faerie",
 		pbp_auto_wand_faerie_tip = "Automatically use Magic Wand, Magic Stick, Holy Locket, or Faerie Fire on low HP.",
 		pbp_wand_hp_pct = "Wand / Faerie HP %",
-		pbp_hex_no_overlap = "No Hard-CC Overlap",
-		pbp_hex_no_overlap_tip = "Avoid stacking Hex/Abyssal on a target already stunned or hexed.",
+		pbp_hex_no_overlap = "Avoid Disables Overlap",
+		pbp_hex_no_overlap_tip = "Do not stack Hex or Abyssal Blade while the target is already disabled.",
 		pbp_refresher_min_cd = "Refresher Min Cooldowns",
-		pbp_refresher_min_cd_tip = "Minimum spells/items on cooldown before Refresher Orb activates.",
+		pbp_refresher_min_cd_tip = "Minimum spells/items on cooldown before using Refresher Orb.",
 		pbp_off_items = "Offensive & Utility Items",
 		pbp_off_items_tip = "Drag to reorder priority. Uncheck to disable an item.",
 		pbp_self_items = "Defensive & Speed Items",
-		pbp_self_items_tip = "Drag to reorder priority for BKB, Phase Boots, Blade Mail, Lotus, Pipe, etc.",
+		pbp_self_items_tip = "Drag to reorder defensive and speed items.",
 		pbp_linkens = "Linken's Breakers",
-		pbp_linkens_tip = "Drag to reorder priority for breaking Linken's Sphere before Pulverize / Hex.",
+		pbp_linkens_tip = "Priority order for breaking Linken's Sphere.",
 		pbp_neutrals_enable = "Use Neutral Items",
 		pbp_neutrals_enable_tip = "Enable offensive and defensive neutral items.",
 		pbp_gear_neutrals = "Neutral Thresholds",
 		pbp_neutral_save_hp = "Neutral Save HP %",
 		pbp_fallen_sky_ctrl = "Wait CC for Fallen Sky",
-		pbp_fallen_sky_ctrl_tip = "Prefer casting Fallen Sky on stunned, pulverized, or rooted targets.",
+		pbp_fallen_sky_ctrl_tip = "Prefer Fallen Sky on stunned, pulverized, or rooted targets.",
 		pbp_neutral_off = "Offensive Neutrals",
 		pbp_neutral_def = "Defensive Neutrals",
 
 		-- Escape & Farm
 		pbp_escape_key = "Escape Key",
-		pbp_escape_key_tip = "Hold to dispel, pop survival/mobility items, and charge/release Onslaught to safety.",
+		pbp_escape_key_tip = "Hold to dispel, use defensive/mobility items and neutrals, and dash away with Onslaught.",
 		pbp_bind_escape = "Escape",
-		pbp_wave_clear_key = "Wave Clear / Jungle Key",
-		pbp_wave_clear_key_tip = "Hold to farm lane waves, jungle camps, or Roshan using optimal 140u Trample zig-zag + Uproar.",
+		pbp_wave_clear_key = "Wave Clear / Farm Key",
+		pbp_wave_clear_key_tip = "Hold to farm lane creeps, neutrals, or Roshan using Trample and Uproar.",
 		pbp_bind_wave_clear = "Wave Clear",
 		pbp_escape_dir = "Escape Direction",
-		pbp_escape_dir_tip = "Choose where Escape aims Blink, Force Staff, and Onslaught.",
+		pbp_escape_dir_tip = "Where Escape directs Blink, Force Staff, and Onslaught.",
 		pbp_dir_fountain = "Toward Fountain",
 		pbp_dir_cursor = "Toward Cursor",
 		pbp_dir_away = "Away from Enemies",
-		pbp_escape_items = "Escape Items",
-		pbp_escape_items_tip = "Items allowed during Escape mode (drag to prioritize).",
+		pbp_escape_items = "Escape Items & Neutrals",
+		pbp_escape_items_tip = "Items and neutrals allowed during Escape (drag to prioritize).",
 		pbp_escape_onslaught_quick = "Escape Quick-Release Time",
-		pbp_escape_onslaught_quick_tip = "Release Escape Onslaught early when a melee enemy is right behind you to knock them back.",
+		pbp_escape_onslaught_quick_tip = "Release Escape Onslaught early if an enemy is right behind you.",
 
 		-- Trample Abuse
-		pbp_trample_orbit_enable = "Enable 140u Step Orbit Abuse",
-		pbp_trample_orbit_enable_tip = "Move continuously in tight orbits/zig-zags inside Trample radius to maximize 140u procs.",
+		pbp_trample_orbit_enable = "Enable Trample Orbit Abuse",
+		pbp_trample_orbit_enable_tip = "Move continuously around the target during Trample to maximize proc frequency.",
 		pbp_trample_style = "Movement Pattern",
-		pbp_trample_style_tip = "Adaptive Orbit+ZigZag weaves around target; Tight Zig-Zag crosses target; Follow tracks intercept.",
-		pbp_trample_s_orbit = "Adaptive Orbit + Zig-Zag",
-		pbp_trample_s_zigzag = "Tight Zig-Zag",
+		pbp_trample_style_tip = "Orbit circles the target smoothly; Zig-Zag crosses back and forth; Follow chases ahead.",
+		pbp_trample_s_orbit = "Smooth Orbit",
+		pbp_trample_s_zigzag = "Wide Zig-Zag",
 		pbp_trample_s_follow = "Follow Intercept",
 		pbp_trample_auto_phase = "Auto Phase Boots on Trample",
-		pbp_trample_auto_phase_tip = "Pop Phase Boots for extra move speed and zero unit collision during Trample.",
+		pbp_trample_auto_phase_tip = "Activate Phase Boots during Trample for extra speed and phasing.",
 		pbp_trample_auto_shiva = "Auto Shiva on Trample",
-		pbp_trample_auto_shiva_tip = "Pop Shiva's Guard when Trampling so enemies cannot outrun your orbit.",
-		pbp_trample_windwaker = "Trample Wind Waker Air-Walk",
-		pbp_trample_windwaker_tip = "Self-cast Wind Waker when focused at low HP while Trample is active so Trample keeps damaging safely.",
+		pbp_trample_auto_shiva_tip = "Activate Shiva's Guard while Trampling nearby targets.",
+		pbp_trample_windwaker = "Wind Waker Air-Walk in Trample",
+		pbp_trample_windwaker_tip = "Self-cast Wind Waker at low HP while Trample is active so Trample keeps dealing damage safely.",
 		pbp_trample_windwaker_hp = "Wind Waker Trample HP %",
 		pbp_trample_no_attack = "Suppress Attacks in Trample",
-		pbp_trample_no_attack_tip = "Prevent Primal Beast's 0.6s attack swing from pausing movement and wasting 140u Trample steps.",
+		pbp_trample_no_attack_tip = "Stop right-click attacks while Trample is active so movement does not pause.",
 		pbp_trample_step_interval = "Zig-Zag Flip Interval",
-		pbp_trample_step_interval_tip = "How often the orbit/zig-zag swaps sides around the target.",
+		pbp_trample_step_interval_tip = "Minimum interval between direction flips in Zig-Zag mode.",
 
 		-- Smart Onslaught
-		pbp_onslaught_steer = "Auto-Steer & Curve Intercept",
-		pbp_onslaught_steer_tip = "Continuously steer Onslaught windup and active charge toward predicted target movement.",
+		pbp_onslaught_steer = "Auto-Steer & Intercept",
+		pbp_onslaught_steer_tip = "Steer Onslaught windup and charge toward predicted enemy movement.",
 		pbp_onslaught_auto_release = "Auto-Release on Hit / Kill",
-		pbp_onslaught_auto_release_tip = "Automatically trigger primal_beast_onslaught_release when charge distance guarantees impact or kill.",
-		pbp_onslaught_min_charge = "Min Charge Time (Early Release)",
-		pbp_onslaught_min_charge_tip = "Minimum charge duration before auto-releasing (ignored for lethal kills or urgent interrupts).",
+		pbp_onslaught_auto_release_tip = "Automatically trigger Onslaught Release as soon as range and aim guarantee an impact or kill.",
+		pbp_onslaught_min_charge = "Min Charge Time",
+		pbp_onslaught_min_charge_tip = "Minimum charge time before auto-releasing (ignored for kills or urgent interrupts).",
 		pbp_onslaught_cancel_danger = "Safe Cancel on Invuln",
-		pbp_onslaught_cancel_danger_tip = "Stop Onslaught windup if target becomes invulnerable/banished and no other enemy is in path.",
+		pbp_onslaught_cancel_danger_tip = "Cancel Onslaught windup if the target becomes invulnerable or banished.",
 		pbp_onslaught_overlap_trample = "Auto Trample Before Release",
-		pbp_onslaught_overlap_trample_tip = "Pop Trample right before releasing Onslaught (also works with manual/key Onslaught).",
+		pbp_onslaught_overlap_trample_tip = "Activate Trample right before releasing Onslaught.",
 
 		-- Smart Uproar
 		pbp_auto_uproar = "Enable Smart Uproar",
-		pbp_auto_uproar_tip = "Automatically activate Uproar at stack thresholds, for Aghanim Break waves, dispels, or survival.",
+		pbp_auto_uproar_tip = "Activate Uproar at stack thresholds, for Aghanim Break waves, armor saves, or dispels.",
 		pbp_uproar_min_stacks = "Auto Cast Min Stacks",
-		pbp_uproar_min_stacks_tip = "Auto-cast Uproar when reaching this many stacks with enemies in range.",
-		pbp_uproar_pre_combo_stacks = "Pre-Combo / Pulverize Stacks",
-		pbp_uproar_pre_combo_stacks_tip = "Pop Uproar at >= this many stacks right before Pulverize/Trample burst.",
-		pbp_uproar_scepter_break = "Aghanim Scepter Break Abuse",
-		pbp_uproar_scepter_break_tip = "Prioritize firing Uproar Scepter waves at passive-reliant heroes within 1250u.",
+		pbp_uproar_min_stacks_tip = "Use Uproar when reaching these stacks with reachable enemies.",
+		pbp_uproar_pre_combo_stacks = "Pre-Burst / Pulverize Stacks",
+		pbp_uproar_pre_combo_stacks_tip = "Use Uproar at >= this stack count before Pulverize or Trample.",
+		pbp_uproar_scepter_break = "Aghanim Scepter Break Waves",
+		pbp_uproar_scepter_break_tip = "Prioritize Aghanim Uproar waves against passive-reliant enemies within reachable wave range.",
 		pbp_uproar_save_hp = "Survival Armor HP %",
-		pbp_uproar_save_hp_tip = "Pop Uproar (with >= 2 stacks) when HP drops below this % in combat for bonus armor.",
+		pbp_uproar_save_hp_tip = "Use Uproar at low HP in combat for bonus armor.",
 		pbp_uproar_dispel = "Auto Dispel (Talent)",
-		pbp_uproar_dispel_tip = "Use Uproar immediately at >= 1 stack to dispel roots/slows/debuffs when Uproar Dispel talent is learned.",
+		pbp_uproar_dispel_tip = "Use Uproar to dispel roots and debuffs when the Uproar Dispel talent is learned.",
 
 		-- Auto KS & Interrupt
 		pbp_auto_ks = "Auto Killsteal",
-		pbp_auto_ks_tip = "Automatically finish low-HP heroes using enabled kill tools.",
+		pbp_auto_ks_tip = "Finish low-HP heroes ahead of time using enabled kill tools.",
 		pbp_ks_tools = "Killsteal Tools",
 		pbp_auto_interrupt = "Auto Interrupt",
-		pbp_auto_interrupt_tip = "Automatically interrupt enemy TP scrolls and dangerous channels.",
+		pbp_auto_interrupt_tip = "Interrupt enemy TP scrolls and channeled abilities.",
 		pbp_interrupt_tp = "Interrupt TP Scrolls",
-		pbp_interrupt_channels = "Interrupt Spells",
+		pbp_interrupt_channels = "Interrupt Abilities",
 		pbp_interrupt_tools = "Interrupt Tools",
 
 		-- Visuals
 		pbp_vis_enable = "Enable World Visuals",
-		pbp_vis_enable_tip = "Master switch for in-world circles, trajectories, and status HUD.",
-		pbp_vis_onslaught_line = "Onslaught Aim & Charge Reach",
-		pbp_vis_onslaught_line_tip = "Draw Onslaught charge path, live reach distance, and 190u hit width.",
+		pbp_vis_enable_tip = "Master switch for world circles, trajectories, and HUD.",
+		pbp_vis_onslaught_line = "Onslaught Aim & Reach",
+		pbp_vis_onslaught_line_tip = "Show Onslaught aim path, live charge reach, and impact width.",
 		pbp_vis_trample_ring = "Trample Radius & Timer",
-		pbp_vis_trample_ring_tip = "Draw Trample AoE circle around Primal Beast and active duration pill.",
-		pbp_vis_uproar_hud = "Uproar Stacks & Scepter Ring",
-		pbp_vis_uproar_hud_tip = "Show Uproar stack status and Aghanim wave reach when stacks are ready.",
-		pbp_vis_rock_range = "Shard Rock Throw Range & Target",
-		pbp_vis_rock_range_tip = "Show 550u min / 1800u max Rock Throw indicator when Shard is owned.",
-		pbp_vis_killable = "Killable Indicator",
+		pbp_vis_trample_ring_tip = "Draw Trample radius around Primal Beast and remaining timer.",
+		pbp_vis_uproar_hud = "Uproar Stacks & Aghanim Ring",
+		pbp_vis_uproar_hud_tip = "Show Uproar stacks and Aghanim wave radius.",
+		pbp_vis_rock_range = "Rock Throw Range (Shard)",
+		pbp_vis_rock_range_tip = "Show min/max Rock Throw range indicator when Shard is owned.",
+		pbp_vis_killable = "Killable Badge",
 		pbp_vis_killable_tip = "Show KILLABLE badge above enemies lethal to your burst.",
 		pbp_vis_status_hud = "Primal Beast Status HUD",
-		pbp_vis_status_hud_tip = "Show compact status pill near hero with active mode, Uproar stacks, and Trample/Onslaught state.",
+		pbp_vis_status_hud_tip = "Compact status panel near hero showing stacks and active mode.",
 		pbp_hud_killable = "KILLABLE",
 		pbp_hud_trample = "TRAMPLE",
 		pbp_hud_onslaught = "ONSLAUGHT",
@@ -522,54 +523,55 @@ local localization = qLocalization.new({
 
 		-- Target & HitRun & HUD
 		pbp_target_style = "Target Lock Style",
-		pbp_target_style_tip = "Locked keeps your initial combo target until released; Free dynamically switches.",
+		pbp_target_style_tip = "Locked keeps your initial combo target; Free switches dynamically.",
 		pbp_target_locked = "Locked",
 		pbp_target_free = "Free",
 		pbp_target_radius = "Search Radius",
-		pbp_target_radius_tip = "Maximum cursor search radius when acquiring targets.",
+		pbp_target_radius_tip = "Maximum cursor search radius for target selection.",
 		pbp_target_indicator = "Target Circle",
 		pbp_gear_target_ind = "Circle Style",
 		pbp_target_ind_size = "Size",
 		pbp_target_ind_alpha = "Opacity",
 		pbp_target_ind_color = "Color",
 		pbp_target_tracer = "Target Line",
-		pbp_target_tracer_tip = "Draw a line from Primal Beast to the current target.",
+		pbp_target_tracer_tip = "Draw a line from Primal Beast to the target.",
 		pbp_target_works_on = "Valid Targets",
 		pbp_target_works_on_tip = "Include Illusions, Clones, or Lone Druid Spirit Bear.",
 		pbp_target_unsafe = "Ignore Cursor Radius",
-		pbp_target_unsafe_tip = "Acquire the nearest valid enemy even if outside cursor search radius.",
+		pbp_target_unsafe_tip = "Pick the nearest valid enemy even outside cursor search radius.",
 
 		pbp_hitrun = "Hit and Run",
-		pbp_hitrun_tip = "Step between melee attacks when not actively Trample-orbiting.",
+		pbp_hitrun_tip = "Step between melee attacks when not actively orbiting with Trample.",
 		pbp_attack_in_combo = "Attack in Combo",
-		pbp_attack_in_combo_tip = "Issue right-click attacks between cooldowns when Trample isn't suppressing swings.",
+		pbp_attack_in_combo_tip = "Issue attacks between cooldowns when not suppressing swings in Trample.",
 		pbp_move_style = "Movement Style",
-		pbp_move_style_tip = "Choose how Combo moves when not orbiting.",
+		pbp_move_style_tip = "How Combo moves when not orbiting.",
 		pbp_move_enemy = "To Target",
 		pbp_move_cursor = "To Cursor",
 		pbp_move_none = "Stand Still",
 		pbp_no_target_mode = "No Target Action",
-		pbp_no_target_mode_tip = "Walk to cursor or stand still when Combo is held with no target.",
+		pbp_no_target_mode_tip = "Action when Combo is held without a target.",
 		pbp_no_target_move = "Move to Cursor",
 		pbp_no_target_idle = "Stand Still",
 		pbp_keep_distance = "Keep Distance %",
-		pbp_keep_distance_tip = "Preferred attack spacing % (0% = close melee).",
+		pbp_keep_distance_tip = "Preferred attack spacing %.",
 
 		pbp_inv_item_badges = "Inventory On/Off Badges",
-		pbp_inv_item_badges_tip = "Show clickable ON/OFF badges directly on your inventory slots.",
+		pbp_inv_item_badges_tip = "Show clickable ON/OFF badges directly on inventory slots.",
 		pbp_inv_hotkey_toggle = "Alt + Click Whole Slot",
-		pbp_inv_hotkey_toggle_tip = "Allow Alt+Click anywhere on an inventory slot to toggle its badge.",
+		pbp_inv_hotkey_toggle_tip = "Toggle item by Alt+Clicking anywhere on its slot.",
 		pbp_inv_ctrl_toggle = "Ctrl + Click Whole Slot",
-		pbp_inv_ctrl_toggle_tip = "Require Ctrl+Click on slot instead of clicking the small corner badge.",
+		pbp_inv_ctrl_toggle_tip = "Require Ctrl+Click on slot instead of clicking the badge.",
 	},
 
 	ru = {
 		-- Groups
-		pbp_group_combo = "Комбо и инициация",
+		pbp_group_combo = "Основные и клавиши",
 		pbp_group_items = "Предметы и приоритет",
-		pbp_group_escape = "Побег и фарм",
+		pbp_group_neutrals = "Нейтральные предметы",
+		pbp_group_escape = "Настройки побега",
 		pbp_group_update = "Автообновление",
-		pbp_group_trample = "Абуз Trample (шаг 140u)",
+		pbp_group_trample = "Абуз Trample",
 		pbp_group_onslaught = "Умный Onslaught",
 		pbp_group_uproar = "Умный Uproar и Аганим",
 		pbp_group_auto = "Авто-киллстил и сбив",
@@ -580,17 +582,17 @@ local localization = qLocalization.new({
 
 		-- Auto Update
 		pbp_upd_mode = "Режим",
-		pbp_upd_mode_tip = "Спросить: показывает компактную карточку с изменениями и выбором. Авто: ставит тихо в главном меню. Выкл: только ручная проверка.",
+		pbp_upd_mode_tip = "Спросить: показывает карточку обновления. Авто: ставит тихо в главном меню. Выкл: только ручная проверка.",
 		pbp_upd_m_ask = "Спросить",
 		pbp_upd_m_auto = "Авто",
 		pbp_upd_m_off = "Выкл",
-		pbp_upd_status_lbl = "v1.0.0",
+		pbp_upd_status_lbl = "v1.1.0",
 		pbp_upd_check = "Проверить / Обновить",
-		pbp_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
+		pbp_upd_check_tip = "Проверить новую версию на GitHub.",
 		pbp_upd_changelog = "Что нового",
-		pbp_upd_changelog_tip = "Показать список изменений текущей или новой версии.",
+		pbp_upd_changelog_tip = "Показать список изменений версии.",
 		pbp_upd_reload = "Перезагрузить скрипты",
-		pbp_upd_reload_tip = "Перезагрузить скрипты Umbrella для применения обновления.",
+		pbp_upd_reload_tip = "Перезагрузить скрипты для применения обновления.",
 		pbp_upd_st_idle = "%s (актуальная)",
 		pbp_upd_st_checking = "%s (проверка...)",
 		pbp_upd_st_downloading = "Скачивание %s...",
@@ -616,27 +618,27 @@ local localization = qLocalization.new({
 		pbp_upd_toast_avail = "[Primal Beast Pro] Доступна новая версия %s",
 		pbp_upd_toast_latest = "[Primal Beast Pro] У вас уже последняя версия (%s)",
 		pbp_upd_toast_dedup = "[Primal Beast Pro] Удалено дубликатов: %d, оставлен primal_beast.lua.",
-		pbp_upd_toast_dedup_lock = "[Primal Beast Pro] Найдено дубликатов в scripts/: %d (не удалось удалить автоматически). Удалите лишние primal_beast*.lua вручную.",
+		pbp_upd_toast_dedup_lock = "[Primal Beast Pro] Найдено дубликатов: %d. Удалите лишние primal_beast*.lua вручную.",
 
 		-- Main / Combo
 		pbp_enable = "Включено",
 		pbp_enable_tip = "Главный переключатель Primal Beast Pro.",
 		pbp_gear_core = "Тайминги и защита",
 		pbp_debug = "Debug Log",
-		pbp_debug_tip = "Записывать подробные логи комбо, Trample, Onslaught и апдейтера в debug.log.",
-		pbp_manual_pause = "Авто-пауза после ручного каста",
-		pbp_manual_pause_tip = "Приостанавливать пассивные авто-функции после вашего ручного нажатия скилла/предмета.",
+		pbp_debug_tip = "Записывать подробные логи работы комбо и способностей.",
+		pbp_manual_pause = "Пауза после ручного каста",
+		pbp_manual_pause_tip = "Кратковременная пауза пассивных функций после вашего ручного нажатия скилла.",
 		pbp_fog_combo_time = "Память цели в тумане",
-		pbp_fog_combo_time_tip = "Продолжать вести и предугадывать цель комбо, недавно зашедшую в туман войны.",
-		pbp_protect_pulverize = "Блок приказов в Pulverize",
-		pbp_protect_pulverize_tip = "Блокирует ходьбу, атаки, Blink и лишние предметы во время канала Pulverize, чтобы не сбить ульт.",
+		pbp_fog_combo_time_tip = "Вести цель комбо, недавно зашедшую в туман войны.",
+		pbp_protect_pulverize = "Защита канала Pulverize",
+		pbp_protect_pulverize_tip = "Не даёт движению, атакам и предметам случайно сбить ульт Pulverize.",
 		pbp_shield_smart = "Умный обход Lotus / BKB",
-		pbp_shield_smart_tip = "Пропускать направленные предметы в активный Lotus Orb, Mirror Shield, Counterspell или BKB.",
-		pbp_umbrella_synergy = "Синергия с очередью Humanizer",
-		pbp_umbrella_synergy_tip = "Учитывать глубину очереди Humanizer, чтобы движение и касты шли быстро и без флуда.",
+		pbp_shield_smart_tip = "Не тратить направленные предметы в Lotus Orb, Mirror Shield, Counterspell и BKB.",
+		pbp_umbrella_synergy = "Синергия очереди приказов",
+		pbp_umbrella_synergy_tip = "Регулирует частоту приказов, чтобы движение и касты шли плавно и без задержек.",
 
 		pbp_combo_key = "Клавиша комбо",
-		pbp_combo_key_tip = "Удерживайте для полного прокаста: Blink/Harpoon/Onslaught -> баффы/BKB -> Trample-орбита -> Pulverize -> Rock Throw.",
+		pbp_combo_key_tip = "Удерживайте для полного прокаста: инициация, предметы, Trample, Pulverize и Rock Throw.",
 		pbp_bind_combo = "Полное комбо",
 		pbp_gear_combo = "Логика комбо",
 		pbp_combo_blink_mode = "Режим Blink",
@@ -645,33 +647,33 @@ local localization = qLocalization.new({
 		pbp_blink_init = "Инициация",
 		pbp_blink_smart = "Умный",
 		pbp_combo_onslaught_mode = "Onslaught в комбо",
-		pbp_combo_onslaught_mode_tip = "Когда комбо должно использовать разбег Onslaught.",
+		pbp_combo_onslaught_mode_tip = "Когда комбо использует разбег Onslaught.",
 		pbp_ons_off = "Выкл",
 		pbp_ons_gap = "Сближение / Догон",
 		pbp_ons_always = "Всегда в радиусе",
 		pbp_combo_trample_overlap = "Связка Onslaught + Trample",
-		pbp_combo_trample_overlap_tip = "Прожимать Trample прямо перед отпусканием Onslaught для серии ударов на скорости 1200 u/s.",
+		pbp_combo_trample_overlap_tip = "Включать Trample прямо перед выпуском Onslaught для дополнительного урона по пути.",
 		pbp_combo_rock_chain = "Чейн-стан Rock Throw (Shard)",
-		pbp_combo_rock_chain_tip = "Автоматически кидать камень с упреждением (550-1800u) после Pulverize или по убегающей цели.",
+		pbp_combo_rock_chain_tip = "Кидать камень с упреждением после Pulverize или по убегающей цели.",
 		pbp_combo_pre_bkb = "BKB перед Pulverize",
-		pbp_combo_pre_bkb_tip = "Прожимать Black King Bar перед ультом при угрозе сбива или наличии врагов рядом.",
+		pbp_combo_pre_bkb_tip = "Активировать Black King Bar перед ультом при угрозе сбива.",
 		pbp_combo_pre_shiva = "Shiva перед Pulverize",
-		pbp_combo_pre_shiva_tip = "Прожимать Shiva's Guard перед/во время ульта для замедления и усиления маг. урона.",
+		pbp_combo_pre_shiva_tip = "Активировать Shiva's Guard перед или во время ульта.",
 		pbp_combo_pre_blademail = "Blade Mail перед Pulverize",
-		pbp_combo_pre_blademail_tip = "Прожимать Blade Mail перед ультом или плотным залётом под Trample.",
+		pbp_combo_pre_blademail_tip = "Активировать Blade Mail перед ультом или врывом.",
 		pbp_combo_bkb_pierce_ult = "Pulverize сквозь BKB",
-		pbp_combo_bkb_pierce_ult_tip = "Разрешить хватать Pulverize цели под невосприимчивостью к эффектам ради удержания.",
+		pbp_combo_bkb_pierce_ult_tip = "Хватать ультом цели с невосприимчивостью к эффектам для удержания.",
 		pbp_aoe_cluster = "Смещение под кластер врагов",
-		pbp_aoe_cluster_tip = "Смещать точку Blink / Onslaught / Rock Throw, чтобы задеть больше врагов рядом.",
+		pbp_aoe_cluster_tip = "Сдвигать точку Blink, Onslaught и Rock Throw, чтобы задеть больше врагов.",
 
 		pbp_trample_key = "Клавиша абуза Trample",
-		pbp_trample_key_tip = "Удерживайте для активации Trample и максимального числа проков (каждые 140u) вокруг цели.",
-		pbp_bind_trample = "Орбита Trample",
+		pbp_trample_key_tip = "Удерживайте для активации Trample и непрерывного кружения вокруг цели для макс. урона.",
+		pbp_bind_trample = "Абуз Trample",
 		pbp_onslaught_key = "Клавиша прицела Onslaught",
-		pbp_onslaught_key_tip = "Удерживайте для разгона, авто-руления и мгновенного отпускания Onslaught в упреждение.",
+		pbp_onslaught_key_tip = "Удерживайте для разгона, авто-руления и раннего выпуска Onslaught в цель.",
 		pbp_bind_onslaught = "Прицел Onslaught",
 		pbp_combo_abilities = "Способности в комбо",
-		pbp_combo_abilities_tip = "Выберите способности Primal Beast, которые разрешено жать в комбо.",
+		pbp_combo_abilities_tip = "Выберите способности, которые разрешено использовать в комбо.",
 
 		-- Items
 		pbp_items_enable = "Использовать предметы",
@@ -680,24 +682,24 @@ local localization = qLocalization.new({
 		pbp_bkb_enemies = "BKB мин. врагов",
 		pbp_bkb_enemies_tip = "Минимум врагов рядом для автоматического прожима BKB в бою.",
 		pbp_bkb_hp = "Порог HP для BKB",
-		pbp_bkb_hp_tip = "Прожимать BKB в бою, если здоровье упало ниже указанного процента.",
+		pbp_bkb_hp_tip = "Прожимать BKB, если здоровье упало ниже указанного процента.",
 		pbp_self_items_outside = "Защитные предметы вне комбо",
-		pbp_self_items_outside_tip = "Разрешить авто-прожим Lotus, Blade Mail, Pipe, Crimson, BKB при угрозе вне клавиши комбо.",
+		pbp_self_items_outside_tip = "Разрешить авто-прожим защитных предметов при угрозе вне клавиши комбо.",
 		pbp_auto_wand_faerie = "Авто Magic Wand / Stick / Faerie",
-		pbp_auto_wand_faerie_tip = "Автоматически прожимать стики, Holy Locket или Faerie Fire на критическом HP.",
+		pbp_auto_wand_faerie_tip = "Автоматически прожимать стики, Holy Locket или Faerie Fire при низком HP.",
 		pbp_wand_hp_pct = "Порог HP для стиков",
 		pbp_hex_no_overlap = "Без наложения контроля",
-		pbp_hex_no_overlap_tip = "Не накладывать Hex/Abyssal, пока цель уже в стане или хексе.",
+		pbp_hex_no_overlap_tip = "Не накладывать Hex и Abyssal, пока цель уже в контроле.",
 		pbp_refresher_min_cd = "Мин. КД для Refresher",
-		pbp_refresher_min_cd_tip = "Сколько скиллов/предметов должно быть в КД перед прожимом Refresher Orb.",
+		pbp_refresher_min_cd_tip = "Сколько скиллов и предметов должно быть в КД перед Refresher Orb.",
 		pbp_off_items = "Атакующие и утилити предметы",
 		pbp_off_items_tip = "Перетаскивайте для смены приоритета. Снимите галочку для отключения.",
 		pbp_self_items = "Защитные и скорость",
-		pbp_self_items_tip = "Перетаскивайте для приоритета BKB, Phase Boots, Blade Mail, Lotus, Pipe и др.",
+		pbp_self_items_tip = "Перетаскивайте для смены приоритета защитных предметов.",
 		pbp_linkens = "Сбив Linken's Sphere",
-		pbp_linkens_tip = "Приоритет предметов для снятия Linken's перед Pulverize / Hex.",
-		pbp_neutrals_enable = "Нейтральные предметы",
-		pbp_neutrals_enable_tip = "Включить использование атакующих и защитных нейтралок.",
+		pbp_linkens_tip = "Приоритет предметов для снятия Linken's Sphere.",
+		pbp_neutrals_enable = "Использовать нейтралки",
+		pbp_neutrals_enable_tip = "Включить атакующие и защитные нейтральные предметы.",
 		pbp_gear_neutrals = "Пороги нейтралок",
 		pbp_neutral_save_hp = "HP % для сейв-нейтралок",
 		pbp_fallen_sky_ctrl = "Fallen Sky под контроль",
@@ -707,73 +709,73 @@ local localization = qLocalization.new({
 
 		-- Escape & Farm
 		pbp_escape_key = "Клавиша побега (Escape)",
-		pbp_escape_key_tip = "Удерживайте для диспела, сейв-предметов и отхода через Onslaught / Blink.",
+		pbp_escape_key_tip = "Удерживайте для диспела, прожима защитных/мобильных предметов и нейтралок, а также отхода на Onslaught.",
 		pbp_bind_escape = "Побег",
 		pbp_wave_clear_key = "Клавиша фарма / пуша",
-		pbp_wave_clear_key_tip = "Удерживайте для быстрого фарма крипов, стаков или Рошана через Trample-зигзаг + Uproar.",
+		pbp_wave_clear_key_tip = "Удерживайте для быстрого фарма крипов и Рошана через Trample и Uproar.",
 		pbp_bind_wave_clear = "Фарм волн",
 		pbp_escape_dir = "Направление побега",
 		pbp_escape_dir_tip = "Куда направлять Blink, Force Staff и Onslaught при побеге.",
 		pbp_dir_fountain = "На фонтан",
 		pbp_dir_cursor = "К курсору",
 		pbp_dir_away = "От врагов",
-		pbp_escape_items = "Предметы для побега",
-		pbp_escape_items_tip = "Предметы, используемые в режиме побега (перетаскивайте для приоритета).",
+		pbp_escape_items = "Предметы и нейтралки для побега",
+		pbp_escape_items_tip = "Предметы и нейтральные артефакты для побега (перетаскивайте для приоритета).",
 		pbp_escape_onslaught_quick = "Быстрый выпуск при погоне",
-		pbp_escape_onslaught_quick_tip = "Время быстрого выпуска Onslaught при побеге, если милишный враг вплотную (оттолкнёт его).",
+		pbp_escape_onslaught_quick_tip = "Задержка быстрого отпускания Onslaught при побеге, если враг бежит вплотную.",
 
 		-- Trample Abuse
-		pbp_trample_orbit_enable = "Включить абуз шага 140u",
-		pbp_trample_orbit_enable_tip = "Непрерывное движение по плотной орбите/зигзагу вокруг цели для макс. частоты ударов Trample.",
+		pbp_trample_orbit_enable = "Включить орбиту в Trample",
+		pbp_trample_orbit_enable_tip = "Непрерывное движение вокруг цели во время Trample для максимальной частоты урона.",
 		pbp_trample_style = "Траектория движения",
-		pbp_trample_style_tip = "Адаптивная орбита кружит вокруг цели; Зигзаг бегает через хитбокс; Следование идёт в упреждение.",
-		pbp_trample_s_orbit = "Адаптивная орбита + зигзаг",
-		pbp_trample_s_zigzag = "Плотный зигзаг",
+		pbp_trample_style_tip = "Плавная орбита кружит вокруг цели без торможения; Зигзаг проходит туда-обратно; Преследование бежит в упреждение.",
+		pbp_trample_s_orbit = "Плавная орбита",
+		pbp_trample_s_zigzag = "Широкий зигзаг",
 		pbp_trample_s_follow = "Преследование цели",
-		pbp_trample_auto_phase = "Авто Phase Boots под Trample",
-		pbp_trample_auto_phase_tip = "Прожимать Phase Boots при Trample для макс. скорости и прохода сквозь юнитов.",
-		pbp_trample_auto_shiva = "Авто Shiva под Trample",
-		pbp_trample_auto_shiva_tip = "Прожимать Shiva's Guard во время орбиты Trample, чтобы цель не убежала.",
+		pbp_trample_auto_phase = "Авто Phase Boots в Trample",
+		pbp_trample_auto_phase_tip = "Активировать Phase Boots при Trample для скорости и прохода сквозь юнитов.",
+		pbp_trample_auto_shiva = "Авто Shiva в Trample",
+		pbp_trample_auto_shiva_tip = "Активировать Shiva's Guard при Trample по врагам рядом.",
 		pbp_trample_windwaker = "Wind Waker полёт в Trample",
-		pbp_trample_windwaker_tip = "Поднимать себя в Wind Waker при фокусе на низком HP: неуязвимый полёт продолжает наносить урон Trample.",
+		pbp_trample_windwaker_tip = "Поднимать себя в Wind Waker на низком HP: герой неуязвим, а Trample продолжает наносить урон.",
 		pbp_trample_windwaker_hp = "HP % для Wind Waker в Trample",
-		pbp_trample_no_attack = "Не бить с руки под Trample",
-		pbp_trample_no_attack_tip = "Отключает автоатаки (замах 0.6с) во время Trample, чтобы не терять шаги по 140u.",
+		pbp_trample_no_attack = "Не бить с руки в Trample",
+		pbp_trample_no_attack_tip = "Не бьёт с руки во время активного Trample, чтобы герой не останавливался на замах.",
 		pbp_trample_step_interval = "Интервал смены стороны",
-		pbp_trample_step_interval_tip = "Как часто орбита/зигзаг меняет направление вокруг цели.",
+		pbp_trample_step_interval_tip = "Минимальный интервал разворота в режиме зигзага.",
 
 		-- Smart Onslaught
 		pbp_onslaught_steer = "Авто-руление в упреждение",
-		pbp_onslaught_steer_tip = "Плавно докручивает размах и сам рывок Onslaught в предсказанную позицию цели.",
-		pbp_onslaught_auto_release = "Авто-выпуск при гаранте попадания",
-		pbp_onslaught_auto_release_tip = "Мгновенно прожимает primal_beast_onslaught_release, когда дальности и угла хватает для удара/килла.",
+		pbp_onslaught_steer_tip = "Плавно докручивает разгон и рывок Onslaught в предсказанную позицию цели.",
+		pbp_onslaught_auto_release = "Авто-выпуск при гаранте удара",
+		pbp_onslaught_auto_release_tip = "Мгновенно отпускает Onslaught, когда дальности и угла достаточно для удара или добивания.",
 		pbp_onslaught_min_charge = "Мин. время разгона",
-		pbp_onslaught_min_charge_tip = "Минимальный заряд перед ранним выпуском (игнорируется при добивании или сбиве TP/каста).",
-		pbp_onslaught_cancel_danger = "Отмена размаха при неуязвимости",
-		pbp_onslaught_cancel_danger_tip = "Останавливать размах Onslaught, если цель ушла в неуязвимость/астрал и других целей нет.",
+		pbp_onslaught_min_charge_tip = "Минимальный заряд перед выпуском (игнорируется при добивании или сбиве TP/каста).",
+		pbp_onslaught_cancel_danger = "Отмена при неуязвимости цели",
+		pbp_onslaught_cancel_danger_tip = "Останавливать разгон Onslaught, если цель ушла в неуязвимость или астрал.",
 		pbp_onslaught_overlap_trample = "Авто Trample перед выпуском",
-		pbp_onslaught_overlap_trample_tip = "Прожимать Trample перед выпуском длинного Onslaught (работает и при ручном/клавишном запуске).",
+		pbp_onslaught_overlap_trample_tip = "Включать Trample прямо перед выпуском длинного Onslaught.",
 
 		-- Smart Uproar
 		pbp_auto_uproar = "Включить умный Uproar",
-		pbp_auto_uproar_tip = "Автоматически прожимает Uproar по стакам, под Аганим-волны Break, для диспела и брони.",
+		pbp_auto_uproar_tip = "Автоматически прожимает Uproar по стакам, под волны Аганима, для брони и диспела, если рядом есть враги.",
 		pbp_uproar_min_stacks = "Мин. стаков для авто-каста",
-		pbp_uproar_min_stacks_tip = "Авто-прожим Uproar при достижении этого числа стаков рядом с врагами.",
+		pbp_uproar_min_stacks_tip = "Использовать Uproar при достижении этого числа стаков, когда враг в зоне поражения.",
 		pbp_uproar_pre_combo_stacks = "Стаки перед Pulverize / Trample",
-		pbp_uproar_pre_combo_stacks_tip = "Прожимать Uproar при >= указанных стаках прямо перед врывом или ультом.",
+		pbp_uproar_pre_combo_stacks_tip = "Прожимать Uproar перед ультом или Trample, когда враг рядом.",
 		pbp_uproar_scepter_break = "Абуз волн Аганима (Break)",
-		pbp_uproar_scepter_break_tip = "Приоритетно выпускать волны Аганима по героям с сильными пассивками (PA, BB, Timber, Huskar и др.).",
+		pbp_uproar_scepter_break_tip = "Приоритетно выпускать волны Аганима по героям с пассивками, если волна гарантированно долетит.",
 		pbp_uproar_save_hp = "HP % для сейв-брони",
-		pbp_uproar_save_hp_tip = "Прожимать Uproar (>= 2 стаков) при падении HP ради бонусной брони.",
+		pbp_uproar_save_hp_tip = "Прожимать Uproar при падении HP в бою ради дополнительной брони.",
 		pbp_uproar_dispel = "Авто-диспел (с талантом)",
-		pbp_uproar_dispel_tip = "Мгновенно жать Uproar от 1+ стака для снятия рутов/замедлений при взятом таланте на диспел.",
+		pbp_uproar_dispel_tip = "Снимать руты и опасные дебаффы через Uproar при взятом таланте на диспел.",
 
 		-- Auto KS & Interrupt
 		pbp_auto_ks = "Авто-киллстил",
-		pbp_auto_ks_tip = "Автоматически добивать врагов с низким HP выбранными инструментами.",
+		pbp_auto_ks_tip = "Заранее рассчитывает урон с учётом резистов/барьеров и добивает врагов выбранными инструментами.",
 		pbp_ks_tools = "Инструменты добивания",
 		pbp_auto_interrupt = "Авто-сбив кастов и TP",
-		pbp_auto_interrupt_tip = "Автоматически сбивать телепорты и опасные ченнелинги врагов.",
+		pbp_auto_interrupt_tip = "Автоматически сбивает телепорты и ченнелинг-способности врагов.",
 		pbp_interrupt_tp = "Сбивать TP",
 		pbp_interrupt_channels = "Сбивать способности",
 		pbp_interrupt_tools = "Инструменты сбива",
@@ -782,17 +784,17 @@ local localization = qLocalization.new({
 		pbp_vis_enable = "Включить визуалы",
 		pbp_vis_enable_tip = "Главный переключатель отрисовки радиусов, линий и HUD.",
 		pbp_vis_onslaught_line = "Линия и дальность Onslaught",
-		pbp_vis_onslaught_line_tip = "Отрисовка направления разбега, текущей дальности заряда и ширины удара 190u.",
+		pbp_vis_onslaught_line_tip = "Показывает направление разбега и текущую дальность заряда Onslaught.",
 		pbp_vis_trample_ring = "Радиус и таймер Trample",
-		pbp_vis_trample_ring_tip = "Круг поражения Trample вокруг героя и таймер действия.",
+		pbp_vis_trample_ring_tip = "Отрисовка радиуса Trample и таймера действия.",
 		pbp_vis_uproar_hud = "Стаки Uproar и радиус Аганима",
-		pbp_vis_uproar_hud_tip = "Индикатор накопленных стаков Uproar и дальности волн при наличии Scepter.",
+		pbp_vis_uproar_hud_tip = "Индикатор стаков Uproar и дальности волн с Аганимом.",
 		pbp_vis_rock_range = "Дистанция Rock Throw (Shard)",
-		pbp_vis_rock_range_tip = "Подсветка мин./макс. зоны броска камня (550-1800u) при наличии Shard.",
+		pbp_vis_rock_range_tip = "Подсветка минимальной и максимальной зоны броска камня.",
 		pbp_vis_killable = "Индикатор «УБИВАЮ»",
 		pbp_vis_killable_tip = "Показывать бейдж над врагами, которых хватает урона добить.",
 		pbp_vis_status_hud = "Статус-HUD Primal Beast",
-		pbp_vis_status_hud_tip = "Компактная плашка у героя со стаками Uproar и текущим режимом абуза.",
+		pbp_vis_status_hud_tip = "Компактная плашка у героя со стаками Uproar и текущим режимом.",
 		pbp_hud_killable = "УБИВАЮ",
 		pbp_hud_trample = "TRAMPLE",
 		pbp_hud_onslaught = "ONSLAUGHT",
@@ -818,23 +820,23 @@ local localization = qLocalization.new({
 		pbp_target_works_on = "Допустимые цели",
 		pbp_target_works_on_tip = "Включить иллюзии, клонов или медведя Lone Druid.",
 		pbp_target_unsafe = "Игнорировать радиус курсора",
-		pbp_target_unsafe_tip = "Брать ближайшего врага, даже если курсор далеко.",
+		pbp_target_unsafe_tip = "Выбирать ближайшего врага, даже если курсор далеко.",
 
 		pbp_hitrun = "Хит-энд-ран",
 		pbp_hitrun_tip = "Подшагивать между атаками, когда не активна орбита Trample.",
 		pbp_attack_in_combo = "Бить с руки в комбо",
-		pbp_attack_in_combo_tip = "Наносить автоатаки в окнах между скиллами (если Trample не подавляет замахи).",
+		pbp_attack_in_combo_tip = "Наносить автоатаки в окнах между способностями.",
 		pbp_move_style = "Стиль движения",
 		pbp_move_style_tip = "Куда двигаться в комбо вне орбиты Trample.",
 		pbp_move_enemy = "К цели",
 		pbp_move_cursor = "К курсору",
 		pbp_move_none = "Стоять на месте",
 		pbp_no_target_mode = "Без цели в комбо",
-		pbp_no_target_mode_tip = "Идти за курсором или стоять на месте, если рядом нет целей.",
+		pbp_no_target_mode_tip = "Действие, если рядом нет целей при удержании комбо.",
 		pbp_no_target_move = "Идти к курсору",
 		pbp_no_target_idle = "Стоять на месте",
 		pbp_keep_distance = "Дистанция атаки %",
-		pbp_keep_distance_tip = "Процент от дальности атаки (0% — вплотную для милишника).",
+		pbp_keep_distance_tip = "Желаемая дистанция атаки в процентах.",
 
 		pbp_inv_item_badges = "Кнопки Вкл/Выкл на слотах",
 		pbp_inv_item_badges_tip = "Показывать кликабельные бейджи прямо на слотах инвентаря.",
@@ -856,7 +858,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.0.0",
+	VERSION = "v1.1.0",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -870,21 +872,34 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Релиз Primal Beast Pro v1.0.0 для Umbrella v2.0 (Heroes -> Hero List -> Primal Beast Pro)",
-			"Абуз Trample (шаг 140u): адаптивная орбита/зигзаг без срыва замахом, авто Phase Boots, опц. Shiva и Wind Waker Air-Walk, связка Onslaught + Trample на скорости 1200 u/s",
-			"Умный Onslaught: предикт перехвата, авто-руление (70°/с в размахе, 50°/с в беге) и авто-выпуск primal_beast_onslaught_release при гарантированном попадании/килле",
-			"Умный Uproar (5-стак берст, волны Break с Аганимом, сейв-броня и авто-диспел с талантом) + Pre-Pulverize (BKB/Shiva/Blade Mail/Trample) с блокировкой сбива ульта и чейн-станом Shard Rock Throw (550-1800u)",
-			"Полная синергия предметов, Escape, Фарм/Пуш (Wave Clear), Авто-киллстил/сбив, визуалы в мире, бейджи инвентаря и автообновление с GitHub (ro33-it/Primal_Beast)",
+			"Переработан абуз Trample и клавиша Trample: сближение при дальности, плавная орбита по касательной без дергания каждые 0.18с",
+			"Починена клавиша Побега (Escape): сначала прожимаются сейв/мобильные предметы и все защитные нейтралки, затем Onslaught",
+			"Починен Rock Throw в Авто-сбиве (учёт сплеша вблизи и остатка TP), добавлены Onslaught, Harpoon, Atos и Gleipnir в сбив",
+			"Улучшен Авто-киллстил (ранний расчёт времени полёта/разгона, Spell Amp для физ. спеллов, Uproar Scepter, Pulverize) + точная проверка врагов в Uproar/Аганиме + порядок настроек и очищенные описания",
 		},
 		en = {
-			"Initial release of Primal Beast Pro v1.0.0 for Umbrella v2.0 (Heroes -> Hero List -> Primal Beast Pro)",
-			"Trample 140u step-distance abuse: adaptive orbit/zig-zag with attack-swing suppression, auto Phase Boots, optional Shiva & Wind Waker Air-Walk, and 1200 u/s Onslaught+Trample overlap",
-			"Smart Onslaught engine: intercept prediction, windup/charge auto-steering (70/50 deg/s), and automatic early release (primal_beast_onslaught_release) on guaranteed hit/kill/interrupt",
-			"Smart Uproar (5-stack burst, Aghanim Scepter Break waves, survival armor, talent auto-dispel) + Pre-Pulverize BKB/Shiva/Blade Mail/Trample with channel lockout & Shard Rock Throw (550-1800u) chain stun",
-			"Full item synergy, Escape, Wave Clear / Jungle Trample, Auto KS/Interrupt, world visuals, inventory badges, and built-in GitHub auto-updater (ro33-it/Primal_Beast)",
+			"Reworked Trample Abuse & keybind: gap-closes smoothly when out of range and orbits tangentially without 0.18s jitter reversals",
+			"Fixed Escape key: activates defensive/mobility items and all defensive neutrals before Onslaught instead of skipping them",
+			"Fixed Rock Throw in Auto Interrupt (near-range splash + TP timer check) and added Onslaught, Harpoon, Atos, Gleipnir",
+			"Improved Auto Killsteal (predictive cast lead, physical spell amp, Uproar Scepter & Pulverize), strict Uproar/Aghanim target reachability, balanced Main Settings layout, and clean descriptions",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.0",
+			ru = {
+				"Переработан абуз Trample и клавиша Trample: сближение при дальности, плавная орбита по касательной без дергания каждые 0.18с",
+				"Починена клавиша Побега (Escape): сначала прожимаются сейв/мобильные предметы и все защитные нейтралки, затем Onslaught",
+				"Починен Rock Throw в Авто-сбиве (учёт сплеша вблизи и остатка TP), добавлены Onslaught, Harpoon, Atos и Gleipnir в сбив",
+				"Улучшен Авто-киллстил (ранний расчёт времени полёта/разгона, Spell Amp для физ. спеллов, Uproar Scepter, Pulverize) + точная проверка врагов в Uproar/Аганиме + порядок настроек и очищенные описания",
+			},
+			en = {
+				"Reworked Trample Abuse & keybind: gap-closes smoothly when out of range and orbits tangentially without 0.18s jitter reversals",
+				"Fixed Escape key: activates defensive/mobility items and all defensive neutrals before Onslaught instead of skipping them",
+				"Fixed Rock Throw in Auto Interrupt (near-range splash + TP timer check) and added Onslaught, Harpoon, Atos, Gleipnir",
+				"Improved Auto Killsteal (predictive cast lead, physical spell amp, Uproar Scepter & Pulverize), strict Uproar/Aghanim target reachability, balanced Main Settings layout, and clean descriptions",
+			},
+		},
 		{
 			ver = "v1.0.0",
 			ru = {
@@ -1052,8 +1067,10 @@ local K = {
 	NEUTRAL_OFF_ORDER = { "fallen_sky", "jidi_pollen_bag", "crippling_crossbow", "brick", "heavy_blade", "demonicon", "riftshadow_prism", "kobold_cup" },
 	NEUTRAL_DEF_ORDER = { "minotaur_horn", "psychic_headband", "idol_of_screeauk", "ash_legion_shield", "metamorphic_mandible", "seeds_of_serenity", "polliwog_charm", "mana_draught", "flicker" },
 	ESCAPE_ITEMS_ORDER = {
-		"fallen_sky", "phase_boots", "wind_waker", "eul", "force_staff", "hurricane_pike",
-		"disperser", "manta", "lotus", "bkb", "minotaur_horn", "glimmer", "silver_edge", "shadow_blade", "caduceus",
+		"blink", "fallen_sky", "phase_boots", "flicker", "wind_waker", "eul", "force_staff", "hurricane_pike",
+		"caduceus", "psychic_headband", "disperser", "manta", "lotus", "bkb", "minotaur_horn",
+		"ash_legion_shield", "idol_of_screeauk", "metamorphic_mandible", "polliwog_charm", "seeds_of_serenity",
+		"glimmer", "silver_edge", "shadow_blade",
 	},
 	LINK_ORDER = {
 		"force_staff", "caduceus", "hurricane_pike", "harpoon", "atos", "eul", "wind_waker",
@@ -1257,12 +1274,13 @@ do
 	local tab = UI.Create("Heroes", "Hero List", "Primal Beast Pro")
 	tab:Image(K.HERO_ICON)
 
-	-- 1. Main Settings
+	-- 1. Main Settings (clean balanced two-column layout)
 	local p_main = tab:Create("Main Settings")
 	local g_combo = p_main:Create("pbp_group_combo", Enum.GroupSide.Left)
+	local g_escape = p_main:Create("pbp_group_escape", Enum.GroupSide.Left)
+	local g_upd = p_main:Create("pbp_group_update", Enum.GroupSide.Left)
 	local g_items = p_main:Create("pbp_group_items", Enum.GroupSide.Right)
-	local g_escape = p_main:Create("pbp_group_escape", Enum.GroupSide.Right)
-	local g_upd = p_main:Create("pbp_group_update", Enum.GroupSide.Right)
+	local g_neutrals = p_main:Create("pbp_group_neutrals", Enum.GroupSide.Right)
 
 	ui.enable = g_combo:Switch("pbp_enable", true, "\u{f011}")
 	ui.enable:ToolTip("pbp_enable_tip")
@@ -1315,6 +1333,14 @@ do
 	ui.onslaught_key:ToolTip("pbp_onslaught_key_tip")
 	ui.onslaught_key:Properties(L("pbp_bind_onslaught"))
 
+	ui.escape_key = g_combo:Bind("pbp_escape_key", Enum.ButtonCode.KEY_NONE, "\u{f70c}")
+	ui.escape_key:ToolTip("pbp_escape_key_tip")
+	ui.escape_key:Properties(L("pbp_bind_escape"))
+
+	ui.wave_clear_key = g_combo:Bind("pbp_wave_clear_key", Enum.ButtonCode.KEY_NONE, K.SPELLS.trample.icon)
+	ui.wave_clear_key:ToolTip("pbp_wave_clear_key_tip")
+	ui.wave_clear_key:Properties(L("pbp_bind_wave_clear"))
+
 	ui.combo_abilities = g_combo:MultiSelect("pbp_combo_abilities", {
 		{ K.SPELLS.onslaught.menu, K.SPELLS.onslaught.icon, true },
 		{ K.SPELLS.trample.menu, K.SPELLS.trample.icon, true },
@@ -1325,7 +1351,42 @@ do
 	ui.combo_abilities:Icon("\u{f0d0}")
 	ui.combo_abilities:ToolTip("pbp_combo_abilities_tip")
 
-	-- Items Group
+	-- Escape Settings Group (Left side beneath keybinds)
+	ui.escape_dir = g_escape:Combo("pbp_escape_dir", { "pbp_dir_fountain", "pbp_dir_cursor", "pbp_dir_away" }, 0)
+	ui.escape_dir:Icon("\u{f124}")
+	ui.escape_dir:ToolTip("pbp_escape_dir_tip")
+
+	local esc_list = {}
+	for _, id in ipairs(K.ESCAPE_ITEMS_ORDER) do
+		local d = K.ITEMS[id]
+		esc_list[#esc_list + 1] = { d.menu, d.icon, true }
+	end
+	ui.escape_items = g_escape:MultiSelect("pbp_escape_items", esc_list, false)
+	ui.escape_items:Icon("\u{f3ed}")
+	ui.escape_items:ToolTip("pbp_escape_items_tip")
+	ui.escape_items:DragAllowed(true)
+
+	ui.escape_onslaught_quick = g_escape:Slider("pbp_escape_onslaught_quick", 0.20, 1.70, 0.55, "%.2f s")
+	ui.escape_onslaught_quick:Image(K.SPELLS.onslaught.icon)
+	ui.escape_onslaught_quick:ToolTip("pbp_escape_onslaught_quick_tip")
+
+	-- Auto Update Group (Left bottom)
+	ui.upd_mode = g_upd:Combo("pbp_upd_mode", { "pbp_upd_m_ask", "pbp_upd_m_auto", "pbp_upd_m_off" }, 0)
+	ui.upd_mode:Icon("\u{f021}")
+	ui.upd_mode:ToolTip("pbp_upd_mode_tip")
+	ui.upd_status = g_upd:Label("pbp_upd_status_lbl", "\u{f05a}")
+	ui.upd_check = g_upd:Button("pbp_upd_check", function() end)
+	ui.upd_check:Icon("\u{f019}")
+	ui.upd_check:ToolTip("pbp_upd_check_tip")
+	ui.upd_changelog = g_upd:Button("pbp_upd_changelog", function() end)
+	ui.upd_changelog:Icon("\u{f15c}")
+	ui.upd_changelog:ToolTip("pbp_upd_changelog_tip")
+	ui.upd_reload = g_upd:Button("pbp_upd_reload", function() end)
+	ui.upd_reload:Icon("\u{f2f1}")
+	ui.upd_reload:ToolTip("pbp_upd_reload_tip")
+	ui.upd_reload:Visible(false)
+
+	-- Items Group (Right Top)
 	ui.items_enable = g_items:Switch("pbp_items_enable", true, "\u{f1de}")
 	ui.items_enable:ToolTip("pbp_items_enable_tip")
 	local g_cond = ui.items_enable:Gear("pbp_gear_items")
@@ -1387,7 +1448,8 @@ do
 	ui.linkens:ToolTip("pbp_linkens_tip")
 	ui.linkens:DragAllowed(true)
 
-	ui.neutrals_enable = g_items:Switch("pbp_neutrals_enable", true, "\u{f005}")
+	-- Neutrals Group (Right Bottom)
+	ui.neutrals_enable = g_neutrals:Switch("pbp_neutrals_enable", true, "\u{f005}")
 	ui.neutrals_enable:ToolTip("pbp_neutrals_enable_tip")
 	local g_neu = ui.neutrals_enable:Gear("pbp_gear_neutrals")
 	ui.neutral_save_hp = g_neu:Slider("pbp_neutral_save_hp", 10, 85, 45, "%d%%")
@@ -1400,7 +1462,7 @@ do
 		local d = K.ITEMS[id]
 		noff_list[#noff_list + 1] = { d.menu, d.icon, true }
 	end
-	ui.neutral_off = g_items:MultiSelect("pbp_neutral_off", noff_list, false)
+	ui.neutral_off = g_neutrals:MultiSelect("pbp_neutral_off", noff_list, false)
 	ui.neutral_off:Icon("\u{f0e7}")
 	ui.neutral_off:DragAllowed(true)
 
@@ -1409,52 +1471,9 @@ do
 		local d = K.ITEMS[id]
 		ndef_list[#ndef_list + 1] = { d.menu, d.icon, id ~= "flicker" }
 	end
-	ui.neutral_def = g_items:MultiSelect("pbp_neutral_def", ndef_list, false)
+	ui.neutral_def = g_neutrals:MultiSelect("pbp_neutral_def", ndef_list, false)
 	ui.neutral_def:Icon("\u{f3ed}")
 	ui.neutral_def:DragAllowed(true)
-
-	-- Escape & Farming Group
-	ui.escape_key = g_escape:Bind("pbp_escape_key", Enum.ButtonCode.KEY_NONE, "\u{f70c}")
-	ui.escape_key:ToolTip("pbp_escape_key_tip")
-	ui.escape_key:Properties(L("pbp_bind_escape"))
-
-	ui.wave_clear_key = g_escape:Bind("pbp_wave_clear_key", Enum.ButtonCode.KEY_NONE, K.SPELLS.trample.icon)
-	ui.wave_clear_key:ToolTip("pbp_wave_clear_key_tip")
-	ui.wave_clear_key:Properties(L("pbp_bind_wave_clear"))
-
-	ui.escape_dir = g_escape:Combo("pbp_escape_dir", { "pbp_dir_fountain", "pbp_dir_cursor", "pbp_dir_away" }, 0)
-	ui.escape_dir:Icon("\u{f124}")
-	ui.escape_dir:ToolTip("pbp_escape_dir_tip")
-
-	local esc_list = {}
-	for _, id in ipairs(K.ESCAPE_ITEMS_ORDER) do
-		local d = K.ITEMS[id]
-		esc_list[#esc_list + 1] = { d.menu, d.icon, true }
-	end
-	ui.escape_items = g_escape:MultiSelect("pbp_escape_items", esc_list, false)
-	ui.escape_items:Icon("\u{f3ed}")
-	ui.escape_items:ToolTip("pbp_escape_items_tip")
-	ui.escape_items:DragAllowed(true)
-
-	ui.escape_onslaught_quick = g_escape:Slider("pbp_escape_onslaught_quick", 0.20, 1.70, 0.55, "%.2f s")
-	ui.escape_onslaught_quick:Image(K.SPELLS.onslaught.icon)
-	ui.escape_onslaught_quick:ToolTip("pbp_escape_onslaught_quick_tip")
-
-	-- Auto Update Group
-	ui.upd_mode = g_upd:Combo("pbp_upd_mode", { "pbp_upd_m_ask", "pbp_upd_m_auto", "pbp_upd_m_off" }, 0)
-	ui.upd_mode:Icon("\u{f021}")
-	ui.upd_mode:ToolTip("pbp_upd_mode_tip")
-	ui.upd_status = g_upd:Label("pbp_upd_status_lbl", "\u{f05a}")
-	ui.upd_check = g_upd:Button("pbp_upd_check", function() end)
-	ui.upd_check:Icon("\u{f019}")
-	ui.upd_check:ToolTip("pbp_upd_check_tip")
-	ui.upd_changelog = g_upd:Button("pbp_upd_changelog", function() end)
-	ui.upd_changelog:Icon("\u{f15c}")
-	ui.upd_changelog:ToolTip("pbp_upd_changelog_tip")
-	ui.upd_reload = g_upd:Button("pbp_upd_reload", function() end)
-	ui.upd_reload:Icon("\u{f2f1}")
-	ui.upd_reload:ToolTip("pbp_upd_reload_tip")
-	ui.upd_reload:Visible(false)
 
 	-- 2. Abuses & Auto Usage
 	local p_auto = tab:Create("Abuses & Auto Usage")
@@ -1478,7 +1497,7 @@ do
 	ui.trample_windwaker_hp:Icon("\u{f004}")
 	ui.trample_no_attack = g_trample:Switch("pbp_trample_no_attack", true, "\u{f05e}")
 	ui.trample_no_attack:ToolTip("pbp_trample_no_attack_tip")
-	ui.trample_step_interval = g_trample:Slider("pbp_trample_step_interval", 0.14, 0.30, 0.18, "%.2f s")
+	ui.trample_step_interval = g_trample:Slider("pbp_trample_step_interval", 0.22, 0.65, 0.38, "%.2f s")
 	ui.trample_step_interval:Icon("\u{f017}")
 	ui.trample_step_interval:ToolTip("pbp_trample_step_interval_tip")
 
@@ -1514,6 +1533,8 @@ do
 	ui.auto_ks:ToolTip("pbp_auto_ks_tip")
 	ui.ks_tools = g_auto:MultiSelect("pbp_ks_tools", {
 		{ K.SPELLS.rock_throw.menu, K.SPELLS.rock_throw.icon, true },
+		{ K.SPELLS.uproar.menu, K.SPELLS.uproar.icon, true },
+		{ K.SPELLS.pulverize.menu, K.SPELLS.pulverize.icon, true },
 		{ K.SPELLS.onslaught.menu, K.SPELLS.onslaught.icon, false },
 		{ K.ITEMS.shiva.menu, K.ITEMS.shiva.icon, true },
 		{ K.ITEMS.harpoon.menu, K.ITEMS.harpoon.icon, false },
@@ -1527,10 +1548,14 @@ do
 	ui.interrupt_channels = g_auto:Switch("pbp_interrupt_channels", true, "\u{f05e}")
 	ui.interrupt_tools = g_auto:MultiSelect("pbp_interrupt_tools", {
 		{ K.SPELLS.rock_throw.menu, K.SPELLS.rock_throw.icon, true },
+		{ K.SPELLS.onslaught.menu, K.SPELLS.onslaught.icon, false },
 		{ K.SPELLS.pulverize.menu, K.SPELLS.pulverize.icon, true },
 		{ K.ITEMS.hex.menu, K.ITEMS.hex.icon, true },
 		{ K.ITEMS.abyssal.menu, K.ITEMS.abyssal.icon, true },
 		{ K.ITEMS.eul.menu, K.ITEMS.eul.icon, true },
+		{ K.ITEMS.atos.menu, K.ITEMS.atos.icon, true },
+		{ K.ITEMS.gleipnir.menu, K.ITEMS.gleipnir.icon, true },
+		{ K.ITEMS.harpoon.menu, K.ITEMS.harpoon.icon, true },
 		{ K.ITEMS.orchid.menu, K.ITEMS.orchid.icon, true },
 	}, true)
 	ui.interrupt_tools:Icon("\u{f0d0}")
@@ -1783,8 +1808,11 @@ local state = {
 	onslaught_last_release_at = 0,
 	onslaught_aim_pos = nil,
 	onslaught_pred_pos = nil,
+	onslaught_auto_target = nil,
+	onslaught_auto_until = 0,
 	trample_sign = 1,
 	trample_flip_at = 0,
+	trample_orbit_ang = 0,
 	trample_last_wp = nil,
 	trample_last_move_at = 0,
 	trample_steps_est = 0,
@@ -2582,6 +2610,7 @@ end
 
 function H.spell_amp(me)
 	local base = (NPC.GetBaseSpellAmp and NPC.GetBaseSpellAmp(me)) or 0
+	if base > 1.0 then base = base / 100.0 end
 	local mod_amp = 0
 	if NPC.GetModifierProperty and Enum.ModifierFunction and Enum.ModifierFunction.MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE then
 		mod_amp = mod_amp + (NPC.GetModifierProperty(me, Enum.ModifierFunction.MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE) or 0)
@@ -2589,8 +2618,7 @@ function H.spell_amp(me)
 	if NPC.GetModifierPropertyHighest and Enum.ModifierFunction and Enum.ModifierFunction.MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE_UNIQUE then
 		mod_amp = mod_amp + (NPC.GetModifierPropertyHighest(me, Enum.ModifierFunction.MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE_UNIQUE) or 0)
 	end
-	local pct = (mod_amp ~= 0) and mod_amp or base
-	if pct > 1.0 then pct = pct / 100.0 end
+	local pct = (mod_amp ~= 0) and (mod_amp / 100.0) or base
 	return H.clamp(pct, 0, 2.5)
 end
 
@@ -2612,10 +2640,11 @@ function H.magic_damage_to(me, target, raw_dmg)
 	return dmg
 end
 
-function H.phys_damage_to(me, target, raw_dmg)
+function H.phys_damage_to(me, target, raw_dmg, is_spell)
 	if raw_dmg <= 0 then return 0 end
 	local mult = (NPC.GetArmorDamageMultiplier and NPC.GetArmorDamageMultiplier(target)) or 0.70
-	local dmg = raw_dmg * mult
+	local amp = is_spell and (1.0 + H.spell_amp(me)) or 1.0
+	local dmg = raw_dmg * amp * mult
 	local barriers = NPC.GetBarriers and NPC.GetBarriers(target) or nil
 	if type(barriers) == "table" then
 		local absorb = 0
@@ -2962,13 +2991,18 @@ function H.update_enemies(me, now)
 
 				local cyclone_end, hard_end, cc_end, reflect_end, bkb_end = 0, 0, 0, 0, 0
 				local is_hex, lotus, channel_tp, channel_spell = false, false, false, false
+				local cyclone_end, hard_end, cc_end, reflect_end, bkb_end, tp_rem = 0, 0, 0, 0, 0, 0
+				local is_hex, lotus, channel_tp, channel_spell = false, false, false, false
 				local mods = NPC.GetModifiers(u)
 				if mods then
 					for m_i = 1, #mods do
 						local m = mods[m_i]
 						local mname = Modifier.GetName(m) or ""
 						local die_t = Modifier.GetDieTime(m) or 0
-						if mname == "modifier_teleporting" then channel_tp = true end
+						if mname == "modifier_teleporting" then
+							channel_tp = true
+							if die_t > now then tp_rem = math.max(tp_rem, die_t - now) end
+						end
 						if K.CYCLONE_MODS[mname] and die_t > cyclone_end then cyclone_end = die_t end
 						if K.REFLECT_MODS[mname] then
 							lotus = true
@@ -3027,6 +3061,7 @@ function H.update_enemies(me, now)
 				tr.lotus = lotus
 				tr.channel_tp = channel_tp
 				tr.channel_spell = channel_spell
+				tr.tp_rem = tp_rem
 			end
 		end
 	end
@@ -3251,23 +3286,16 @@ function H.try_trample_boosters(me, target, dist, now, allow_windwaker)
 end
 
 function H.compute_trample_waypoint(me, mp, target_pos, trample_rad, now)
-	local style = ui.trample_style:Get() -- 0=Adaptive Orbit+ZigZag, 1=Tight Zig-Zag, 2=Follow
+	local style = ui.trample_style:Get() -- 0=Smooth Tangent Orbit, 1=Wide Zig-Zag, 2=Direct Follow
 	local d = H.dist2d(mp, target_pos)
-	local safe_r = math.max(95, trample_rad - 28)
+	local safe_r = math.max(90, trample_rad - 30)
 
-	if style == 2 or d > safe_r + 15 then
-		-- Close gap directly onto predicted target intercept first
+	if style == 2 or d > (safe_r + 25) then
+		-- Close gap onto predicted target intercept cleanly without extra turns
 		return H.find_traversable_near(mp, target_pos, d + 40)
 	end
 
-	local flip_dt = (ui.trample_step_interval and ui.trample_step_interval:Get()) or 0.18
-	local near_wp = state.trample_last_wp and H.dist2d(mp, state.trample_last_wp) <= 58
-	if near_wp or (now - (state.trample_flip_at or 0)) >= flip_dt then
-		state.trample_sign = -(state.trample_sign or 1)
-		state.trample_flip_at = now
-	end
 	local sgn = state.trample_sign or 1
-
 	local ax, ay, alen = H.norm2d(mp.x - target_pos.x, mp.y - target_pos.y)
 	if alen < 10 then
 		local fwd = H.get_forward(me)
@@ -3276,34 +3304,57 @@ function H.compute_trample_waypoint(me, mp, target_pos, trample_rad, now)
 	local px, py = -ay * sgn, ax * sgn
 
 	local wp
-	if style == 1 then
-		-- Tight Zig-Zag across the target hitbox
-		local lat = math.min(safe_r * 0.72, 135)
-		local pull = -safe_r * 0.18
-		wp = Vector(target_pos.x + px * lat + ax * pull, target_pos.y + py * lat + ay * pull, target_pos.z)
+	if style == 0 then
+		-- Smooth Continuous Tangent Orbit: steps along ~62 deg arc at ~105-128u radius so hero never decelerates/reverses
+		local orbit_r = H.clamp(trample_rad * 0.56, 92, 128)
+		local ca, sa = 0.46, 0.89 -- cos/sin(~62.5 deg) continuous forward tangential lead
+		local nx = ax * ca + px * sa
+		local ny = ay * ca + py * sa
+		wp = Vector(target_pos.x + nx * orbit_r, target_pos.y + ny * orbit_r, target_pos.z)
+		wp.z = H.ground_z(wp.x, wp.y, mp.z)
+		if GridNav and type(GridNav.IsTraversable) == "function" and not GridNav.IsTraversable(wp) then
+			sgn = -sgn
+			state.trample_sign = sgn
+			px, py = -ay * sgn, ax * sgn
+			nx = ax * ca + px * sa
+			ny = ay * ca + py * sa
+			wp = Vector(target_pos.x + nx * orbit_r, target_pos.y + ny * orbit_r, target_pos.z)
+			wp.z = H.ground_z(wp.x, wp.y, mp.z)
+			if not GridNav.IsTraversable(wp) then
+				wp = H.find_traversable_near(mp, wp, orbit_r)
+			end
+		end
 	else
-		-- Adaptive Orbit + Zig-Zag: swings smoothly around inner chord (~0.62*r) at max speed
-		local lat = math.min(safe_r * 0.70, 140)
-		local rad_off = -safe_r * 0.25
-		wp = Vector(target_pos.x + px * lat + ax * rad_off, target_pos.y + py * lat + ay * rad_off, target_pos.z)
-	end
-	wp.z = H.ground_z(wp.x, wp.y, mp.z)
-
-	if GridNav and type(GridNav.IsTraversable) == "function" and not GridNav.IsTraversable(wp) then
-		-- Flip side if wall/trees block current side
-		local alt_wp = Vector(target_pos.x - px * (safe_r * 0.65), target_pos.y - py * (safe_r * 0.65), wp.z)
-		if GridNav.IsTraversable(alt_wp) then
-			state.trample_sign = -sgn
-			wp = alt_wp
-		else
-			wp = H.find_traversable_near(mp, wp, safe_r)
+		-- Wide Zig-Zag: holds each flank long enough to cover full 140u step before crossing target
+		local flip_dt = H.clamp((ui.trample_step_interval and ui.trample_step_interval:Get()) or 0.38, 0.22, 0.65)
+		local near_wp = state.trample_last_wp and H.dist2d(mp, state.trample_last_wp) <= 48
+		if near_wp or (now - (state.trample_flip_at or 0)) >= flip_dt then
+			sgn = -sgn
+			state.trample_sign = sgn
+			state.trample_flip_at = now
+			px, py = -ay * sgn, ax * sgn
+		end
+		local lat = H.clamp(trample_rad * 0.72, 118, 155)
+		local pull = -safe_r * 0.14
+		wp = Vector(target_pos.x + px * lat + ax * pull, target_pos.y + py * lat + ay * pull, target_pos.z)
+		wp.z = H.ground_z(wp.x, wp.y, mp.z)
+		if GridNav and type(GridNav.IsTraversable) == "function" and not GridNav.IsTraversable(wp) then
+			local alt_wp = Vector(target_pos.x - px * lat, target_pos.y - py * lat, wp.z)
+			if GridNav.IsTraversable(alt_wp) then
+				state.trample_sign = -sgn
+				state.trample_flip_at = now
+				wp = alt_wp
+			else
+				wp = H.find_traversable_near(mp, wp, safe_r)
+			end
 		end
 	end
+
 	state.trample_last_wp = H.copy_vec(wp)
 	return wp
 end
 
-function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_windwaker)
+function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_windwaker, is_manual_key)
 	if H.is_pulverizing(me) then return false end
 	local ons_phase = H.get_onslaught_phase(me)
 	if ons_phase ~= nil then return false end
@@ -3313,13 +3364,17 @@ function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_wind
 
 	local trample_ab = H.get_action_entity(me, "trample")
 	local tr_rad = H.get_trample_radius(me, trample_ab)
-	local tp = target and ((tr and H.predict_enemy_pos(target, 0.12, now)) or H.target_pos(target, tr)) or Input.GetWorldCursorPos()
+	local tp = target and ((tr and H.predict_enemy_pos(target, 0.14, now)) or H.target_pos(target, tr)) or Input.GetWorldCursorPos()
 	if not tp then return false end
 
 	local d = H.dist2d(mp, tp)
 	local trampling = H.is_trampling(me)
 
-	if allow_cast_trample and (not trampling) and d <= (tr_rad + 190) then
+	if is_manual_key and target and d <= (tr_rad + 280) and ui.auto_uproar:Get() then
+		H.run_smart_uproar(me, now, false, true)
+	end
+
+	if allow_cast_trample and (not trampling) and target and d <= (tr_rad + 220) then
 		local ok_tr, ent_tr = H.can_cast_action(me, "trample", true)
 		if ok_tr and ent_tr then
 			local sent = H.cast_order(me, "trample", nil, nil, true)
@@ -3330,7 +3385,29 @@ function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_wind
 		end
 	end
 
-	if not trampling then return false end
+	if not trampling then
+		if is_manual_key then
+			if ui.trample_auto_phase:Get() and target and d <= 950 and (now - (state.trample_phase_at or 0)) >= 0.25 then
+				local ok_pb, pb = H.can_cast_action(me, "phase_boots", true)
+				if ok_pb and pb and H.cast_order(me, "phase_boots", nil, nil, true) then
+					state.trample_phase_at = now
+					return true
+				end
+			end
+			if (not target) or (d > tr_rad + 140) or ui.trample_no_attack:Get() then
+				if (now - (state.trample_last_move_at or 0)) >= 0.08 and H.queue_len() < 3 then
+					local dest = H.find_traversable_near(mp, tp, 200)
+					if dest then
+						NPC.MoveTo(me, dest, false, false, false, false, K.ORDER_ID, false)
+						state.trample_last_move_at = now
+						state.last_move_at = now
+					end
+				end
+				return true
+			end
+		end
+		return false
+	end
 
 	-- Pop speed & control boosters (Phase Boots / Shiva / optional Wind Waker Air-Walk)
 	H.try_trample_boosters(me, target, d, now, allow_windwaker)
@@ -3339,8 +3416,8 @@ function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_wind
 		return false
 	end
 
-	if (now - (state.trample_last_move_at or 0)) >= 0.06 and H.queue_len() < 3 then
-		local wp = H.compute_trample_waypoint(me, mp, tp, tr_rad, now)
+	if (now - (state.trample_last_move_at or 0)) >= 0.08 and H.queue_len() < 3 then
+		local wp = target and H.compute_trample_waypoint(me, mp, tp, tr_rad, now) or H.find_traversable_near(mp, tp, 200)
 		if wp then
 			NPC.MoveTo(me, wp, false, false, false, false, K.ORDER_ID, false)
 			state.trample_last_move_at = now
@@ -3524,8 +3601,11 @@ function H.run_smart_uproar(me, now, in_combo, pre_burst)
 	end
 
 	local up_r = H.get_uproar_radius(me, uproar)
+	local aoe_b = H.get_aoe_bonus(me)
 	local scep = H.has_scepter(me)
-	local max_scan_r = scep and (1350 + H.get_aoe_bonus(me)) or (up_r - 30)
+	local max_wave_r = 1400 + aoe_b
+	local combat_r = in_combo and math.min(up_r - 120, 760) or math.min(up_r - 240, 620)
+	local trampling_or_ult = H.is_trampling(me) or H.is_pulverizing(me)
 
 	local nearby_close = 0
 	local nearby_scepter = 0
@@ -3533,14 +3613,18 @@ function H.run_smart_uproar(me, now, in_combo, pre_burst)
 	for h, tr in pairs(state.enemies) do
 		if tr.alive and not tr.dormant and tr.pos and not tr.invuln and not tr.out_of_game and H.is_real_enemy_hero(h) then
 			local hd = H.dist2d(mp, tr.pos)
-			if hd <= (up_r - 30) then
+			if hd <= combat_r or (trampling_or_ult and hd <= (up_r - 120)) or (hd <= (up_r - 150) and NPC.IsAttacking(h)) then
 				nearby_close = nearby_close + 1
 			end
-			if scep and hd <= max_scan_r and not tr.immune then
-				nearby_scepter = nearby_scepter + 1
-				local un = NPC.GetUnitName(h) or ""
-				if K.SCEPTER_BREAK_TARGETS[un] then
-					break_prio_near = true
+			if scep and hd <= (max_wave_r - 120) and not tr.immune then
+				local t_wave = H.clamp(hd / 500.0, 0.20, 2.20)
+				local pred = H.predict_enemy_pos(h, t_wave, now) or tr.pos
+				if pred and H.dist2d(mp, pred) <= (max_wave_r - 90) then
+					nearby_scepter = nearby_scepter + 1
+					local un = NPC.GetUnitName(h) or ""
+					if K.SCEPTER_BREAK_TARGETS[un] then
+						break_prio_near = true
+					end
 				end
 			end
 		end
@@ -3550,7 +3634,7 @@ function H.run_smart_uproar(me, now, in_combo, pre_burst)
 
 	-- 2. Survival Armor trigger
 	local hp_pct = H.hp_pct(me)
-	if stacks >= 2 and nearby_close > 0 and hp_pct <= (ui.uproar_save_hp:Get() or 40) then
+	if stacks >= 2 and (nearby_close > 0 or nearby_scepter > 0) and hp_pct <= (ui.uproar_save_hp:Get() or 40) then
 		if H.cast_order(me, "uproar", nil, nil, true) then
 			H.dbg("Smart Uproar: Survival Armor (" .. tostring(stacks) .. " stacks, hp=" .. string.format("%.0f%%", hp_pct) .. ")")
 			return true
@@ -3576,7 +3660,7 @@ function H.run_smart_uproar(me, now, in_combo, pre_burst)
 	end
 
 	-- 5. Max-Stack Burst
-	if stacks >= min_st and (nearby_close > 0 or (scep and nearby_scepter > 0)) then
+	if stacks >= min_st and (nearby_close > 0 or nearby_scepter > 0) then
 		if H.cast_order(me, "uproar", nil, nil, true) then
 			H.dbg("Smart Uproar: Stack Threshold (" .. tostring(stacks) .. " stacks)")
 			return true
@@ -4384,17 +4468,36 @@ function H.run_escape(me, now)
 	local mp = Entity.GetAbsOrigin(me)
 	if not mp then return true end
 	local esc_pos = H.get_escape_target_pos(me) or H.get_fountain_pos(me)
-	local fwd = H.get_forward(me)
+	local fwd = H.get_forward(me) or Vector(1, 0, 0)
+	local hp_pct = H.hp_pct(me)
 
 	if H.get_onslaught_phase(me) ~= nil then
+		if H.is_escape_item_enabled("phase_boots") then
+			local ok_pb, pb = H.can_cast_action(me, "phase_boots", true)
+			if ok_pb and pb then
+				H.cast_order(me, "phase_boots", nil, nil, true)
+			end
+		end
 		return H.run_smart_onslaught(me, nil, nil, now, true, esc_pos)
 	end
 
+	local near_danger, closest_enemy, closest_d = false, nil, math.huge
+	for h, tr in pairs(state.enemies) do
+		if tr.alive and not tr.dormant and tr.pos then
+			local hd = H.dist2d(mp, tr.pos)
+			if hd <= 1150 then
+				near_danger = true
+				if hd < closest_d then closest_d = hd; closest_enemy = h end
+			end
+		end
+	end
+
 	-- 1. Dispel Silence / Root / Leash immediately
+	local silenced = NPC.IsSilenced(me)
 	local rooted_me = H.is_rooted_or_leashed(me)
-	if NPC.IsSilenced(me) or rooted_me then
-		for _, id in ipairs({ "bkb", "lotus", "manta", "disperser", "minotaur_horn" }) do
-			if H.is_escape_item_enabled(id) then
+	if silenced or rooted_me then
+		for _, id in ipairs({ "bkb", "lotus", "manta", "disperser", "minotaur_horn", "flicker" }) do
+			if H.is_escape_item_enabled(id) or (K.ITEMS[id] and K.ITEMS[id].neutral and ui.neutrals_enable:Get() and H.is_hud_item_enabled(id, "neu_def")) then
 				local ok, ent = H.can_cast_action(me, id, false)
 				if ok and ent then
 					local tgt = (K.ITEMS[id].target == "self" or K.ITEMS[id].target == "enemy") and me or nil
@@ -4418,8 +4521,8 @@ function H.run_escape(me, now)
 
 	local invis = H.is_stealth_protected(me, now)
 	if (not invis) and not rooted_me then
-		-- 2. Blink / Fallen Sky to safety
-		if H.is_escape_item_enabled("blink") or H.is_blink_ready(me) then
+		-- 2. Instant Blinks (Blink Dagger / Fallen Sky / Flicker)
+		if H.is_escape_item_enabled("blink") then
 			local ok_b, b_ent = H.can_cast_action(me, "blink", false)
 			if ok_b and b_ent then
 				local br = H.get_blink_max_range(me, b_ent) - 20
@@ -4447,7 +4550,112 @@ function H.run_escape(me, now)
 			end
 		end
 
-		-- 3. Onslaught Escape Charge
+		if H.is_escape_item_enabled("flicker") and (near_danger or hp_pct <= 75) then
+			local ok_fl, fl_ent = H.can_cast_action(me, "flicker", false)
+			if ok_fl and fl_ent then
+				local sent, sent_ent = H.cast_order(me, "flicker", nil, mp, true)
+				if sent then
+					H.begin_pending_cast(me, "flicker", sent_ent, nil, mp, now)
+					H.dbg("Escape Flicker")
+					return true
+				end
+			end
+		end
+	end
+
+	-- 3. Mobility, Defensive & Neutral Escape Items (runs BEFORE Onslaught so items & neutrals always activate!)
+	local seen_esc = {}
+	local ordered_ids = {}
+	for _, menu_name in ipairs(ui.escape_items:ListEnabled() or {}) do
+		local id = H.find_item_by_menu(menu_name)
+		if id and not seen_esc[id] then
+			seen_esc[id] = true
+			ordered_ids[#ordered_ids + 1] = id
+		end
+	end
+	if ui.neutrals_enable:Get() then
+		for _, menu_name in ipairs(ui.neutral_def:ListEnabled() or {}) do
+			local id = H.find_item_by_menu(menu_name)
+			if id and id ~= "mana_draught" and not seen_esc[id] and H.is_escape_item_enabled(id) then
+				seen_esc[id] = true
+				ordered_ids[#ordered_ids + 1] = id
+			end
+		end
+	end
+
+	local edx, edy = H.norm2d(esc_pos.x - mp.x, esc_pos.y - mp.y)
+	local facing_dot = fwd.x * edx + fwd.y * edy
+
+	for _, id in ipairs(ordered_ids) do
+		local def = K.ITEMS[id]
+		if def and id ~= "blink" and id ~= "fallen_sky" and id ~= "flicker" then
+			local is_invis = (id == "glimmer" or id == "silver_edge" or id == "shadow_blade")
+			if (not is_invis or (near_danger and not invis)) and (not invis or id == "phase_boots") then
+				local ok, ent = H.can_cast_action(me, id, false)
+				if ok and ent then
+					local need, tgt, pos = false, nil, mp
+					if id == "phase_boots" then
+						need = not NPC.HasModifier(me, "modifier_item_phase_boots_active")
+					elseif id == "force_staff" or id == "hurricane_pike" or id == "caduceus" then
+						if not H.is_leashed(me) and (near_danger or hp_pct <= 85) then
+							if facing_dot < 0.25 and hp_pct > 28 then
+								if (now - state.last_move_at) >= 0.05 then
+									NPC.MoveTo(me, esc_pos, false, false, false, false, K.ORDER_ID, false)
+									state.last_move_at = now
+								end
+								return true
+							end
+							need, tgt = true, me
+						end
+					elseif id == "wind_waker" then
+						need = (near_danger and (closest_d <= 700 or hp_pct <= 75)) or hp_pct <= 55
+						tgt = me
+					elseif id == "eul" then
+						need = near_danger and closest_d <= 550 and hp_pct <= 60
+						tgt = me
+					elseif id == "psychic_headband" then
+						if closest_enemy and closest_d <= 630 then
+							local ctr = state.enemies[closest_enemy]
+							if ctr and not ctr.immune and not ctr.invuln and not ctr.lotus and not ctr.linken then
+								need, tgt, pos = true, closest_enemy, ctr.pos
+							end
+						end
+					elseif id == "seeds_of_serenity" then
+						need = (near_danger and (hp_pct <= 85 or closest_d <= 800)) or hp_pct <= 65
+						tgt, pos = nil, mp
+					elseif id == "polliwog_charm" or id == "lotus" then
+						need = (near_danger and (hp_pct <= 85 or closest_d <= 800)) or hp_pct <= 65
+						tgt = me
+					elseif id == "glimmer" then
+						need = near_danger and not invis and (closest_d <= 950 or hp_pct <= 85)
+						tgt = me
+					elseif id == "disperser" then
+						need = silenced or rooted_me or (near_danger and (hp_pct <= 85 or closest_d <= 850))
+						tgt = me
+					elseif id == "bkb" or id == "minotaur_horn" or id == "manta" then
+						need = silenced or rooted_me or (near_danger and (hp_pct <= 75 or closest_d <= 750))
+					elseif id == "ash_legion_shield" or id == "idol_of_screeauk" or id == "metamorphic_mandible" then
+						need = (near_danger and (hp_pct <= 85 or closest_d <= 800)) or hp_pct <= 65
+					elseif is_invis then
+						need = near_danger and not invis and (closest_d <= 950 or hp_pct <= 85)
+					end
+
+					if need then
+						local sent, sent_ent = H.cast_order(me, id, tgt, pos, true)
+						if sent then
+							if is_invis then state.escape_invis_at = now end
+							H.begin_pending_cast(me, id, sent_ent, tgt, pos, now)
+							H.dbg("Escape Item: " .. id)
+							return true
+						end
+					end
+				end
+			end
+		end
+	end
+
+	-- 4. Onslaught Escape Charge
+	if (not invis) and not rooted_me then
 		local ok_q, q_ent = H.can_cast_action(me, "onslaught", false)
 		if ok_q and q_ent then
 			local aim = H.extend2d(mp, esc_pos, 950, fwd)
@@ -4456,40 +4664,6 @@ function H.run_escape(me, now)
 				H.begin_pending_cast(me, "onslaught", sent_ent, nil, used_pos, now)
 				H.dbg("Escape Onslaught")
 				return true
-			end
-		end
-	end
-
-	-- 4. Mobility & Defensive Escape Items (Phase Boots, Wind Waker, Force Staff, Pike, Caduceus, Disperser, BKB, Invis)
-	local near_danger = false
-	for _, tr in pairs(state.enemies) do
-		if tr.alive and not tr.dormant and tr.pos and H.dist2d(mp, tr.pos) <= 1150 then
-			near_danger = true
-			break
-		end
-	end
-	for _, menu_name in ipairs(ui.escape_items:ListEnabled() or {}) do
-		local id, def = H.find_item_by_menu(menu_name)
-		if id and def and id ~= "fallen_sky" then
-			local is_invis = (id == "glimmer" or id == "silver_edge" or id == "shadow_blade")
-			if (not is_invis or (near_danger and not invis)) and (not invis or id == "phase_boots") then
-				local ok, ent = H.can_cast_action(me, id, false)
-				if ok and ent then
-					local need = (id == "phase_boots") or near_danger or H.hp_pct(me) <= 65
-					if (id == "force_staff" or id == "hurricane_pike" or id == "caduceus") and H.is_leashed(me) then
-						need = false
-					end
-					if need then
-						local tgt = (def.target == "self" or def.target == "enemy") and me or nil
-						local sent, sent_ent = H.cast_order(me, id, tgt, mp, true)
-						if sent then
-							if is_invis then state.escape_invis_at = now end
-							H.begin_pending_cast(me, id, sent_ent, tgt, mp, now)
-							H.dbg("Escape Item: " .. id)
-							return true
-						end
-					end
-				end
 			end
 		end
 	end
@@ -4600,65 +4774,133 @@ function H.run_auto_interrupt(me, now)
 
 	local mp = Entity.GetAbsOrigin(me)
 	if not mp then return false end
+	local tools = ui.interrupt_tools:ListEnabled() or {}
+	if #tools == 0 then return false end
 
-	local target, tr_t, target_is_tp = nil, nil, false
+	local cands = {}
 	for h, tr in pairs(state.enemies) do
-		if tr.alive and not tr.dormant and not tr.invuln and not tr.out_of_game and tr.pos and H.dist2d(mp, tr.pos) <= 1750 then
-			local is_tp = ui.interrupt_tp:Get() and (tr.channel_tp or NPC.HasModifier(h, "modifier_teleporting"))
-			local is_chan = ui.interrupt_channels:Get() and (tr.channel_spell or (NPC.IsChannellingAbility(h) and not NPC.HasModifier(h, "modifier_teleporting")))
-			if is_tp or is_chan then
-				target, tr_t, target_is_tp = h, tr, (is_tp and not is_chan)
-				break
+		if tr.alive and not tr.dormant and not tr.invuln and not tr.out_of_game and tr.pos then
+			local d = H.dist2d(mp, tr.pos)
+			if d <= 2150 then
+				local is_tp = ui.interrupt_tp:Get() and (tr.channel_tp or NPC.HasModifier(h, "modifier_teleporting"))
+				local is_chan = ui.interrupt_channels:Get() and (tr.channel_spell or (NPC.IsChannellingAbility(h) and not NPC.HasModifier(h, "modifier_teleporting")))
+				if is_tp or is_chan then
+					cands[#cands + 1] = { h = h, tr = tr, d = d, is_tp_only = (is_tp and not is_chan) }
+				end
 			end
 		end
 	end
-	if not target or not tr_t then return false end
+	if #cands == 0 then return false end
+	table.sort(cands, function(a, b) return a.d < b.d end)
 
-	local dist = H.dist2d(mp, tr_t.pos)
-	for _, mname in ipairs(ui.interrupt_tools:ListEnabled() or {}) do
-		if mname == K.SPELLS.rock_throw.menu and H.has_shard(me) and not tr_t.immune then
-			local ok, rt = H.can_cast_action(me, "rock_throw", false)
-			if ok and rt then
-				local min_r, max_r = H.get_rock_stats(me, rt)
-				if dist >= (min_r + 10) and dist <= (max_r - 15) then
-					local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, tr_t.pos, true)
-					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "rock_throw", sent_ent, target, used_pos, now); return true end
+	local ping = H.ping()
+	for ci = 1, #cands do
+		local c = cands[ci]
+		local target, tr_t, dist, target_is_tp = c.h, c.tr, c.d, c.is_tp_only
+		for ti = 1, #tools do
+			local mname = tools[ti]
+			if mname == K.SPELLS.rock_throw.menu and H.has_shard(me) and not tr_t.immune then
+				local ok, rt = H.can_cast_action(me, "rock_throw", false)
+				if ok and rt then
+					local min_r, max_r, imp_r, min_t, max_t = H.get_rock_stats(me, rt)
+					if dist >= (min_r - imp_r + 45) and dist <= (max_r + imp_r - 45) then
+						local aim = tr_t.pos
+						local throw_d = H.clamp(dist, min_r + 12, max_r - 12)
+						if dist < (min_r + 12) or dist > (max_r - 12) then
+							aim = H.extend2d(mp, tr_t.pos, throw_d)
+						end
+						if H.dist2d(aim, tr_t.pos) <= (imp_r - 35) then
+							local t_est = min_t + (max_t - min_t) * H.clamp((throw_d - min_r) / math.max(1, max_r - min_r), 0, 1)
+							local tp_ok = (not target_is_tp) or (not tr_t.tp_rem) or tr_t.tp_rem <= 0 or tr_t.tp_rem >= (0.25 + t_est + ping + 0.05)
+							if tp_ok then
+								local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, aim, true)
+								if sent then
+									H.mark_auto_order_tick()
+									H.begin_pending_cast(me, "rock_throw", sent_ent, target, used_pos, now)
+									H.dbg("Auto Interrupt: Rock Throw")
+									return true
+								end
+							end
+						end
+					end
 				end
-			end
-		elseif mname == K.SPELLS.pulverize.menu and not tr_t.linken and not tr_t.lotus then
-			local ok, ult = H.can_cast_action(me, "pulverize", false)
-			if ok and ult and dist <= H.spell_cast_range(me, ult, K.SPELLS.pulverize, "pulverize") + 25 then
-				local sent, sent_ent = H.cast_order(me, "pulverize", target, tr_t.pos, true)
-				if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "pulverize", sent_ent, target, tr_t.pos, now); return true end
-			end
-		elseif mname == K.ITEMS.hex.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
-			local ok, it = H.can_cast_action(me, "hex", false)
-			if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.hex, "hex") then
-				local sent, sent_ent = H.cast_order(me, "hex", target, tr_t.pos, true)
-				if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "hex", sent_ent, target, tr_t.pos, now); return true end
-			end
-		elseif mname == K.ITEMS.abyssal.menu and not tr_t.linken and not tr_t.lotus then
-			local ok, it = H.can_cast_action(me, "abyssal", false)
-			if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.abyssal, "abyssal") + 15 then
-				local sent, sent_ent = H.cast_order(me, "abyssal", target, tr_t.pos, true)
-				if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "abyssal", sent_ent, target, tr_t.pos, now); return true end
-			end
-		elseif mname == K.ITEMS.eul.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
-			local id = H.can_cast_action(me, "wind_waker", false) and "wind_waker" or (H.can_cast_action(me, "eul", false) and "eul" or nil)
-			if id then
-				local it, def = H.get_action_entity(me, id)
-				if it and dist <= H.spell_cast_range(me, it, def, id) then
-					local sent, sent_ent = H.cast_order(me, id, target, tr_t.pos, true)
-					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, id, sent_ent, target, tr_t.pos, now); return true end
+			elseif mname == K.SPELLS.onslaught.menu and not tr_t.immune then
+				local ok, q = H.can_cast_action(me, "onslaught", false)
+				if ok and q and dist <= 1350 then
+					local spd, max_ct, _, max_d = H.get_onslaught_stats(me, q)
+					local need_t = math.max(0.18, (dist / math.max(1, max_d)) * max_ct)
+					local t_fly = dist / math.max(1, spd)
+					local tp_ok = (not target_is_tp) or (not tr_t.tp_rem) or tr_t.tp_rem <= 0 or tr_t.tp_rem >= (need_t + t_fly + ping + 0.06)
+					if tp_ok and need_t <= 1.15 then
+						local sent, sent_ent, used_pos = H.cast_order(me, "onslaught", nil, tr_t.pos, true)
+						if sent then
+							state.onslaught_auto_target = target
+							state.onslaught_auto_until = now + 2.2
+							H.mark_auto_order_tick()
+							H.begin_pending_cast(me, "onslaught", sent_ent, target, used_pos, now)
+							H.dbg("Auto Interrupt: Onslaught")
+							return true
+						end
+					end
 				end
-			end
-		elseif mname == K.ITEMS.orchid.menu and (not target_is_tp) and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
-			local id = H.can_cast_action(me, "bloodthorn", false) and "bloodthorn" or (H.can_cast_action(me, "orchid", false) and "orchid" or nil)
-			if id then
-				local it, def = H.get_action_entity(me, id)
-				if it and dist <= H.spell_cast_range(me, it, def, id) then
-					local sent, sent_ent = H.cast_order(me, id, target, tr_t.pos, true)
-					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, id, sent_ent, target, tr_t.pos, now); return true end
+			elseif mname == K.SPELLS.pulverize.menu and not tr_t.linken and not tr_t.lotus then
+				local ok, ult = H.can_cast_action(me, "pulverize", false)
+				if ok and ult and dist <= H.spell_cast_range(me, ult, K.SPELLS.pulverize, "pulverize") + 40 then
+					local sent, sent_ent = H.cast_order(me, "pulverize", target, tr_t.pos, true)
+					if sent then
+						H.mark_auto_order_tick()
+						H.begin_pending_cast(me, "pulverize", sent_ent, target, tr_t.pos, now)
+						H.dbg("Auto Interrupt: Pulverize")
+						return true
+					end
+				end
+			elseif mname == K.ITEMS.hex.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
+				local ok, it = H.can_cast_action(me, "hex", false)
+				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.hex, "hex") + 25 then
+					local sent, sent_ent = H.cast_order(me, "hex", target, tr_t.pos, true)
+					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "hex", sent_ent, target, tr_t.pos, now); return true end
+				end
+			elseif mname == K.ITEMS.abyssal.menu and not tr_t.linken and not tr_t.lotus then
+				local ok, it = H.can_cast_action(me, "abyssal", false)
+				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.abyssal, "abyssal") + 25 then
+					local sent, sent_ent = H.cast_order(me, "abyssal", target, tr_t.pos, true)
+					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "abyssal", sent_ent, target, tr_t.pos, now); return true end
+				end
+			elseif mname == K.ITEMS.eul.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
+				local id = H.can_cast_action(me, "wind_waker", false) and "wind_waker" or (H.can_cast_action(me, "eul", false) and "eul" or nil)
+				if id then
+					local it, def = H.get_action_entity(me, id)
+					if it and dist <= H.spell_cast_range(me, it, def, id) + 25 then
+						local sent, sent_ent = H.cast_order(me, id, target, tr_t.pos, true)
+						if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, id, sent_ent, target, tr_t.pos, now); return true end
+					end
+				end
+			elseif mname == K.ITEMS.atos.menu and target_is_tp and not tr_t.rooted and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
+				local ok, it = H.can_cast_action(me, "atos", false)
+				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.atos, "atos") + 15 then
+					local sent, sent_ent = H.cast_order(me, "atos", target, tr_t.pos, true)
+					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "atos", sent_ent, target, tr_t.pos, now); return true end
+				end
+			elseif mname == K.ITEMS.gleipnir.menu and target_is_tp and not tr_t.rooted and not tr_t.immune then
+				local ok, it = H.can_cast_action(me, "gleipnir", false)
+				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.gleipnir, "gleipnir") + 180 then
+					local sent, sent_ent, used_pos = H.cast_order(me, "gleipnir", nil, tr_t.pos, true)
+					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "gleipnir", sent_ent, target, used_pos, now); return true end
+				end
+			elseif mname == K.ITEMS.harpoon.menu and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
+				local ok, it = H.can_cast_action(me, "harpoon", false)
+				if ok and it and dist <= H.spell_cast_range(me, it, K.ITEMS.harpoon, "harpoon") + 15 then
+					local sent, sent_ent = H.cast_order(me, "harpoon", target, tr_t.pos, true)
+					if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "harpoon", sent_ent, target, tr_t.pos, now); return true end
+				end
+			elseif mname == K.ITEMS.orchid.menu and (not target_is_tp) and not tr_t.silenced and not tr_t.immune and not tr_t.linken and not tr_t.lotus then
+				local id = H.can_cast_action(me, "bloodthorn", false) and "bloodthorn" or (H.can_cast_action(me, "orchid", false) and "orchid" or nil)
+				if id then
+					local it, def = H.get_action_entity(me, id)
+					if it and dist <= H.spell_cast_range(me, it, def, id) + 25 then
+						local sent, sent_ent = H.cast_order(me, id, target, tr_t.pos, true)
+						if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, id, sent_ent, target, tr_t.pos, now); return true end
+					end
 				end
 			end
 		end
@@ -4680,10 +4922,16 @@ function H.can_burst_kill_now(me, target, tr)
 	if H.has_shard(me) and not tr.immune then
 		local ok_rt, rt = H.can_cast_action(me, "rock_throw", false)
 		if ok_rt and rt then
-			local min_r, max_r, _, _, _, raw_rt = H.get_rock_stats(me, rt)
-			if dist >= min_r and dist <= max_r then
-				total = total + H.phys_damage_to(me, target, raw_rt)
+			local min_r, max_r, imp_r, _, _, raw_rt = H.get_rock_stats(me, rt)
+			if dist >= (min_r - imp_r + 50) and dist <= (max_r + imp_r - 50) then
+				total = total + H.phys_damage_to(me, target, raw_rt, true)
 			end
+		end
+	end
+	if H.has_scepter(me) and not tr.immune and H.get_uproar_stacks(me) >= 1 and dist <= (1320 + H.get_aoe_bonus(me)) then
+		local ok_up, up = H.can_cast_action(me, "uproar", true)
+		if ok_up and up then
+			total = total + H.magic_damage_to(me, target, 85)
 		end
 	end
 	if not tr.immune then
@@ -4691,7 +4939,7 @@ function H.can_burst_kill_now(me, target, tr)
 		if ok_q and q and dist <= 1650 then
 			local _, _, _, _, base_p, _, kb_dmg = H.get_onslaught_stats(me, q)
 			local est_frac = H.clamp(math.max(base_p, dist / 2000), base_p, 1.0)
-			total = total + H.phys_damage_to(me, target, kb_dmg * est_frac)
+			total = total + H.phys_damage_to(me, target, kb_dmg * est_frac, true)
 		end
 	end
 	if H.is_hud_item_enabled("shiva", "off") and not tr.immune then
@@ -4702,7 +4950,7 @@ function H.can_burst_kill_now(me, target, tr)
 			total = total + H.magic_damage_to(me, target, raw)
 		end
 	end
-	return total >= (hp * 1.06)
+	return total >= (hp * 1.05)
 end
 
 function H.run_auto_ks(me, now)
@@ -4714,13 +4962,15 @@ function H.run_auto_ks(me, now)
 	if not mp then return false end
 	local tools = ui.ks_tools:ListEnabled() or {}
 	if #tools == 0 then return false end
+	local ping = H.ping()
+	local aoe_b = H.get_aoe_bonus(me)
 
 	for h, tr in pairs(state.enemies) do
 		if tr.alive and not tr.dormant and not tr.invuln and not tr.out_of_game and not tr.immune
 			and tr.pos and H.is_real_enemy_hero(h)
 			and not NPC.HasAegis(h) and not H.has_any_mod(h, K.NO_KS_MODS) and not H.has_any_mod(h, K.DMG_REDUCE_MODS) then
 			local dist = H.dist2d(mp, tr.pos)
-			if dist <= 1800 then
+			if dist <= 2050 then
 				local hp = Entity.GetHealth(h)
 				local regen = (NPC.GetHealthRegen and NPC.GetHealthRegen(h)) or 0
 				for i = 1, #tools do
@@ -4728,15 +4978,47 @@ function H.run_auto_ks(me, now)
 					if mname == K.SPELLS.rock_throw.menu and H.has_shard(me) then
 						local ok, rt = H.can_cast_action(me, "rock_throw", false)
 						if ok and rt then
-							local min_r, max_r, _, min_t, max_t, raw_rt = H.get_rock_stats(me, rt)
+							local min_r, max_r, imp_r, min_t, max_t, raw_rt = H.get_rock_stats(me, rt)
 							local t_est = min_t + (max_t - min_t) * H.clamp((dist - min_r) / math.max(1, max_r - min_r), 0, 1)
-							if H.phys_damage_to(me, h, raw_rt) > (hp + regen * (0.25 + t_est)) then
-								local pred = H.predict_enemy_pos(h, 0.25 + t_est, now) or tr.pos
+							local lead_t = 0.25 + t_est + ping
+							if H.phys_damage_to(me, h, raw_rt, true) >= (hp + regen * lead_t + 8) then
+								local pred = H.predict_enemy_pos(h, lead_t, now) or tr.pos
 								local pd = H.dist2d(mp, pred)
-								if pd >= (min_r + 10) and pd <= (max_r - 12) then
-									local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, pred, true)
-									if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "rock_throw", sent_ent, h, used_pos, now); return true end
+								if pd >= (min_r - imp_r + 50) and pd <= (max_r + imp_r - 50) then
+									local aim = pred
+									if pd < (min_r + 12) then
+										aim = H.extend2d(mp, pred, min_r + 12)
+									elseif pd > (max_r - 12) then
+										aim = H.extend2d(mp, pred, max_r - 12)
+									end
+									if H.dist2d(aim, pred) <= (imp_r - 40) then
+										local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, aim, true)
+										if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "rock_throw", sent_ent, h, used_pos, now); return true end
+									end
 								end
+							end
+						end
+					elseif mname == K.SPELLS.uproar.menu and H.has_scepter(me) and H.get_uproar_stacks(me) >= 1 and dist <= (1320 + aoe_b) then
+						local ok_up, up = H.can_cast_action(me, "uproar", true)
+						if ok_up and up then
+							local t_wave = (dist / 500.0) + ping
+							local pred = H.predict_enemy_pos(h, t_wave, now) or tr.pos
+							if pred and H.dist2d(mp, pred) <= (1360 + aoe_b) and H.magic_damage_to(me, h, 85) >= (hp + regen * t_wave + 10) then
+								local sent, sent_ent = H.cast_order(me, "uproar", nil, nil, true)
+								if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "uproar", sent_ent, h, mp, now); return true end
+							end
+						end
+					elseif mname == K.SPELLS.pulverize.menu and not tr.linken and not tr.lotus then
+						local ok_ult, ult = H.can_cast_action(me, "pulverize", false)
+						if ok_ult and ult and dist <= H.spell_cast_range(me, ult, K.SPELLS.pulverize, "pulverize") + 40 then
+							local raw_p = Ability.GetLevelSpecialValueFor(ult, "damage") or 0
+							if raw_p <= 0 then
+								local lv = math.max(1, Ability.GetLevel(ult) or 1)
+								raw_p = 25 + 75 * lv
+							end
+							if H.magic_damage_to(me, h, raw_p) >= (hp + regen * (0.25 + ping) + 10) then
+								local sent, sent_ent = H.cast_order(me, "pulverize", h, tr.pos, true)
+								if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "pulverize", sent_ent, h, tr.pos, now); return true end
 							end
 						end
 					elseif mname == K.ITEMS.shiva.menu then
@@ -4744,26 +5026,39 @@ function H.run_auto_ks(me, now)
 						if ok and sh and dist <= 780 then
 							local raw = Ability.GetLevelSpecialValueFor(sh, "blast_damage") or 225
 							if raw <= 0 then raw = 225 end
-							if H.magic_damage_to(me, h, raw) > (hp + regen * (dist / 400)) then
+							local t_blast = (dist / 350.0) + ping
+							if H.magic_damage_to(me, h, raw) >= (hp + regen * t_blast + 8) then
 								local sent, sent_ent = H.cast_order(me, "shiva", nil, nil, true)
 								if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "shiva", sent_ent, h, mp, now); return true end
 							end
 						end
 					elseif mname == K.ITEMS.harpoon.menu and not tr.linken and not tr.lotus then
 						local ok, hp_it = H.can_cast_action(me, "harpoon", false)
-						if ok and hp_it and dist <= 700 and hp <= 120 then
-							local sent, sent_ent = H.cast_order(me, "harpoon", h, tr.pos, true)
-							if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "harpoon", sent_ent, h, tr.pos, now); return true end
+						if ok and hp_it and dist <= H.spell_cast_range(me, hp_it, K.ITEMS.harpoon, "harpoon") then
+							local atk = (NPC.GetTrueDamage and NPC.GetTrueDamage(me)) or (NPC.GetMinDamage and NPC.GetMinDamage(me)) or 70
+							local est_hp_dmg = H.phys_damage_to(me, h, 50 + atk * 0.85, false)
+							if est_hp_dmg >= (hp + regen * 0.5 + 8) then
+								local sent, sent_ent = H.cast_order(me, "harpoon", h, tr.pos, true)
+								if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "harpoon", sent_ent, h, tr.pos, now); return true end
+							end
 						end
 					elseif mname == K.SPELLS.onslaught.menu then
 						local ok, q = H.can_cast_action(me, "onslaught", false)
 						if ok and q and dist <= 1350 then
-							local _, _, _, _, base_p, _, kb_dmg = H.get_onslaught_stats(me, q)
-							local est_frac = H.clamp(math.max(base_p, dist / 2000), base_p, 1.0)
-							if H.phys_damage_to(me, h, kb_dmg * est_frac) > (hp + regen * 0.6) then
-								local pred = H.predict_enemy_pos(h, 0.35, now) or tr.pos
+							local spd, max_ct, _, max_d, base_p, _, kb_dmg = H.get_onslaught_stats(me, q)
+							local est_frac = H.clamp(math.max(base_p, dist / math.max(1, max_d)), base_p, 1.0)
+							local need_t = math.max(0.20, (dist / math.max(1, max_d)) * max_ct)
+							local lead_t = need_t * 0.6 + (dist / math.max(1, spd)) * 0.5 + ping
+							if need_t <= 1.25 and H.phys_damage_to(me, h, kb_dmg * est_frac, true) >= (hp + regen * lead_t + 12) then
+								local pred = H.predict_enemy_pos(h, lead_t, now) or tr.pos
 								local sent, sent_ent, used_pos = H.cast_order(me, "onslaught", nil, pred, true)
-								if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "onslaught", sent_ent, h, used_pos, now); return true end
+								if sent then
+									state.onslaught_auto_target = h
+									state.onslaught_auto_until = now + 2.5
+									H.mark_auto_order_tick()
+									H.begin_pending_cast(me, "onslaught", sent_ent, h, used_pos, now)
+									return true
+								end
 							end
 						end
 					end
@@ -5238,8 +5533,11 @@ function H.reset_state()
 	state.onslaught_last_release_at = 0
 	state.onslaught_aim_pos = nil
 	state.onslaught_pred_pos = nil
+	state.onslaught_auto_target = nil
+	state.onslaught_auto_until = 0
 	state.trample_sign = 1
 	state.trample_flip_at = 0
+	state.trample_orbit_ang = 0
 	state.trample_last_wp = nil
 	state.trample_last_move_at = 0
 	state.trample_steps_est = 0
@@ -6559,6 +6857,8 @@ function script.OnUpdate()
 		state.preview_target = nil
 		state.onslaught_windup_at = 0
 		state.onslaught_charge_at = 0
+		state.onslaught_auto_target = nil
+		state.onslaught_auto_until = 0
 		state.was_in_combo = false
 		state.was_in_escape = false
 		return
@@ -6639,7 +6939,7 @@ function script.OnUpdate()
 		local target = H.select_target(me, true, now)
 		local tr = target and state.enemies[target] or nil
 		H.run_auto_wand_faerie(me, now)
-		if H.run_trample_orbit(me, target, tr, now, true, true) then
+		if H.run_trample_orbit(me, target, tr, now, true, true, true) then
 			return
 		end
 		H.try_attack_or_move(me, target, tr, now)
@@ -6661,25 +6961,32 @@ function script.OnUpdate()
 		return
 	end
 
-	-- 6. Passive state: continue steering/releasing manual Onslaught if active!
+	-- 6. Passive state: continue steering/releasing manual or passive KS/Interrupt Onslaught if active!
 	state.locked_target = nil
 	local preview = H.select_target(me, false, now)
 	if H.get_onslaught_phase(me) ~= nil and not H.is_manual_paused(now) then
-		local ptr = preview and state.enemies[preview] or nil
-		H.run_smart_onslaught(me, preview, ptr, now, false, nil)
+		local ons_tgt = preview
+		if state.onslaught_auto_target and state.enemies[state.onslaught_auto_target] and now <= (state.onslaught_auto_until or 0) then
+			local atr = state.enemies[state.onslaught_auto_target]
+			if atr and atr.alive and not atr.dormant then
+				ons_tgt = state.onslaught_auto_target
+			end
+		end
+		local ptr = ons_tgt and state.enemies[ons_tgt] or nil
+		H.run_smart_onslaught(me, ons_tgt, ptr, now, false, nil)
 		return
 	end
 
 	if H.is_stealth_protected(me, now) then return end
 
 	if not H.is_manual_paused(now) then
+		if H.run_auto_interrupt(me, now) then return end
+		if H.run_auto_ks(me, now) then return end
 		if ui.combo_abilities:Get(K.SPELLS.uproar.menu) or ui.auto_uproar:Get() then
 			if H.run_smart_uproar(me, now, false, false) then return end
 		end
 		if H.try_self_items(me, now, false) then return end
 		if H.try_neutral_saves(me, false, now) then return end
-		if H.run_auto_interrupt(me, now) then return end
-		if H.run_auto_ks(me, now) then return end
 	end
 end
 
@@ -6751,5 +7058,26 @@ function script.OnProjectile(data)
 		end
 	end
 end
+
+function H.migrate_tools_110()
+	if H.upd_kv_get("mig_pb_110", "") == "1" then return end
+	if ui.escape_items then
+		for _, id in ipairs({ "blink", "flicker", "psychic_headband", "ash_legion_shield", "idol_of_screeauk", "metamorphic_mandible", "polliwog_charm", "seeds_of_serenity" }) do
+			if K.ITEMS[id] then pcall(ui.escape_items.Set, ui.escape_items, K.ITEMS[id].menu, true) end
+		end
+	end
+	if ui.ks_tools then
+		pcall(ui.ks_tools.Set, ui.ks_tools, K.SPELLS.uproar.menu, true)
+		pcall(ui.ks_tools.Set, ui.ks_tools, K.SPELLS.pulverize.menu, true)
+	end
+	if ui.interrupt_tools then
+		pcall(ui.interrupt_tools.Set, ui.interrupt_tools, K.ITEMS.atos.menu, true)
+		pcall(ui.interrupt_tools.Set, ui.interrupt_tools, K.ITEMS.gleipnir.menu, true)
+		pcall(ui.interrupt_tools.Set, ui.interrupt_tools, K.ITEMS.harpoon.menu, true)
+	end
+	H.upd_kv_set("mig_pb_110", "1")
+end
+
+pcall(H.migrate_tools_110)
 
 return script

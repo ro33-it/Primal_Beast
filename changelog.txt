@@ -1,15 +1,31 @@
+[v1.1.0]
+ru:
+- Переработана клавиша абуза Trample: плавная касательная орбита без дёрганых разворотов, умное сближение до цели и пре-прожим Phase Boots / Uproar
+- Исправлен побег (Escape): защитные и мобильные предметы, а также нейтральные предметы (Flicker, Psychic Headband, Ash Legion Shield, Idol of Scree'Auk и др.) теперь срабатывают до разгона Onslaught и не блокируются каналом
+- Исправлен Авто-сбив (Auto Interrupt): добавлена поддержка ближнего сплеша Rock Throw, учёт бонуса дальности, тайминга оставшегося TP и всех инструментов (Onslaught, Atos, Gleipnir, Harpoon, Hex, Abyssal, Eul, Pulverize, Orchid)
+- Исправлен Авто-киллстил (Auto KS): починен расчёт усиления заклинаний (Spell Amp) для физического урона способностей, добавлено упреждение, добивание через Uproar с Аганимом и Pulverize, высокий приоритет в цикле
+- Улучшен Умный Uproar: проверка реальной дистанции боя для обычного каста и предсказание траектории цели под скорость волн Аганима
+- Очищены тексты и подсказки в меню (убраны внутренние идентификаторы и лишние технические числа) и упорядочены группы в Main Settings
+en:
+- Overhauled Trample Abuse key: smooth continuous tangent orbit without choppy reversals, smart gap-closing, and pre-cast Phase Boots / Uproar
+- Fixed Escape priority: mobility, defensive, and neutral items (Flicker, Psychic Headband, Ash Legion Shield, Idol of Scree'Auk, etc.) now trigger before Onslaught windup and no longer get starved by the channel
+- Fixed Auto Interrupt: added near-range Rock Throw splash support, cast range bonuses, remaining TP channel check, and full tool support (Onslaught, Atos, Gleipnir, Harpoon, Hex, Abyssal, Eul, Pulverize, Orchid)
+- Fixed Auto Killsteal: fixed spell amplification scaling on physical spell damage, added predictive lead, Uproar Scepter & Pulverize finishers, and higher execution priority
+- Improved Smart Uproar: tighter combat proximity for regular Uproar and projectile travel prediction for Aghanim's Scepter waves
+- Cleaned menu labels and tooltips (removed raw internal IDs and technical clutter) and reordered Main Settings groups
+
 [v1.0.0]
 ru:
 - Релиз Primal Beast Pro v1.0.0 для Umbrella v2.0 (Heroes -> Hero List -> Primal Beast Pro)
-- Абуз Trample (шаг 140u): адаптивная орбита и плотный зигзаг без срыва замахом автоатаки, авто Phase Boots, опц. Shiva и Wind Waker Air-Walk, связка Onslaught + Trample на скорости 1200 u/s
-- Умный Onslaught: предикт перехвата цели, авто-руление (70°/с в размахе, 50°/с в рывке) и мгновенный авто-выпуск primal_beast_onslaught_release при гарантированном попадании, сбиве или килле
+- Абуз Trample: плавная орбита и широкий зигзаг без срыва автоатакой, авто Phase Boots, опц. Shiva и Wind Waker Air-Walk, связка Onslaught + Trample
+- Умный Onslaught: предикт перехвата цели, авто-руление во время размаха и рывка, мгновенный авто-выпуск при гарантированном попадании, сбиве или килле
 - Умный Uproar: авто-каст на 5 стаках, волны Aghanim's Scepter Break по героям с пассивками, сейв-броня при низком HP и авто-диспел с талантом 25-го уровня
-- Pre-Pulverize комбо: BKB / Blade Mail / Shiva / Uproar / Trample перед ультом, жёсткая блокировка сбива канала Pulverize и чейн-стан Shard Rock Throw (550-1800u) с упреждением
-- Полная синергия предметов (Blink/Overwhelming Blink, Harpoon, Hex, Abyssal, Orchid/Bloodthorn, Lotus, Eternal Shroud, Kaya & Sange, нейтралки), Escape, Фарм/Пуш (Wave Clear), Авто-киллстил/сбив, визуалы в мире, бейджи слотов и автообновление с GitHub (ro33-it/Primal_Beast)
+- Pre-Pulverize комбо: BKB / Blade Mail / Shiva / Uproar / Trample перед ультом, жёсткая блокировка сбива канала Pulverize и чейн-стан Shard Rock Throw с упреждением
+- Полная синергия предметов (Blink, Harpoon, Hex, Abyssal, Orchid/Bloodthorn, Lotus, Eternal Shroud, Kaya & Sange, нейтралки), Escape, Фарм/Пуш (Wave Clear), Авто-киллстил/сбив, визуалы в мире, бейджи слотов и автообновление с GitHub (ro33-it/Primal_Beast)
 en:
 - Initial release of Primal Beast Pro v1.0.0 for Umbrella v2.0 (Heroes -> Hero List -> Primal Beast Pro)
-- Trample 140u step-distance abuse: adaptive orbit and tight zig-zag with attack-swing suppression, auto Phase Boots, optional Shiva & Wind Waker Air-Walk, and 1200 u/s Onslaught + Trample overlap
-- Smart Onslaught engine: intercept prediction, windup/charge auto-steering (70/50 deg/s), and instant automatic release (primal_beast_onslaught_release) on guaranteed hit, interrupt, or kill
+- Trample abuse: smooth orbit and wide zig-zag with attack-swing suppression, auto Phase Boots, optional Shiva & Wind Waker Air-Walk, and Onslaught + Trample overlap
+- Smart Onslaught engine: intercept prediction, windup/charge auto-steering, and instant automatic release on guaranteed hit, interrupt, or kill
 - Smart Uproar: 5-stack burst trigger, Aghanim's Scepter Break waves against passive-reliant heroes, survival armor threshold, and talent auto-dispel
-- Pre-Pulverize combo: BKB / Blade Mail / Shiva / Uproar / Trample pre-activation, strict Pulverize channel lockout, and Shard Rock Throw (550-1800u) predictive chain stun
-- Full item synergy (Blink/Overwhelming Blink, Harpoon, Hex, Abyssal, Orchid/Bloodthorn, Lotus, Eternal Shroud, Kaya & Sange, neutral saves), Escape, Wave Clear / Jungle Trample, Auto KS/Interrupt, world visuals, inventory badges, and GitHub auto-updater (ro33-it/Primal_Beast)
+- Pre-Pulverize combo: BKB / Blade Mail / Shiva / Uproar / Trample pre-activation, strict Pulverize channel lockout, and Shard Rock Throw predictive chain stun
+- Full item synergy (Blink, Harpoon, Hex, Abyssal, Orchid/Bloodthorn, Lotus, Eternal Shroud, Kaya & Sange, neutral saves), Escape, Wave Clear, Auto KS/Interrupt, world visuals, inventory badges, and GitHub auto-updater (ro33-it/Primal_Beast)
