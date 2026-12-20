@@ -1,6 +1,6 @@
 # Primal Beast Pro (Umbrella API v2.0)
 
-**Версия:** `v1.1.5`  
+**Версия:** `v1.1.6`  
 **Путь в меню:** `Heroes → Hero List → Primal Beast Pro`
 
 Самодостаточный скрипт на Primal Beast (`npc_dota_hero_primal_beast`) для Umbrella v2.0 с плавной орбитой Trample, умным Onslaught, Uproar + Аганим Break, защитой Pulverize, чейн-станом Shard Rock Throw и встроенным автообновлением с GitHub.

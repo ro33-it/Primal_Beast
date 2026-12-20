@@ -856,7 +856,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.5",
+	VERSION = "v1.1.6",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -870,13 +870,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Удалена лишняя клавиша абуза Trample из Main Settings (орбита и абуз Trample по-прежнему работают внутри основного комбо)",
+			"Исправлена работа всех 9 настроек в «Логике комбо»: раздельные pre-Pulverize бафы за 1 тик до ульта (BKB / Shiva / Blade Mail без зависимости от доп. списков), связка Onslaught + Trample во время разгона без конфликта с release, чейн-стан Rock Throw вблизи со сплешом, кластерное смещение под Blink/Fallen Sky/Rock Throw, умный Blink до дальней границы ульта и приоритет Pulverize сквозь BKB",
 		},
 		en = {
-			"Removed redundant Trample Abuse keybind from Main Settings (Trample orbit and abuse remain active inside Full Combo)",
+			"Fixed all 9 Combo Logic settings: 1-tick separated pre-Pulverize buffs (BKB / Shiva / Blade Mail independent from self-item lists), reliable Onslaught + Trample activation during charge, near-range Shard Rock Throw splash chains, cluster offset for Blink/Fallen Sky/Rock Throw, Smart Blink range clamp, and Pulverize-pierce-BKB priority",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.6",
+			ru = {
+				"Исправлена работа всех 9 настроек в «Логике комбо»: раздельные pre-Pulverize бафы за 1 тик до ульта (BKB / Shiva / Blade Mail без зависимости от доп. списков), связка Onslaught + Trample во время разгона без конфликта с release, чейн-стан Rock Throw вблизи со сплешом, кластерное смещение под Blink/Fallen Sky/Rock Throw, умный Blink до дальней границы ульта и приоритет Pulverize сквозь BKB",
+			},
+			en = {
+				"Fixed all 9 Combo Logic settings: 1-tick separated pre-Pulverize buffs (BKB / Shiva / Blade Mail independent from self-item lists), reliable Onslaught + Trample activation during charge, near-range Shard Rock Throw splash chains, cluster offset for Blink/Fallen Sky/Rock Throw, Smart Blink range clamp, and Pulverize-pierce-BKB priority",
+			},
+		},
 		{
 			ver = "v1.1.5",
 			ru = {
@@ -3542,13 +3551,15 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		state.onslaught_aim_pos = H.copy_vec(pred)
 	end
 
-	-- Pop Trample during active charge if approaching target (1200 u/s Trample overlap!)
-	if phase == "charge" and tgt and pred and H.dist2d(mp, pred) <= 650 then
+	-- Pop Trample during active charge cleanly at full 1200 u/s!
+	if phase == "charge" and (tgt or is_fog_aim) and pred and H.dist2d(mp, pred) <= 1250 then
 		local want_ov = ui.combo_trample_overlap:Get() or ui.onslaught_overlap_trample:Get()
 		if want_ov and not H.is_trampling(me) then
 			local ok_tr, tr_ent = H.can_cast_action(me, "trample", true)
 			if ok_tr and tr_ent then
-				H.cast_order(me, "trample", nil, nil, true)
+				if H.cast_order(me, "trample", nil, nil, true) then
+					H.dbg("Onslaught + Trample overlap (charge)")
+				end
 			end
 		end
 	end
@@ -3561,7 +3572,7 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 
 		local target_channeling = is_fog_aim or (ttr ~= nil and (ttr.channel_tp or ttr.channel_spell))
 		local target_hp = (tgt and Entity.IsEntity(tgt) and not (ttr and ttr.dormant)) and Entity.GetHealth(tgt) or 99999
-		local lethal = (tgt ~= nil) and (H.phys_damage_to(me, tgt, est_dmg) >= target_hp * 0.95)
+		local lethal = (tgt ~= nil) and (H.phys_damage_to(me, tgt, est_dmg, true) >= target_hp * 0.95)
 		local min_c = (ui.onslaught_min_charge and ui.onslaught_min_charge:Get()) or 0.45
 		local urgent = target_channeling or lethal
 
@@ -3576,14 +3587,8 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		end
 
 		if should_release and (now - (state.onslaught_last_release_at or 0)) >= 0.18 then
-			-- Overlap Trample right before releasing if enabled and enough mana
-			local want_ov = ui.combo_trample_overlap:Get() or ui.onslaught_overlap_trample:Get()
-			if want_ov and dist_p >= 300 and not H.is_trampling(me) then
-				local ok_tr, tr_ent = H.can_cast_action(me, "trample", true)
-				if ok_tr and tr_ent then
-					H.cast_order(me, "trample", nil, nil, true)
-				end
-			end
+			-- Release first; Trample activates immediately on frame 1 of charge so windup is never interrupted,
+			-- and if Trample overlap is on and close enough we can still trigger on charge!
 			local ok_rel, rel_ent = H.can_cast_action(me, "release", true)
 			if ok_rel and rel_ent then
 				if H.cast_order(me, "release", nil, nil, true) then
@@ -4025,7 +4030,9 @@ function H.pick_smart_item(me, target, dist, tr, now, pre_ult_only)
 						local max_r = (def.target == "point") and (r + (def.aoe_edge or 0)) or ((def.target == "none") and r or (r + 15))
 						if dist <= max_r then
 							local item_ok = true
-							if (id == "hex" or id == "abyssal") and ui.hex_no_overlap:Get() and hard_rem > 0.35 then
+							if id == "shiva" and pre_ult_only and not ui.combo_pre_shiva:Get() then
+								item_ok = false
+							elseif (id == "hex" or id == "abyssal") and ui.hex_no_overlap:Get() and hard_rem > 0.35 then
 								item_ok = false
 							elseif (id == "eul" or id == "wind_waker") and not tr.channel_spell and not tr.channel_tp then
 								item_ok = false
@@ -4246,7 +4253,7 @@ function H.run_combo(me, target, now)
 	if not mp or not tp then return end
 	local dist = H.dist2d(mp, tp)
 
-	-- Keep defensive & speed items active in combat
+	-- Keep defensive & speed items active in combat (skip pre-ult BKB/Blade Mail overlap before engaging if already handled by pre-ult step)
 	H.try_self_items(me, now, true)
 	H.try_neutral_saves(me, true, now)
 
@@ -4268,28 +4275,48 @@ function H.run_combo(me, target, now)
 	local ult_range = ok_ult and ult_ent and H.spell_cast_range(me, ult_ent, K.SPELLS.pulverize, "pulverize") or 200
 	local ult_allowed_target = ok_ult and ((not tr.immune) or ui.combo_bkb_pierce_ult:Get())
 
-	-- 3. Gap-Close A: Blink Dagger / Overwhelming Blink
+	-- 3. Gap-Close A: Blink Dagger / Overwhelming Blink (supports Edge Clamp, Cluster Offset & Smart mode)
 	local blink_mode = ui.combo_blink_mode:Get() -- 0=Off, 1=Engage, 2=Smart
 	local ok_blink, blink_ent = H.is_blink_ready(me)
 	if ok_blink and blink_ent and blink_mode > 0 then
 		local b_range = H.get_blink_max_range(me, blink_ent)
-		local need_blink = (blink_mode == 1 and dist > 260) or (blink_mode == 2 and dist > 330)
-		if need_blink and dist <= (b_range + 150) then
+		local smart_can_skip = (blink_mode == 2) and (not ok_ult) and (not H.can_cast_action(me, "trample", false)) and dist <= 520
+		local need_blink = (not smart_can_skip) and ((blink_mode == 1 and dist > 260) or (blink_mode == 2 and dist > 330))
+		local max_engage_d = b_range + ult_range + 220
+		if need_blink and dist <= max_engage_d then
 			local pred = H.predict_enemy_pos(target, 0.12 + H.ping(), now) or tp
-			local land_pt = H.extend2d(pred, mp, 110)
-			land_pt = H.find_traversable_near(mp, land_pt, b_range - 15)
-			if land_pt and H.dist2d(mp, land_pt) <= (b_range - 10) then
-				-- Pop pre-initiation BKB/Blade Mail if jumping into multiple enemies
-				if ui.combo_pre_bkb:Get() and H.is_hud_item_enabled("bkb", "def") then
-					local ok_bkb, bkb = H.can_cast_action(me, "bkb", false)
-					if ok_bkb and bkb then
-						H.cast_order(me, "bkb", nil, nil, true)
+			local desired = pred
+			if blink_mode == 2 and ui.aoe_cluster:Get() then
+				local cl = H.cluster_aim(me, target, pred, math.min(500, ult_range + 260), 0.45)
+				if cl and H.dist2d(cl, pred) <= (ult_range + 25) then
+					desired = cl
+				end
+			else
+				desired = H.extend2d(pred, mp, 95)
+			end
+			if H.dist2d(mp, desired) > (b_range - 15) then
+				desired = H.extend2d(mp, desired, b_range - 15)
+			end
+			local land_pt = H.find_traversable_near(mp, desired, b_range - 15)
+			if land_pt and H.dist2d(mp, land_pt) <= (b_range - 10) and H.dist2d(land_pt, pred) <= (ult_range + 260) then
+				if ui.items_enable:Get() and ui.combo_pre_bkb:Get() and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) then
+					local nearby_e = 0
+					for _, etr in pairs(state.enemies) do
+						if etr.alive and not etr.dormant and etr.pos and H.dist2d(land_pt, etr.pos) <= 900 then
+							nearby_e = nearby_e + 1
+						end
+					end
+					if nearby_e >= 2 or ult_allowed_target or H.hp_pct(me) <= (ui.bkb_hp:Get() or 50) then
+						local ok_bkb, bkb = H.can_cast_action(me, "bkb", false)
+						if ok_bkb and bkb then
+							H.cast_order(me, "bkb", nil, nil, true)
+						end
 					end
 				end
 				local sent, sent_ent, used_pos = H.cast_order(me, "blink", nil, land_pt, true)
 				if sent then
 					H.begin_pending_cast(me, "blink", sent_ent, target, used_pos, now)
-					H.dbg("Combo Blink engage (d=" .. tostring(math.floor(dist)) .. ")")
+					H.dbg("Combo Blink engage (mode=" .. tostring(blink_mode) .. ", d=" .. tostring(math.floor(dist)) .. ")")
 					return
 				end
 			end
@@ -4310,20 +4337,21 @@ function H.run_combo(me, target, now)
 		end
 	end
 
-	-- 5. Gap-Close B: Smart Onslaught
+	-- 5. Gap-Close B: Smart Onslaught (skips close-range charge if Pulverize pierces BKB or can already reach target)
 	local ons_mode = ui.combo_onslaught_mode:Get() -- 0=Off, 1=Gap-Close, 2=Always
-	if ons_mode > 0 and ui.combo_abilities:Get(K.SPELLS.onslaught.menu) then
+	local skip_ons_for_bkb_ult = ult_allowed_target and tr.immune and dist <= 450
+	if ons_mode > 0 and (not skip_ons_for_bkb_ult) and (not tr.immune) and ui.combo_abilities:Get(K.SPELLS.onslaught.menu) then
 		local ok_q, q_ent = H.can_cast_action(me, "onslaught", false)
 		if ok_q and q_ent then
 			local want_q = (ons_mode == 2 and dist <= 1850 and not H.is_trampling(me))
-				or (ons_mode == 1 and dist >= 360 and dist <= 1900)
+				or (ons_mode == 1 and ((not ult_allowed_target and dist >= 380) or dist >= math.max(430, ult_range + 200)) and dist <= 1900 and not H.is_trampling(me))
 			if want_q and not tr.pulverized then
 				local pred = H.predict_enemy_pos(target, 0.35, now) or tp
 				pred = H.cluster_aim(me, target, pred, 190, 0.35)
 				local sent, sent_ent, used_pos = H.cast_order(me, "onslaught", nil, pred, true)
 				if sent then
 					H.begin_pending_cast(me, "onslaught", sent_ent, target, used_pos, now)
-					H.dbg("Combo Onslaught initiated (d=" .. tostring(math.floor(dist)) .. ")")
+					H.dbg("Combo Onslaught initiated (mode=" .. tostring(ons_mode) .. ", d=" .. tostring(math.floor(dist)) .. ")")
 					return
 				end
 			end
@@ -4337,11 +4365,14 @@ function H.run_combo(me, target, now)
 		end
 	end
 
-	-- 7. Pre-Pulverize Offensive Control / Amps (Hex, Abyssal, Bloodthorn, Orchid, Shiva, Veil, Nullifier)
+	-- 7. Pre-Pulverize Offensive Control / Amps (Hex, Abyssal, Bloodthorn, Orchid, Shiva [if pre-shiva on], Veil, Nullifier)
 	local picked_id = H.pick_smart_item(me, target, dist, tr, now, true)
 	if picked_id then
 		local tgt_arg = (K.ITEMS[picked_id].target == "enemy") and target or nil
 		local pos_arg = (K.ITEMS[picked_id].target == "point") and (H.predict_enemy_pos(target, 0.15, now) or tp) or tp
+		if picked_id == "fallen_sky" and ui.aoe_cluster:Get() then
+			pos_arg = H.cluster_aim(me, target, pos_arg, 260, 0.45)
+		end
 		local sent, sent_ent, used_pos = H.cast_order(me, picked_id, tgt_arg, pos_arg, true)
 		if sent then
 			H.begin_pending_cast(me, picked_id, sent_ent, target, used_pos, now)
@@ -4352,35 +4383,42 @@ function H.run_combo(me, target, now)
 		end
 	end
 
-	-- 8. Pre-Pulverize Buffs + Pulverize!
+	-- 8. Pre-Pulverize Buffs + Pulverize! (Fires buffs 1 server tick BEFORE Pulverize so channel never drops them)
 	if ult_allowed_target and dist <= (ult_range + 45) and not tr.dormant and not tr.linken
 		and not H.shield_blocks_action(me, "pulverize", ult_ent, K.SPELLS.pulverize, target, tr, now) then
-		-- Pre-Pulverize BKB / Blade Mail / Shiva / Uproar / Trample (instant buffs right before 0.25s channel!)
-		if ui.combo_pre_bkb:Get() and H.is_hud_item_enabled("bkb", "def")
+		local fired_pre = false
+		if ui.items_enable:Get() and ui.combo_pre_bkb:Get()
 			and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) then
 			local ok_b, b_ent = H.can_cast_action(me, "bkb", false)
-			if ok_b and b_ent then
-				H.cast_order(me, "bkb", nil, nil, true)
+			if ok_b and b_ent and H.cast_order(me, "bkb", nil, nil, true) then
+				H.dbg("Combo Pre-Pulverize BKB")
+				fired_pre = true
 			end
 		end
-		if ui.combo_pre_blademail:Get() and H.is_hud_item_enabled("blade_mail", "def")
+		if ui.items_enable:Get() and ui.combo_pre_blademail:Get()
 			and not NPC.HasModifier(me, "modifier_item_blade_mail_reflect") then
 			local ok_bm, bm_ent = H.can_cast_action(me, "blade_mail", false)
-			if ok_bm and bm_ent then
-				H.cast_order(me, "blade_mail", nil, nil, true)
+			if ok_bm and bm_ent and H.cast_order(me, "blade_mail", nil, nil, true) then
+				H.dbg("Combo Pre-Pulverize Blade Mail")
+				fired_pre = true
 			end
 		end
-		if ui.combo_pre_shiva:Get() and H.is_hud_item_enabled("shiva", "off") then
+		if ui.items_enable:Get() and ui.combo_pre_shiva:Get() then
 			local ok_sh, sh_ent = H.can_cast_action(me, "shiva", false)
-			if ok_sh and sh_ent then
-				H.cast_order(me, "shiva", nil, nil, true)
+			if ok_sh and sh_ent and H.cast_order(me, "shiva", nil, nil, true) then
+				H.dbg("Combo Pre-Pulverize Shiva")
+				fired_pre = true
 			end
 		end
 		if ui.combo_abilities:Get(K.SPELLS.trample.menu) and not H.is_trampling(me) then
 			local ok_tr, tr_ent = H.can_cast_action(me, "trample", false)
-			if ok_tr and tr_ent then
-				H.cast_order(me, "trample", nil, nil, true)
+			if ok_tr and tr_ent and H.cast_order(me, "trample", nil, nil, true) then
+				fired_pre = true
 			end
+		end
+		if fired_pre then
+			H.mark_auto_order_tick()
+			return
 		end
 
 		local sent, sent_ent = H.cast_order(me, "pulverize", target, tp, true)
@@ -4391,22 +4429,30 @@ function H.run_combo(me, target, now)
 		end
 	end
 
-	-- 9. Shard Rock Throw Chain Stun (strictly >= min_range 550u, <= max_range 1800u)
+	-- 9. Shard Rock Throw Chain Stun (supports near-range splash >= min_r - imp_r + 50, cluster shift & max range)
 	if ui.combo_rock_chain:Get() and ui.combo_abilities:Get(K.SPELLS.rock_throw.menu) and H.has_shard(me) and not tr.immune then
 		local ok_rt, rt_ent = H.can_cast_action(me, "rock_throw", false)
 		if ok_rt and rt_ent then
 			local min_r, max_r, imp_r, min_t, max_t = H.get_rock_stats(me, rt_ent)
 			local t_est = min_t + (max_t - min_t) * H.clamp((dist - min_r) / math.max(1, max_r - min_r), 0, 1)
-			local pred_rt = H.predict_enemy_pos(target, 0.25 + t_est, now) or tp
-			pred_rt = H.cluster_aim(me, target, pred_rt, imp_r, 0.40)
-			local d_rt = H.dist2d(mp, pred_rt)
+			local pred_rt = H.predict_enemy_pos(target, 0.25 + t_est + H.ping(), now) or tp
+			local shifted = H.cluster_aim(me, target, pred_rt, imp_r, 0.40) or pred_rt
+			local d_rt = H.dist2d(mp, shifted)
 			local hard_rem = math.max(0, (tr.hard_disable_end or 0) - now)
-			if d_rt >= (min_r + 10) and d_rt <= (max_r - 12) and hard_rem <= (0.25 + t_est + 0.15) then
-				local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, pred_rt, true)
-				if sent then
-					H.begin_pending_cast(me, "rock_throw", sent_ent, target, used_pos, now)
-					H.dbg(string.format("Combo Shard Rock Throw (d=%.0f, eta=%.2fs)", d_rt, t_est))
-					return
+			if d_rt >= (min_r - imp_r + 50) and d_rt <= (max_r + imp_r - 50) and hard_rem <= (0.25 + t_est + 0.18) then
+				local aim = shifted
+				if d_rt < (min_r + 12) then
+					aim = H.extend2d(mp, shifted, min_r + 12)
+				elseif d_rt > (max_r - 12) then
+					aim = H.extend2d(mp, shifted, max_r - 12)
+				end
+				if H.dist2d(aim, pred_rt) <= (imp_r - 35) then
+					local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, aim, true)
+					if sent then
+						H.begin_pending_cast(me, "rock_throw", sent_ent, target, used_pos, now)
+						H.dbg(string.format("Combo Shard Rock Throw (d=%.0f, eta=%.2fs)", d_rt, t_est))
+						return
+					end
 				end
 			end
 		end
@@ -4417,6 +4463,9 @@ function H.run_combo(me, target, now)
 	if sec_id then
 		local tgt_arg = (K.ITEMS[sec_id].target == "enemy") and target or nil
 		local pos_arg = (K.ITEMS[sec_id].target == "point") and (H.predict_enemy_pos(target, 0.18, now) or tp) or tp
+		if sec_id == "fallen_sky" and ui.aoe_cluster:Get() then
+			pos_arg = H.cluster_aim(me, target, pos_arg, 260, 0.45)
+		end
 		local sent, sent_ent, used_pos = H.cast_order(me, sec_id, tgt_arg, pos_arg, true)
 		if sent then
 			H.begin_pending_cast(me, sec_id, sent_ent, target, used_pos, now)
