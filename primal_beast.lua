@@ -295,6 +295,7 @@ local localization = qLocalization.new({
 		pbp_group_auto = "Auto Killsteal & Interrupt",
 		pbp_group_visuals = "World Visuals",
 		pbp_group_target = "Target Selection",
+		pbp_group_units = "Units Controller",
 		pbp_group_hitrun = "Hit and Run",
 		pbp_group_hud_ind = "Item Indicators",
 
@@ -557,6 +558,10 @@ local localization = qLocalization.new({
 		pbp_no_target_idle = "Stand Still",
 		pbp_keep_distance = "Keep Distance %",
 		pbp_keep_distance_tip = "Preferred attack spacing %.",
+		pbp_unit_control = "Units in Combo",
+		pbp_unit_control_tip = "Command illusions (Manta / Illusion Rune / Prism) and summons (Book of the Dead) during combo.",
+		pbp_unit_types = "Controlled Unit Types",
+		pbp_unit_attack = "Attack Combo Target",
 
 		pbp_inv_item_badges = "Inventory On/Off Badges",
 		pbp_inv_item_badges_tip = "Show clickable ON/OFF badges directly on inventory slots.",
@@ -579,6 +584,7 @@ local localization = qLocalization.new({
 		pbp_group_auto = "Авто-киллстил и сбив",
 		pbp_group_visuals = "Визуалы в мире",
 		pbp_group_target = "Выбор цели",
+		pbp_group_units = "Контроль юнитов",
 		pbp_group_hitrun = "Хит-энд-ран",
 		pbp_group_hud_ind = "Индикаторы слотов",
 
@@ -841,6 +847,10 @@ local localization = qLocalization.new({
 		pbp_no_target_idle = "Стоять на месте",
 		pbp_keep_distance = "Дистанция атаки %",
 		pbp_keep_distance_tip = "Желаемая дистанция атаки в процентах.",
+		pbp_unit_control = "Юниты в комбо",
+		pbp_unit_control_tip = "Управлять иллюзиями (Manta / Illusion / Prism) и призывом (Book of the Dead) во время комбо.",
+		pbp_unit_types = "Типы юнитов",
+		pbp_unit_attack = "Атаковать цель комбо",
 
 		pbp_inv_item_badges = "Кнопки Вкл/Выкл на слотах",
 		pbp_inv_item_badges_tip = "Показывать кликабельные бейджи прямо на слотах инвентаря.",
@@ -862,7 +872,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.9",
+	VERSION = "v1.2.0",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -876,13 +886,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Добавлено крупное предупреждение на пол-экрана «ВЫКЛЮЧИ ОСНОВНОЙ СКРИПТ!», если включён встроенный скрипт на Primal Beast (Heroes -> Hero List -> Primal Beast -> Enable)",
+			"Добавлен блок «Контроль юнитов» в Additional Settings: автоматическая атака цели комбо иллюзиями (Manta / Illusion / Prism) и призываемыми юнитами (Book of the Dead), включая работу во время канала Pulverize и Onslaught",
 		},
 		en = {
-			"Added a large center-screen warning banner if Umbrella's built-in Primal Beast script is enabled (Heroes -> Hero List -> Primal Beast -> Enable)",
+			"Added 'Units Controller' section in Additional Settings: automatically commands illusions (Manta / Illusion / Prism) and summons (Book of the Dead) to attack the combo target, including during Pulverize and Onslaught",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.0",
+			ru = {
+				"Добавлен блок «Контроль юнитов» в Additional Settings: автоматическая атака цели комбо иллюзиями (Manta / Illusion / Prism) и призываемыми юнитами (Book of the Dead), включая работу во время канала Pulverize и Onslaught",
+			},
+			en = {
+				"Added 'Units Controller' section in Additional Settings: automatically commands illusions (Manta / Illusion / Prism) and summons (Book of the Dead) to attack the combo target, including during Pulverize and Onslaught",
+			},
+		},
 		{
 			ver = "v1.1.9",
 			ru = {
@@ -1772,6 +1791,7 @@ do
 	-- 4. Additional Settings
 	local p_extra = tab:Create("Additional Settings")
 	local g_tgt = p_extra:Create("pbp_group_target", Enum.GroupSide.Left)
+	local g_unt = p_extra:Create("pbp_group_units", Enum.GroupSide.Left)
 	local g_hr = p_extra:Create("pbp_group_hitrun", Enum.GroupSide.Right)
 	local g_hud = p_extra:Create("pbp_group_hud_ind", Enum.GroupSide.Right)
 
@@ -1823,6 +1843,15 @@ do
 	ui.inv_ctrl_toggle = g_hud:Switch("pbp_inv_ctrl_toggle", false, "\u{f023}")
 	ui.inv_ctrl_toggle:ToolTip("pbp_inv_ctrl_toggle_tip")
 
+	ui.unit_control = g_unt:Switch("pbp_unit_control", true, "\u{f0c0}")
+	ui.unit_control:ToolTip("pbp_unit_control_tip")
+	ui.unit_types = g_unt:MultiSelect("pbp_unit_types", {
+		{ "Illusions", "panorama/images/items/manta_png.vtex_c", true },
+		{ "Summons", "panorama/images/items/demonicon_png.vtex_c", true },
+	}, true)
+	ui.unit_types:Icon("\u{f0c0}")
+	ui.unit_attack = g_unt:Switch("pbp_unit_attack", true, "\u{f0e7}")
+
 	local function refresh_disabled()
 		local on = ui.enable:Get()
 		local items_on = on and ui.items_enable:Get()
@@ -1835,6 +1864,7 @@ do
 		local vis_on = on and ui.vis_enable:Get()
 		local inv_on = on and ui.inv_item_badges:Get()
 		local hr_on = on and ui.hitrun:Get()
+		local unt_on = on and ui.unit_control:Get()
 
 		ui.debug:Disabled(not on)
 		ui.manual_pause:Disabled(not on)
@@ -1939,6 +1969,10 @@ do
 		ui.inv_item_badges:Disabled(not on)
 		ui.inv_hotkey_toggle:Disabled(not inv_on)
 		ui.inv_ctrl_toggle:Disabled(not inv_on)
+
+		ui.unit_control:Disabled(not on)
+		ui.unit_types:Disabled(not unt_on)
+		ui.unit_attack:Disabled(not unt_on)
 	end
 
 	ui.refresh_disabled = refresh_disabled
@@ -1958,6 +1992,7 @@ do
 	ui.target_tracer:SetCallback(refresh_disabled)
 	ui.hitrun:SetCallback(refresh_disabled)
 	ui.inv_item_badges:SetCallback(refresh_disabled)
+	ui.unit_control:SetCallback(refresh_disabled)
 	refresh_disabled()
 end
 
@@ -1983,6 +2018,7 @@ local state = {
 	last_attack_at = 0,
 	last_atk_launch_at = 0,
 	last_atk_target = nil,
+	last_unit_order_at = 0,
 	last_self_item_at = 0,
 	last_neutral_save_at = 0,
 	last_wand_at = 0,
@@ -4490,6 +4526,38 @@ function H.should_pre_bkb_for_ult(me, target, tr, center_pos, now)
 	return false
 end
 
+function H.control_units(me, target, now)
+	if not ui.unit_control:Get() or not ui.unit_attack:Get() or not target then return end
+	if now - (state.last_unit_order_at or 0) < 0.30 or H.queue_len() >= 2 then return end
+	local tr = state.enemies[target]
+	if not tr or tr.dormant or tr.invuln or tr.out_of_game or tr.nightmared then return end
+	local pl = Players.GetLocal()
+	if not pl then return end
+	local allow_illus = ui.unit_types:Get("Illusions")
+	local allow_summons = ui.unit_types:Get("Summons")
+	if not allow_illus and not allow_summons then return end
+
+	local my_team = Entity.GetTeamNum(me)
+	local ordered = false
+	for _, u in ipairs(NPCs.GetAll() or {}) do
+		if u and not H.same_entity(u, me) and Entity.IsAlive(u) and not Entity.IsDormant(u)
+			and Entity.GetTeamNum(u) == my_team and not NPC.IsStructure(u) and not NPC.IsCourier(u) then
+			local owner = Entity.GetOwner(u) or (Entity.RecursiveGetOwner and Entity.RecursiveGetOwner(u))
+			if H.same_entity(owner, me) or H.same_entity(owner, pl) then
+				local is_illu = NPC.IsIllusion(u)
+				local is_summon = (not is_illu) and (not Entity.IsHero(u))
+				if (is_illu and allow_illus) or (is_summon and allow_summons) then
+					Player.AttackTarget(pl, u, target, false, false, false, K.ORDER_ID, false)
+					ordered = true
+				end
+			end
+		end
+	end
+	if ordered then
+		state.last_unit_order_at = now
+	end
+end
+
 function H.run_combo(me, target, now)
 	if H.tick_pending_cast(me, now) then return end
 
@@ -4497,12 +4565,14 @@ function H.run_combo(me, target, now)
 
 	-- 1. If Onslaught is already active (windup or charge), run Smart Onslaught steering & auto-release!
 	if H.get_onslaught_phase(me) ~= nil then
+		if target then H.control_units(me, target, now) end
 		H.run_smart_onslaught(me, target, tr, now, false, nil)
 		return
 	end
 
-	-- 2. If Pulverize channel is active, LOCK OUT movement/attacks; only fire IGNORE_CHANNEL buffs (Trample/Uproar/Shiva/Blade Mail/Phase Boots)!
+	-- 2. If Pulverize channel is active, LOCK OUT movement/attacks; only fire IGNORE_CHANNEL buffs & command illusions/summons!
 	if H.is_pulverizing(me) then
+		if target then H.control_units(me, target, now) end
 		if ui.protect_pulverize:Get() then
 			if ui.combo_abilities:Get(K.SPELLS.uproar.menu) then
 				H.run_smart_uproar(me, now, true, true)
@@ -4522,6 +4592,8 @@ function H.run_combo(me, target, now)
 		H.try_attack_or_move(me, nil, nil, now)
 		return
 	end
+
+	H.control_units(me, target, now)
 
 	local mp = Entity.GetAbsOrigin(me)
 	local tp = H.target_pos(target, tr)
@@ -5976,6 +6048,7 @@ function H.reset_state()
 	state.last_attack_at = 0
 	state.last_atk_launch_at = 0
 	state.last_atk_target = nil
+	state.last_unit_order_at = 0
 	state.last_self_item_at = 0
 	state.last_neutral_save_at = 0
 	state.last_wand_at = 0

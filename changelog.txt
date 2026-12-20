@@ -1,3 +1,9 @@
+[v1.2.0]
+ru:
+- Добавлен блок «Контроль юнитов» в Additional Settings: автоматическая атака цели комбо иллюзиями (Manta / Illusion / Prism) и призываемыми юнитами (Book of the Dead), включая работу во время канала Pulverize и Onslaught
+en:
+- Added 'Units Controller' section in Additional Settings: automatically commands illusions (Manta / Illusion / Prism) and summons (Book of the Dead) to attack the combo target, including during Pulverize and Onslaught
+
 [v1.1.9]
 ru:
 - Добавлено крупное предупреждение на пол-экрана «ВЫКЛЮЧИ ОСНОВНОЙ СКРИПТ!», если включён встроенный скрипт на Primal Beast (Heroes -> Hero List -> Primal Beast -> Enable)
