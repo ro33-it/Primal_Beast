@@ -872,7 +872,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.2.1",
+	VERSION = "v1.2.2",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -886,17 +886,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Исправлен обрыв старта Onslaught: увеличен таймер ожидания windup-модификатора и блокировка каста в анимации, чтобы Rock Throw или движение не сбивали разбег",
-			"Исправлены повторные приказы на Rock Throw и Pulverize при задержке сервера (добавлена проверка анимации каста и увеличено окно анти-дубля)",
-			"Убран спам повторных команд MoveTo в одну и ту же точку при рулении Onslaught (меньше флуда ордерами и сбросов фронта)",
+			"Бинды Primal Beast Pro (Комбо, Onslaught, Побег, Фарм волн) теперь автоматически отключаются в меню и Binds Island, если в матче выбран другой герой",
 		},
 		en = {
-			"Fixed early Onslaught startup cancellation: extended windup confirmation timeout and phase guard so Rock Throw or movement orders cannot interrupt charge start",
-			"Fixed duplicate Rock Throw and Pulverize orders under server latency by checking Ability.IsInAbilityPhase and extending per-ability re-order cooldowns",
-			"Eliminated redundant MoveTo order spam to identical coordinates while steering Onslaught",
+			"Primal Beast Pro binds (Combo, Onslaught, Escape, Wave Clear) are now automatically disabled in the menu and Binds Island when playing a different hero",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.2",
+			ru = {
+				"Бинды Primal Beast Pro (Комбо, Onslaught, Побег, Фарм волн) теперь автоматически отключаются в меню и Binds Island, если в матче выбран другой герой",
+			},
+			en = {
+				"Primal Beast Pro binds (Combo, Onslaught, Escape, Wave Clear) are now automatically disabled in the menu and Binds Island when playing a different hero",
+			},
+		},
 		{
 			ver = "v1.2.1",
 			ru = {
@@ -1869,8 +1874,20 @@ do
 	ui.unit_types:Icon("\u{f0c0}")
 	ui.unit_attack = g_unt:Switch("pbp_unit_attack", true, "\u{f0e7}")
 
+	local function is_bind_hero_ok()
+		if not Engine or not Engine.IsInGame or not Engine.IsInGame() then
+			return true
+		end
+		local me = Heroes and Heroes.GetLocal and Heroes.GetLocal() or nil
+		if not me or not Entity.IsEntity(me) then
+			return true
+		end
+		return NPC.GetUnitName(me) == K.HERO_NAME
+	end
+
 	local function refresh_disabled()
 		local on = ui.enable:Get()
+		local binds_on = on and is_bind_hero_ok()
 		local items_on = on and ui.items_enable:Get()
 		local neu_on = on and ui.neutrals_enable:Get()
 		local tr_on = on and ui.trample_orbit_enable:Get()
@@ -1890,7 +1907,7 @@ do
 		ui.shield_smart:Disabled(not on)
 		ui.umbrella_synergy:Disabled(not on)
 
-		ui.combo_key:Disabled(not on)
+		ui.combo_key:Disabled(not binds_on)
 		ui.combo_blink_mode:Disabled(not on)
 		ui.combo_onslaught_mode:Disabled(not on)
 		ui.combo_trample_overlap:Disabled(not on)
@@ -1900,7 +1917,7 @@ do
 		ui.combo_pre_blademail:Disabled(not on)
 		ui.combo_bkb_pierce_ult:Disabled(not on)
 		ui.aoe_cluster:Disabled(not on)
-		ui.onslaught_key:Disabled(not on)
+		ui.onslaught_key:Disabled(not binds_on)
 		ui.combo_abilities:Disabled(not on)
 
 		ui.items_enable:Disabled(not on)
@@ -1921,8 +1938,8 @@ do
 		ui.neutral_off:Disabled(not neu_on)
 		ui.neutral_def:Disabled(not neu_on)
 
-		ui.escape_key:Disabled(not on)
-		ui.wave_clear_key:Disabled(not on)
+		ui.escape_key:Disabled(not binds_on)
+		ui.wave_clear_key:Disabled(not binds_on)
 		ui.escape_dir:Disabled(not on)
 		ui.escape_items:Disabled(not on)
 		ui.escape_onslaught_quick:Disabled(not on)
@@ -2059,6 +2076,7 @@ local state = {
 	builtin_pb_widget = nil,
 	builtin_pb_conflict = false,
 	builtin_pb_checked_at = -1,
+	last_bind_hero_ok = nil,
 	trample_sign = 1,
 	trample_flip_at = 0,
 	trample_orbit_ang = 0,
@@ -2363,6 +2381,23 @@ end
 function H.is_primal_beast(hero)
 	if not hero or not Entity.IsEntity(hero) then return false end
 	return NPC.GetUnitName(hero) == K.HERO_NAME
+end
+
+function H.sync_bind_hero_state(force)
+	local hero_ok = true
+	if Engine and Engine.IsInGame and Engine.IsInGame() then
+		local me = Heroes and Heroes.GetLocal and Heroes.GetLocal() or nil
+		if me and Entity.IsEntity(me) then
+			hero_ok = H.is_primal_beast(me)
+		end
+	end
+	if force or state.last_bind_hero_ok ~= hero_ok then
+		state.last_bind_hero_ok = hero_ok
+		if ui.refresh_disabled then
+			ui.refresh_disabled()
+		end
+	end
+	return hero_ok
 end
 
 function H.get_me()
@@ -6095,6 +6130,7 @@ function H.reset_state()
 	state.onslaught_last_steer_at = 0
 	state.onslaught_last_steer_pos = nil
 	state.onslaught_last_release_at = 0
+	state.last_bind_hero_ok = nil
 	state.onslaught_aim_pos = nil
 	state.onslaught_pred_pos = nil
 	state.onslaught_auto_target = nil
@@ -7385,6 +7421,7 @@ local script = {}
 function script.OnScriptsLoaded()
 	H.upd_dedup_on_load()
 	H.upd_refresh_ui()
+	H.sync_bind_hero_state(true)
 	H.dbg("Loaded Primal Beast Pro " .. K.VERSION)
 end
 
@@ -7399,6 +7436,7 @@ end
 
 function script.OnGameEnd()
 	H.reset_state()
+	H.sync_bind_hero_state(true)
 end
 
 function script.OnThemeUpdate()
@@ -7412,9 +7450,15 @@ end
 
 function script.OnUpdate()
 	if not ui.enable:Get() then return end
-	if not Engine.IsInGame() then return end
+	if not Engine.IsInGame() then
+		if state.last_bind_hero_ok ~= true then
+			H.sync_bind_hero_state(false)
+		end
+		return
+	end
+	local hero_ok = H.sync_bind_hero_state(false)
 	local me = Heroes.GetLocal()
-	if not me or not H.is_primal_beast(me) then return end
+	if not me or not hero_ok then return end
 
 	if not Entity.IsAlive(me) then
 		state.pending_cast = nil

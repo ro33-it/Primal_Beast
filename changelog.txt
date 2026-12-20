@@ -1,3 +1,9 @@
+[v1.2.2]
+ru:
+- Бинды Primal Beast Pro (Комбо, Onslaught, Побег, Фарм волн) теперь автоматически отключаются в меню и Binds Island, если в матче выбран другой герой
+en:
+- Primal Beast Pro binds (Combo, Onslaught, Escape, Wave Clear) are now automatically disabled in the menu and Binds Island when playing a different hero
+
 [v1.2.1]
 ru:
 - Исправлен обрыв старта Onslaught: увеличен таймер ожидания windup-модификатора и блокировка каста в анимации, чтобы Rock Throw или движение не сбивали разбег
