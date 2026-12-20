@@ -856,7 +856,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.1.6",
+	VERSION = "v1.1.7",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -870,13 +870,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Исправлена работа всех 9 настроек в «Логике комбо»: раздельные pre-Pulverize бафы за 1 тик до ульта (BKB / Shiva / Blade Mail без зависимости от доп. списков), связка Onslaught + Trample во время разгона без конфликта с release, чейн-стан Rock Throw вблизи со сплешом, кластерное смещение под Blink/Fallen Sky/Rock Throw, умный Blink до дальней границы ульта и приоритет Pulverize сквозь BKB",
+			"BKB перед Pulverize теперь прожимается только при реальной угрозе сбива или фокуса (другой свободный враг рядом, порог врагов, низкое HP или активный каст цели) и не тратится впустую 1х1 без угрозы",
 		},
 		en = {
-			"Fixed all 9 Combo Logic settings: 1-tick separated pre-Pulverize buffs (BKB / Shiva / Blade Mail independent from self-item lists), reliable Onslaught + Trample activation during charge, near-range Shard Rock Throw splash chains, cluster offset for Blink/Fallen Sky/Rock Throw, Smart Blink range clamp, and Pulverize-pierce-BKB priority",
+			"Pre-Pulverize BKB now triggers only on actual interrupt or focus threat (another free enemy nearby, enemy count threshold, low HP, or target mid-cast) instead of wasting BKB in safe 1v1s",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.7",
+			ru = {
+				"BKB перед Pulverize теперь прожимается только при реальной угрозе сбива или фокуса (другой свободный враг рядом, порог врагов, низкое HP или активный каст цели) и не тратится впустую 1х1 без угрозы",
+			},
+			en = {
+				"Pre-Pulverize BKB now triggers only on actual interrupt or focus threat (another free enemy nearby, enemy count threshold, low HP, or target mid-cast) instead of wasting BKB in safe 1v1s",
+			},
+		},
 		{
 			ver = "v1.1.6",
 			ru = {
@@ -4215,6 +4224,47 @@ end
 -- ============================================================================
 -- Main Combo Engine (Initiation -> Pre-Pulverize -> Trample -> Pulverize -> Rock Throw)
 -- ============================================================================
+function H.should_pre_bkb_for_ult(me, target, tr, center_pos, now)
+	if not ui.items_enable:Get() or not ui.combo_pre_bkb:Get() then return false end
+	if NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_MAGIC_IMMUNE) then
+		return false
+	end
+	local cpos = center_pos or Entity.GetAbsOrigin(me)
+	if not cpos then return false end
+
+	local other_threat = 0
+	local total_active = 0
+	for h, etr in pairs(state.enemies) do
+		if etr.alive and not etr.invuln and not etr.out_of_game and H.is_real_enemy_hero(h) and etr.pos then
+			local vis_ok = (not etr.dormant) or ((now - (etr.last_seen or 0)) <= 0.8)
+			if vis_ok and H.dist2d(cpos, etr.pos) <= 1150 then
+				local hard_rem = math.max((etr.hard_disable_end or 0) - now, (etr.cyclone_end or 0) - now)
+				if hard_rem < 1.25 then
+					total_active = total_active + 1
+					if (not target or not H.same_entity(h, target)) and not etr.silenced then
+						other_threat = other_threat + 1
+					end
+				end
+			end
+		end
+	end
+
+	if other_threat >= 1 then return true end
+	if total_active >= (ui.bkb_enemies:Get() or 2) then return true end
+	if total_active >= 1 and H.hp_pct(me) <= (ui.bkb_hp:Get() or 50) then return true end
+
+	if target and tr and not tr.dormant and not tr.stunned and not tr.is_hex and not tr.silenced then
+		for i = 0, 10 do
+			local ab = NPC.GetAbilityByIndex(target, i)
+			if ab and Ability.IsInAbilityPhase and Ability.IsInAbilityPhase(ab) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 function H.run_combo(me, target, now)
 	if H.tick_pending_cast(me, now) then return end
 
@@ -4299,18 +4349,10 @@ function H.run_combo(me, target, now)
 			end
 			local land_pt = H.find_traversable_near(mp, desired, b_range - 15)
 			if land_pt and H.dist2d(mp, land_pt) <= (b_range - 10) and H.dist2d(land_pt, pred) <= (ult_range + 260) then
-				if ui.items_enable:Get() and ui.combo_pre_bkb:Get() and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) then
-					local nearby_e = 0
-					for _, etr in pairs(state.enemies) do
-						if etr.alive and not etr.dormant and etr.pos and H.dist2d(land_pt, etr.pos) <= 900 then
-							nearby_e = nearby_e + 1
-						end
-					end
-					if nearby_e >= 2 or ult_allowed_target or H.hp_pct(me) <= (ui.bkb_hp:Get() or 50) then
-						local ok_bkb, bkb = H.can_cast_action(me, "bkb", false)
-						if ok_bkb and bkb then
-							H.cast_order(me, "bkb", nil, nil, true)
-						end
+				if H.should_pre_bkb_for_ult(me, target, tr, land_pt, now) then
+					local ok_bkb, bkb = H.can_cast_action(me, "bkb", false)
+					if ok_bkb and bkb then
+						H.cast_order(me, "bkb", nil, nil, true)
 					end
 				end
 				local sent, sent_ent, used_pos = H.cast_order(me, "blink", nil, land_pt, true)
@@ -4387,8 +4429,7 @@ function H.run_combo(me, target, now)
 	if ult_allowed_target and dist <= (ult_range + 45) and not tr.dormant and not tr.linken
 		and not H.shield_blocks_action(me, "pulverize", ult_ent, K.SPELLS.pulverize, target, tr, now) then
 		local fired_pre = false
-		if ui.items_enable:Get() and ui.combo_pre_bkb:Get()
-			and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) then
+		if H.should_pre_bkb_for_ult(me, target, tr, mp, now) then
 			local ok_b, b_ent = H.can_cast_action(me, "bkb", false)
 			if ok_b and b_ent and H.cast_order(me, "bkb", nil, nil, true) then
 				H.dbg("Combo Pre-Pulverize BKB")

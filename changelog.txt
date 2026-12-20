@@ -1,3 +1,9 @@
+[v1.1.7]
+ru:
+- BKB перед Pulverize теперь прожимается только при реальной угрозе сбива или фокуса (другой свободный враг рядом, порог врагов, низкое HP или активный каст цели) и не тратится впустую 1х1 без угрозы
+en:
+- Pre-Pulverize BKB now triggers only on actual interrupt or focus threat (another free enemy nearby, enemy count threshold, low HP, or target mid-cast) instead of wasting BKB in safe 1v1s
+
 [v1.1.6]
 ru:
 - Исправлена работа всех 9 настроек в «Логике комбо»: раздельные pre-Pulverize бафы за 1 тик до ульта (BKB / Shiva / Blade Mail без зависимости от доп. списков), связка Onslaught + Trample во время разгона без конфликта с release, чейн-стан Rock Throw вблизи со сплешом, кластерное смещение под Blink / Fallen Sky / Rock Throw, умный Blink до дальней границы ульта и приоритет Pulverize сквозь BKB
