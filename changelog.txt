@@ -1,3 +1,15 @@
+[v1.2.3]
+ru:
+- Исправлен Onslaught в комбо: разгон проверяется раньше Blink и срабатывает как инициация с 430+ (или с 240+, когда Pulverize на КД), а не теряется после блинка
+- Добавлено продление стана Onslaught после Pulverize: после удара ульта герой сначала бьёт разгоном по оглушённой цели и только потом включает Trample-орбиту (переключатель в логике комбо)
+- Добавлена настройка «Не жать Pulverize во время Trample»: блокирует ульт в комбо, авто-добивании и авто-прерывании, пока активен Trample
+- Исправлено устаревшее состояние хитбоксов инвентаря при смене героя
+en:
+- Fixed Onslaught usage in Combo: the charge is now checked before Blink and fires as engage from 430+ range (or 240+ when Pulverize is on cooldown) instead of being skipped after Blink
+- Added post-Pulverize Onslaught stun extension: after the ult slam the hero charges the stunned target first and starts Trample orbit only after the charge (new Combo Logic switch)
+- Added 'Don't Cast Pulverize During Trample' setting: blocks Pulverize in Combo, Auto Killsteal, and Auto Interrupt while Trample is active
+- Fixed stale inventory hitbox state when switching heroes
+
 [v1.2.2]
 ru:
 - Бинды Primal Beast Pro (Комбо, Onslaught, Побег, Фарм волн) теперь автоматически отключаются в меню и Binds Island, если в матче выбран другой герой
