@@ -1,3 +1,9 @@
+[v1.2.5]
+ru:
+- Trample в комбо больше не тратится впустую до или во время канала Pulverize, а гарантированно прожимается сразу по окончанию Pulverize (или сразу после пост-ультового Onslaught, если продление стана активно)
+en:
+- Trample in Combo is no longer wasted before or during Pulverize channel and now activates immediately when Pulverize ends (or right after post-ult Onslaught stun extension finishes)
+
 [v1.2.4]
 ru:
 - Исправлено продление стана Onslaught после Pulverize: добавлены повторные попытки в окне 0.85с до реального каста (Trample ждёт окончания разгона), безопасное сравнение цели H.same_entity, проверка галочки Onslaught в «Способностях в комбо» и быстрый авто-выпуск (~0.25с)
