@@ -1,3 +1,13 @@
+[v1.2.4]
+ru:
+- Исправлено продление стана Onslaught после Pulverize: добавлены повторные попытки в окне 0.85с до реального каста (Trample ждёт окончания разгона), безопасное сравнение цели H.same_entity, проверка галочки Onslaught в «Способностях в комбо» и быстрый авто-выпуск (~0.25с)
+- Исправлен Onslaught в комбо: не блокируется при догоне во время Trample (360+ без ульта), сближается с 320+ без Blink и не прожимает лишний Trample во время разгона, если Pulverize готов и включён запрет ульта в Trample
+- Усилена защита «Не жать Pulverize во время Trample»: добавлено окно 0.35с сразу после нажатия Trample до прихода модификатора с сервера, а отпускание кнопки комбо больше не сбивает защиту от Trample во время пост-ультового разгона
+en:
+- Fixed post-Pulverize Onslaught stun extension: retries across frames inside the 0.85s window until cast (Trample holds until the charge finishes), uses H.same_entity target check, respects the Combo Abilities Onslaught toggle, and releases cleanly (~0.25s) before enemies can blink out
+- Improved Combo Onslaught usage: allows gap-closing during active Trample when chasing (360+), engages from 320+ without Blink, and avoids overlapping Trample during engage Onslaught while Pulverize is ready and Trample blocks ult
+- Hardened 'Don't Cast Pulverize During Trample': blocks Pulverize for 0.35s right after casting Trample (before server modifier sync) and preserves post-ult charge state if Combo key is released mid-charge
+
 [v1.2.3]
 ru:
 - Исправлен Onslaught в комбо: разгон проверяется раньше Blink и срабатывает как инициация с 430+ (или с 240+, когда Pulverize на КД), а не теряется после блинка

@@ -880,7 +880,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.2.3",
+	VERSION = "v1.2.4",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -894,19 +894,30 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Исправлен Onslaught в комбо: разгон проверяется раньше Blink и срабатывает как инициация с 430+ (или с 240+, когда Pulverize на КД), а не теряется после блинка",
-			"Добавлено продление стана Onslaught после Pulverize: после удара ульта герой сначала бьёт разгоном по оглушённой цели и только потом включает Trample-орбиту (переключатель в логике комбо)",
-			"Добавлена настройка «Не жать Pulverize во время Trample»: блокирует ульт в комбо, авто-добивании и авто-прерывании, пока активен Trample",
-			"Исправлено устаревшее состояние хитбоксов инвентаря при смене героя",
+			"Исправлено продление стана Onslaught после Pulverize: добавлены повторные попытки в окне 0.85с до реального каста (Trample ждёт окончания разгона), безопасное сравнение цели H.same_entity, проверка галочки Onslaught в «Способностях в комбо» и быстрый авто-выпуск (~0.25с)",
+			"Исправлен Onslaught в комбо: не блокируется при догоне во время Trample (360+ без ульта), сближается с 320+ без Blink и не прожимает лишний Trample во время разгона, если Pulverize готов и включён запрет ульта в Trample",
+			"Усилена защита «Не жать Pulverize во время Trample»: добавлено окно 0.35с сразу после нажатия Trample до прихода модификатора с сервера, а отпускание кнопки комбо больше не сбивает защиту от Trample во время пост-ультового разгона",
 		},
 		en = {
-			"Fixed Onslaught usage in Combo: the charge is now checked before Blink and fires as engage from 430+ range (or 240+ when Pulverize is on cooldown) instead of being skipped after Blink",
-			"Added post-Pulverize Onslaught stun extension: after the ult slam the hero charges the stunned target first and starts Trample orbit only after the charge (new Combo Logic switch)",
-			"Added 'Don't Cast Pulverize During Trample' setting: blocks Pulverize in Combo, Auto Killsteal, and Auto Interrupt while Trample is active",
-			"Fixed stale inventory hitbox state when switching heroes",
+			"Fixed post-Pulverize Onslaught stun extension: retries across frames inside the 0.85s window until cast (Trample holds until the charge finishes), uses H.same_entity target check, respects the Combo Abilities Onslaught toggle, and releases cleanly (~0.25s) before enemies can blink out",
+			"Improved Combo Onslaught usage: allows gap-closing during active Trample when chasing (360+), engages from 320+ without Blink, and avoids overlapping Trample during engage Onslaught while Pulverize is ready and Trample blocks ult",
+			"Hardened 'Don't Cast Pulverize During Trample': blocks Pulverize for 0.35s right after casting Trample (before server modifier sync) and preserves post-ult charge state if Combo key is released mid-charge",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.4",
+			ru = {
+				"Исправлено продление стана Onslaught после Pulverize: добавлены повторные попытки в окне 0.85с до реального каста (Trample ждёт окончания разгона), безопасное сравнение цели H.same_entity, проверка галочки Onslaught в «Способностях в комбо» и быстрый авто-выпуск (~0.25с)",
+				"Исправлен Onslaught в комбо: не блокируется при догоне во время Trample (360+ без ульта), сближается с 320+ без Blink и не прожимает лишний Trample во время разгона, если Pulverize готов и включён запрет ульта в Trample",
+				"Усилена защита «Не жать Pulverize во время Trample»: добавлено окно 0.35с сразу после нажатия Trample до прихода модификатора с сервера, а отпускание кнопки комбо больше не сбивает защиту от Trample во время пост-ультового разгона",
+			},
+			en = {
+				"Fixed post-Pulverize Onslaught stun extension: retries across frames inside the 0.85s window until cast (Trample holds until the charge finishes), uses H.same_entity target check, respects the Combo Abilities Onslaught toggle, and releases cleanly (~0.25s) before enemies can blink out",
+				"Improved Combo Onslaught usage: allows gap-closing during active Trample when chasing (360+), engages from 320+ without Blink, and avoids overlapping Trample during engage Onslaught while Pulverize is ready and Trample blocks ult",
+				"Hardened 'Don't Cast Pulverize During Trample': blocks Pulverize for 0.35s right after casting Trample (before server modifier sync) and preserves post-ult charge state if Combo key is released mid-charge",
+			},
+		},
 		{
 			ver = "v1.2.3",
 			ru = {
@@ -2125,6 +2136,7 @@ local state = {
 	trample_steps_est = 0,
 	trample_last_pos = nil,
 	trample_started_at = 0,
+	trample_cast_at = 0,
 	trample_phase_at = 0,
 	trample_ww_at = 0,
 	uproar_last_cast_at = 0,
@@ -2633,7 +2645,8 @@ function H.is_trampling(me)
 end
 
 function H.ult_blocked_by_trample(me)
-	return ui.trample_no_ult ~= nil and ui.trample_no_ult:Get() and H.is_trampling(me)
+	if not (ui.trample_no_ult ~= nil and ui.trample_no_ult:Get()) then return false end
+	return H.is_trampling(me) or ((H.now() - (state.trample_cast_at or 0)) < 0.35)
 end
 
 function H.trample_remaining(me, now)
@@ -2664,7 +2677,18 @@ end
 
 -- True when the post-Pulverize Onslaught stun extension is enabled and Q will be ready to cast after the channel.
 function H.combo_ult_q_armed(me)
-	return ui.combo_ult_q_extend ~= nil and ui.combo_ult_q_extend:Get() and H.onslaught_ready_now(me)
+	return ui.combo_ult_q_extend ~= nil and ui.combo_ult_q_extend:Get()
+		and ui.combo_abilities:Get(K.SPELLS.onslaught.menu)
+		and H.onslaught_ready_now(me)
+end
+
+function H.pulverize_ready_in_combo(me)
+	if not ui.combo_abilities:Get(K.SPELLS.pulverize.menu) then return false end
+	local ult = H.get_action_entity(me, "pulverize")
+	if not ult or Ability.GetLevel(ult) <= 0 or Ability.IsHidden(ult) or not Ability.IsActivated(ult) then return false end
+	if Ability.GetCooldown(ult) > 0.05 then return false end
+	if (Ability.GetManaCost(ult) or 0) > (NPC.GetMana(me) or 0) then return false end
+	return true
 end
 
 function H.is_pulverizing(me)
@@ -3024,6 +3048,7 @@ function H.cast_order(me, id, target, pos, fast)
 			state.item_cast_cd[ent] = now + 0.25
 		elseif id == "trample" then
 			state.trample_started_at = now
+			state.trample_cast_at = now
 			state.item_cast_cd[ent] = now + 0.22
 		elseif id == "uproar" then
 			state.uproar_last_cast_at = now
@@ -3877,9 +3902,12 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		state.onslaught_aim_pos = H.copy_vec(pred)
 	end
 
-	-- Pop Trample during active charge cleanly at full 1200 u/s! (suppressed while charging the post-Pulverize stun extend)
+	-- Pop Trample during active charge cleanly at full 1200 u/s! (suppressed during post-Pulverize stun extend, or pre-Pulverize when Trample blocks ult)
 	if phase == "charge" and (tgt or is_fog_aim) and pred and H.dist2d(mp, pred) <= 1250 then
-		local want_ov = (ui.combo_trample_overlap:Get() or ui.onslaught_overlap_trample:Get()) and not state.combo_ult_q_active
+		local block_ov_for_ult = (not is_escape) and ui.combo_key:IsDown()
+			and ui.trample_no_ult ~= nil and ui.trample_no_ult:Get() and H.pulverize_ready_in_combo(me)
+		local want_ov = (ui.combo_trample_overlap:Get() or ui.onslaught_overlap_trample:Get())
+			and (not state.combo_ult_q_active) and (not block_ov_for_ult)
 		if want_ov and not H.is_trampling(me) then
 			local ok_tr, tr_ent = H.can_cast_action(me, "trample", true)
 			if ok_tr and tr_ent then
@@ -3900,13 +3928,14 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		local target_hp = (tgt and Entity.IsEntity(tgt) and not (ttr and ttr.dormant)) and Entity.GetHealth(tgt) or 99999
 		local lethal = (tgt ~= nil) and (H.phys_damage_to(me, tgt, est_dmg, true) >= target_hp * 0.95)
 		local min_c = (ui.onslaught_min_charge and ui.onslaught_min_charge:Get()) or 0.45
+		local eff_min_c = (state.combo_ult_q_active and dist_p <= 260) and math.min(min_c, 0.25) or min_c
 		local urgent = target_channeling or lethal
 
 		local guaranteed_reach = reach >= (dist_p + 95)
 		local should_release = false
 		if elapsed >= (cup_t - 0.16) then
 			should_release = true
-		elseif aligned and guaranteed_reach and (elapsed >= min_c or urgent or elapsed >= max_ct) then
+		elseif aligned and guaranteed_reach and (elapsed >= eff_min_c or urgent or elapsed >= max_ct) then
 			should_release = true
 		elseif aligned and elapsed >= max_ct and dist_p <= (reach + kb_r) then
 			should_release = true
@@ -4709,6 +4738,7 @@ function H.run_combo(me, target, now)
 		state.combo_ult_channel = false
 		state.combo_ult_ended_at = now
 		local q_on = ui.combo_ult_q_extend ~= nil and ui.combo_ult_q_extend:Get()
+			and ui.combo_abilities:Get(K.SPELLS.onslaught.menu)
 		state.combo_ult_q_pending = (q_on and target ~= nil) and true or false
 		state.combo_ult_q_target = (q_on and target ~= nil) and target or nil
 	end
@@ -4756,9 +4786,11 @@ function H.run_combo(me, target, now)
 	-- 2b. Post-Pulverize Onslaught stun extension: charge the slammed target first; Trample orbit starts only after the charge
 	if state.combo_ult_q_pending then
 		local q_enabled = ui.combo_ult_q_extend ~= nil and ui.combo_ult_q_extend:Get()
+			and ui.combo_abilities:Get(K.SPELLS.onslaught.menu)
 		local expired = (now - (state.combo_ult_ended_at or 0)) > 0.85
-		local tgt_ok = state.combo_ult_q_target == target and tr.alive and not tr.dormant and not tr.invuln and not tr.out_of_game and not tr.immune
-		if (not q_enabled) or expired or (not tgt_ok) or H.is_trampling(me) then
+		local tgt_ok = H.same_entity(state.combo_ult_q_target, target)
+			and tr.alive and not tr.dormant and not tr.invuln and not tr.out_of_game and not tr.immune
+		if (not q_enabled) or expired or (not tgt_ok) then
 			state.combo_ult_q_pending = false
 		else
 			local ok_q, q_ent = H.can_cast_action(me, "onslaught", false)
@@ -4778,8 +4810,9 @@ function H.run_combo(me, target, now)
 					H.dbg("Combo Post-Ult Onslaught stun extend")
 					return
 				end
+			elseif q_ent and Ability.GetCooldown(q_ent) > 0.5 then
+				state.combo_ult_q_pending = false
 			end
-			state.combo_ult_q_pending = false
 		end
 	end
 
@@ -4805,20 +4838,25 @@ function H.run_combo(me, target, now)
 	local ult_range = ok_ult and ult_ent and H.spell_cast_range(me, ult_ent, K.SPELLS.pulverize, "pulverize") or 200
 	local ult_allowed_target = ok_ult and ((not tr.immune) or ui.combo_bkb_pierce_ult:Get())
 
+	local ok_blink, blink_ent = H.is_blink_ready(me)
+	local blink_avail = (ok_blink == true) and (blink_ent ~= nil)
+
 	-- 3. Gap-Close A: Onslaught (Q) — checked BEFORE Blink so the first spell is actually used.
-	--    In Gap-Close mode Q is saved for the post-ult stun extend when Pulverize is ready and the target is already close;
-	--    when Pulverize is on cooldown Q becomes the main engage (also works right after Trample at 250+ range).
+	--    In Gap-Close mode Q engages from 430+ (or 320+ without Blink) when Pulverize is ready, and from 240+ when Pulverize is on CD
+	--    (also chases fleeing targets at 360+ during active Trample so Q is not starved for 5.5s).
 	local ons_mode = ui.combo_onslaught_mode:Get() -- 0=Off, 1=Gap-Close, 2=Always
 	local skip_ons_for_bkb_ult = ult_allowed_target and tr.immune and dist <= 450
+	local trampling_now = H.is_trampling(me)
+	local trample_q_allow = (not trampling_now) or ((not ult_allowed_target or ons_mode == 2) and dist >= 360)
 	if ons_mode > 0 and (not skip_ons_for_bkb_ult) and (not tr.immune) and ui.combo_abilities:Get(K.SPELLS.onslaught.menu)
-		and not H.is_trampling(me) and not tr.pulverized then
+		and trample_q_allow and not tr.pulverized then
 		local ok_q, q_ent = H.can_cast_action(me, "onslaught", false)
 		if ok_q and q_ent then
 			local want_q = false
 			if ons_mode == 2 then
 				want_q = (dist <= 1850)
 			else
-				local far_thr = math.max(430, ult_range + 200)
+				local far_thr = blink_avail and math.max(430, ult_range + 200) or math.max(320, ult_range + 120)
 				local cd_thr = 240
 				want_q = dist <= 1900 and ((ult_allowed_target and dist >= far_thr) or ((not ult_allowed_target) and dist >= cd_thr))
 			end
@@ -4837,7 +4875,6 @@ function H.run_combo(me, target, now)
 
 	-- 4. Gap-Close B: Blink Dagger / Overwhelming Blink (supports Edge Clamp, Cluster Offset & Smart mode)
 	local blink_mode = ui.combo_blink_mode:Get() -- 0=Off, 1=Engage, 2=Smart
-	local ok_blink, blink_ent = H.is_blink_ready(me)
 	if ok_blink and blink_ent and blink_mode > 0 then
 		local b_range = H.get_blink_max_range(me, blink_ent)
 		local smart_can_skip = (blink_mode == 2) and (not ok_ult) and (not H.can_cast_action(me, "trample", false)) and dist <= 520
@@ -5015,15 +5052,16 @@ function H.run_combo(me, target, now)
 	end
 
 	-- 12. Trample + 140u Step-Distance Orbit Abuse
-	-- If Pulverize is ready and Trample blocks it (trample_no_ult), walk into ult range first so the combo stays Ult -> Onslaught -> Trample
+	-- If Pulverize is ready and Trample blocks it (trample_no_ult), or post-ult Onslaught is pending/active, hold Trample so combo runs Ult -> Onslaught -> Trample
 	local hold_trample_for_ult = ok_ult and ui.trample_no_ult:Get() and ult_allowed_target
 		and not tr.dormant and not tr.invuln and not tr.out_of_game and not tr.linken
 		and not H.shield_blocks_action(me, "pulverize", ult_ent, K.SPELLS.pulverize, target, tr, now)
-	if ui.combo_abilities:Get(K.SPELLS.trample.menu) and not hold_trample_for_ult then
+	local hold_trample_for_q = state.combo_ult_q_pending or state.combo_ult_q_active
+	if ui.combo_abilities:Get(K.SPELLS.trample.menu) and not hold_trample_for_ult and not hold_trample_for_q then
 		if H.run_trample_orbit(me, target, tr, now, true, true) then
 			return
 		end
-	elseif H.is_trampling(me) then
+	elseif H.is_trampling(me) and not hold_trample_for_q then
 		if H.run_trample_orbit(me, target, tr, now, false, true) then
 			return
 		end
@@ -6279,6 +6317,7 @@ function H.reset_state()
 	state.trample_steps_est = 0
 	state.trample_last_pos = nil
 	state.trample_started_at = 0
+	state.trample_cast_at = 0
 	state.trample_phase_at = 0
 	state.trample_ww_at = 0
 	state.uproar_last_cast_at = 0
@@ -7621,6 +7660,10 @@ function script.OnUpdate()
 
 	H.update_enemies(me, now)
 	H.update_onslaught_tracker(me, now)
+	if state.combo_ult_q_active and H.get_onslaught_phase(me) == nil
+		and not (state.pending_cast and state.pending_cast.id == "onslaught") then
+		state.combo_ult_q_active = false
+	end
 
 	local input_blocked = Input.IsInputCaptured()
 	local combo_down = (not input_blocked) and ui.combo_key:IsDown()
@@ -7639,7 +7682,6 @@ function script.OnUpdate()
 		state.locked_target = nil
 		state.combo_ult_channel = false
 		state.combo_ult_q_pending = false
-		state.combo_ult_q_active = false
 		state.combo_ult_q_target = nil
 	end
 
