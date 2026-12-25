@@ -1,3 +1,11 @@
+[v1.2.6]
+ru:
+- Починен чейн-стан через ульт: за 0.42с до конца канала Pulverize скрипт через Shift-очередь ставит Onslaught по цели и мгновенно его отпускает на старте разгона (без ожидания min_charge), после чего сразу запускает Trample
+- Добавлен переключатель «Начало комбо» в Логике комбо: выбор между стартом с ульта («Blink -> R -> Q -> W», не жмёт сразу 1-й и 2-й после блинка) и стартом с разгона («Q -> Blink/R -> W»)
+en:
+- Fixed Pulverize chain stun: Shift-queues Onslaught ~0.42s before Pulverize channel ends, instantly cancels/releases Onslaught on frame 1 of windup (bypassing min charge delay), and transitions straight into Trample
+- Added 'Combo Opener' setting in Combo Behavior: switch between 'Pulverize First (Blink -> R -> Q -> W)' (stops post-Blink Q+W spam) and 'Onslaught First (Q -> Blink/R -> W)'
+
 [v1.2.5]
 ru:
 - Trample в комбо больше не тратится впустую до или во время канала Pulverize, а гарантированно прожимается сразу по окончанию Pulverize (или сразу после пост-ультового Onslaught, если продление стана активно)
