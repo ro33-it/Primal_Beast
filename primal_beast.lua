@@ -359,6 +359,9 @@ local localization = qLocalization.new({
 		pbp_combo_key = "Combo Key",
 		pbp_combo_key_tip = "Hold for full initiation, items, Trample orbit, Pulverize, and Rock Throw.",
 		pbp_bind_combo = "Full Combo",
+		pbp_combo_q_key = "Combo Key (Onslaught First)",
+		pbp_combo_q_key_tip = "Same full combo, but forces starting with Onslaught (Q) first without switching menu settings.",
+		pbp_bind_combo_q = "Combo (Q First)",
 		pbp_gear_combo = "Combo Behavior",
 		pbp_combo_blink_mode = "Blink Mode",
 		pbp_combo_blink_mode_tip = "Off: never Blink. Engage: Blink to initiate. Smart: Blink to gap-close or chase.",
@@ -656,6 +659,9 @@ local localization = qLocalization.new({
 		pbp_combo_key = "Клавиша комбо",
 		pbp_combo_key_tip = "Удерживайте для полного прокаста: инициация, предметы, Trample, Pulverize и Rock Throw.",
 		pbp_bind_combo = "Полное комбо",
+		pbp_combo_q_key = "Клавиша комбо (с разгона)",
+		pbp_combo_q_key_tip = "То же полное комбо, но всегда начинает врыв с Onslaught (1-й скилл) без переключения настройки в меню.",
+		pbp_bind_combo_q = "Комбо (с разгона)",
 		pbp_gear_combo = "Логика комбо",
 		pbp_combo_blink_mode = "Режим Blink",
 		pbp_combo_blink_mode_tip = "Выкл: не блинкаться. Инициация: всегда сближаться. Умный: блинк для врыва и догона.",
@@ -888,7 +894,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.2.6",
+	VERSION = "v1.2.7",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -902,15 +908,26 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Починен чейн-стан через ульт: за 0.42с до конца канала Pulverize скрипт через Shift-очередь ставит Onslaught по цели и мгновенно его отпускает на старте разгона (без ожидания min_charge), после чего сразу запускает Trample",
-			"Добавлен переключатель «Начало комбо» в Логике комбо: выбор между стартом с ульта («Blink -> R -> Q -> W», не жмёт сразу 1-й и 2-й после блинка) и стартом с разгона («Q -> Blink/R -> W»)",
+			"Ускорен чейн-стан через Pulverize -> Shift Onslaught -> Отмена: исправлен сброс флага во время канала ульта, убрано смещение прицела вбок от цели, а кнопка отмены (Onslaught Release) прожимается мгновенно на 0-м тике без ожидания min_charge и поворота",
+			"Добавлен отдельный бинд «Клавиша комбо (с разгона)» в Core & Keybinds: основной бинд начинает как настроено в «Начало комбо», а второй бинд сразу запускает врыв с Onslaught (без переключения в меню)",
 		},
 		en = {
-			"Fixed Pulverize chain stun: Shift-queues Onslaught ~0.42s before Pulverize channel ends, instantly cancels/releases Onslaught on frame 1 of windup (bypassing min charge delay), and transitions straight into Trample",
-			"Added 'Combo Opener' setting in Combo Behavior: switch between 'Pulverize First (Blink -> R -> Q -> W)' (stops post-Blink Q+W spam) and 'Onslaught First (Q -> Blink/R -> W)'",
+			"Fixed Pulverize -> Shift Onslaught -> Release chain stun: fixed flag clearing during Pulverize channel, removed sideways cluster offset on queued Onslaught, and fires Onslaught Release immediately on frame 0 without waiting for turn/min-charge",
+			"Added separate 'Combo Key (Onslaught First)' bind in Core & Keybinds to open with Onslaught on demand without changing menu options",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.7",
+			ru = {
+				"Ускорен чейн-стан через Pulverize -> Shift Onslaught -> Отмена: исправлен сброс флага во время канала ульта, убрано смещение прицела вбок от цели, а кнопка отмены (Onslaught Release) прожимается мгновенно на 0-м тике без ожидания min_charge и поворота",
+				"Добавлен отдельный бинд «Клавиша комбо (с разгона)» в Core & Keybinds: основной бинд начинает как настроено в «Начало комбо», а второй бинд сразу запускает врыв с Onslaught (без переключения в меню)",
+			},
+			en = {
+				"Fixed Pulverize -> Shift Onslaught -> Release chain stun: fixed flag clearing during Pulverize channel, removed sideways cluster offset on queued Onslaught, and fires Onslaught Release immediately on frame 0 without waiting for turn/min-charge",
+				"Added separate 'Combo Key (Onslaught First)' bind in Core & Keybinds to open with Onslaught on demand without changing menu options",
+			},
+		},
 		{
 			ver = "v1.2.6",
 			ru = {
@@ -1636,6 +1653,10 @@ do
 	ui.onslaught_key:ToolTip("pbp_onslaught_key_tip")
 	ui.onslaught_key:Properties(L("pbp_bind_onslaught"))
 
+	ui.combo_q_key = g_combo:Bind("pbp_combo_q_key", Enum.ButtonCode.KEY_NONE, K.SPELLS.onslaught.icon)
+	ui.combo_q_key:ToolTip("pbp_combo_q_key_tip")
+	ui.combo_q_key:Properties(L("pbp_bind_combo_q"))
+
 	ui.combo_abilities = g_combo:MultiSelect("pbp_combo_abilities", {
 		{ K.SPELLS.onslaught.menu, K.SPELLS.onslaught.icon, true },
 		{ K.SPELLS.trample.menu, K.SPELLS.trample.icon, true },
@@ -1981,6 +2002,7 @@ do
 		ui.umbrella_synergy:Disabled(not on)
 
 		ui.combo_key:Disabled(not binds_on)
+		ui.combo_q_key:Disabled(not binds_on)
 		ui.combo_blink_mode:Disabled(not on)
 		ui.combo_opener:Disabled(not on)
 		ui.combo_onslaught_mode:Disabled(not on)
@@ -2156,6 +2178,7 @@ local state = {
 	combo_ult_q_active = false,
 	combo_ult_q_target = nil,
 	combo_post_ult_trample = false,
+	combo_force_q_opener = false,
 	builtin_pb_widget = nil,
 	builtin_pb_conflict = false,
 	builtin_pb_checked_at = -1,
@@ -3944,6 +3967,21 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		end
 	end
 
+	-- Instant frame-0 release for post-Pulverize chain-stun (bypasses min_charge, steering & dot wait)
+	if phase == "windup" and state.combo_ult_q_active then
+		local dist_q = pred and H.dist2d(mp, pred) or 0
+		if dist_q <= math.max(275, reach + kb_r - 20) then
+			if (now - (state.onslaught_last_release_at or 0)) >= 0.18 then
+				local ok_rel, rel_ent = H.can_cast_action(me, "release", true)
+				if ok_rel and rel_ent and H.cast_order(me, "release", nil, nil, true) then
+					H.dbg(string.format("Chain-Stun Instant Release: t=%.2fs dist=%.0f", elapsed, dist_q))
+					return true
+				end
+			end
+			return true
+		end
+	end
+
 	-- Steer during windup (70 deg/s) and active charge (50 deg/s)
 	if pred and ui.onslaught_steer:Get() and (now - (state.onslaught_last_steer_at or 0)) >= 0.06 and H.queue_len() < 3 then
 		local steer_pt = (phase == "charge") and H.extend2d(mp, pred, 450, fwd) or pred
@@ -3958,7 +3996,7 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 
 	-- Pop Trample during active charge cleanly at full 1200 u/s! (suppressed during post-Pulverize stun extend, or pre-Pulverize when Trample blocks ult)
 	if phase == "charge" and (tgt or is_fog_aim) and pred and H.dist2d(mp, pred) <= 1250 then
-		local block_ov_for_ult = (not is_escape) and ui.combo_key:IsDown()
+		local block_ov_for_ult = (not is_escape) and (ui.combo_key:IsDown() or (ui.combo_q_key and ui.combo_q_key:IsDown()))
 			and ui.trample_no_ult ~= nil and ui.trample_no_ult:Get() and H.pulverize_ready_in_combo(me)
 		local want_ov = (ui.combo_trample_overlap:Get() or ui.onslaught_overlap_trample:Get())
 			and (not state.combo_ult_q_active) and (not block_ov_for_ult)
@@ -4776,9 +4814,27 @@ function H.control_units(me, target, now)
 end
 
 function H.run_combo(me, target, now)
-	if H.tick_pending_cast(me, now) then return end
-
 	local tr = target and state.enemies[target] or nil
+
+	-- Immediate post-Pulverize chain-stun release as soon as Onslaught Release activates (0ms wait)
+	if (state.combo_ult_q_active or state.combo_ult_q_queued) and (not H.is_pulverizing(me)) then
+		local ok_rel, rel_ent = H.can_cast_action(me, "release", true)
+		if ok_rel and rel_ent and (not Ability.IsHidden(rel_ent)) then
+			local mp_r = Entity.GetAbsOrigin(me)
+			local tp_r = (target and tr) and H.target_pos(target, tr) or nil
+			if (not mp_r) or (not tp_r) or H.dist2d(mp_r, tp_r) <= 275 then
+				if H.cast_order(me, "release", nil, nil, true) then
+					state.pending_cast = nil
+					state.combo_ult_q_pending = false
+					state.combo_ult_q_queued = false
+					H.dbg("Combo Ult Chain-Stun: Instant Release")
+					return
+				end
+			end
+		end
+	end
+
+	if H.tick_pending_cast(me, now) then return end
 
 	-- Track Pulverize channel start/end inside combo for the post-ult Onslaught stun extension
 	local pulv_self = NPC.HasModifier(me, K.MODS.pulverize_self)
@@ -4838,9 +4894,6 @@ function H.run_combo(me, target, now)
 					local aim = H.target_pos(target, tr)
 					local mp_p = Entity.GetAbsOrigin(me)
 					if aim and mp_p then
-						if ui.aoe_cluster and ui.aoe_cluster:Get() then
-							aim = H.cluster_aim(me, target, aim, 190, 0.25) or aim
-						end
 						if H.dist2d(mp_p, aim) < 120 then
 							aim = H.extend2d(mp_p, aim, 450, H.get_forward(me))
 						end
@@ -4966,7 +5019,7 @@ function H.run_combo(me, target, now)
 	local ult_range = ok_ult and ult_ent and H.spell_cast_range(me, ult_ent, K.SPELLS.pulverize, "pulverize") or 200
 	local ult_allowed_target = ok_ult and ((not tr.immune) or ui.combo_bkb_pierce_ult:Get())
 
-	local opener_onslaught = (ui.combo_opener and ui.combo_opener:Get() == 1)
+	local opener_onslaught = state.combo_force_q_opener or (ui.combo_opener and ui.combo_opener:Get() == 1)
 	local blink_mode = ui.combo_blink_mode:Get() -- 0=Off, 1=Engage, 2=Smart
 	local ok_blink, blink_ent = H.is_blink_ready(me)
 	local blink_avail = (ok_blink == true) and (blink_ent ~= nil) and (blink_mode > 0)
@@ -6445,6 +6498,7 @@ function H.reset_state()
 	state.combo_ult_q_active = false
 	state.combo_ult_q_target = nil
 	state.combo_post_ult_trample = false
+	state.combo_force_q_opener = false
 	state.onslaught_aim_pos = nil
 	state.onslaught_pred_pos = nil
 	state.onslaught_auto_target = nil
@@ -7803,13 +7857,16 @@ function script.OnUpdate()
 
 	H.update_enemies(me, now)
 	H.update_onslaught_tracker(me, now)
-	if state.combo_ult_q_active and H.get_onslaught_phase(me) == nil
+	if state.combo_ult_q_active and (not state.combo_ult_q_queued) and (not state.combo_ult_q_pending)
+		and H.get_onslaught_phase(me) == nil
 		and not (state.pending_cast and state.pending_cast.id == "onslaught") then
 		state.combo_ult_q_active = false
 	end
 
 	local input_blocked = Input.IsInputCaptured()
-	local combo_down = (not input_blocked) and ui.combo_key:IsDown()
+	local combo_std_down = (not input_blocked) and ui.combo_key:IsDown()
+	local combo_q_down = (not input_blocked) and ui.combo_q_key:IsDown()
+	local combo_down = combo_std_down or combo_q_down
 	local onslaught_down = (not input_blocked) and ui.onslaught_key:IsDown()
 	local escape_down = (not input_blocked) and ui.escape_key:IsDown()
 	local wave_down = (not input_blocked) and ui.wave_clear_key:IsDown()
@@ -7828,6 +7885,7 @@ function script.OnUpdate()
 		state.combo_ult_q_queued = false
 		state.combo_ult_q_target = nil
 		state.combo_post_ult_trample = false
+		state.combo_force_q_opener = false
 	end
 
 	if escape_down and not state.was_in_escape then
@@ -7877,12 +7935,14 @@ function script.OnUpdate()
 
 	H.run_auto_wand_faerie(me, now)
 
-	-- 5. Full Combo key
+	-- 5. Full Combo key (main opener or dedicated Q-first bind)
 	if combo_down then
+		state.combo_force_q_opener = combo_q_down
 		local target = H.select_target(me, true, now)
 		H.run_combo(me, target, now)
 		return
 	end
+	state.combo_force_q_opener = false
 
 	-- 6. Passive state: continue steering/releasing manual or passive KS/Interrupt Onslaught if active!
 	state.locked_target = nil
@@ -7969,7 +8029,7 @@ function script.OnPrepareUnitOrders(data)
 	end
 
 	-- Protect active Pulverize channel from accidental manual movement/attack clicks while holding Combo
-	if ui.protect_pulverize:Get() and ui.combo_key:IsDown() and H.is_pulverizing(me) then
+	if ui.protect_pulverize:Get() and (ui.combo_key:IsDown() or ui.combo_q_key:IsDown()) and H.is_pulverizing(me) then
 		if ord == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_POSITION
 			or ord == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_TARGET
 			or ord == Enum.UnitOrder.DOTA_UNIT_ORDER_ATTACK_MOVE

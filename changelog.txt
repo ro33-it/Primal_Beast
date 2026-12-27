@@ -1,3 +1,11 @@
+[v1.2.7]
+ru:
+- Ускорен чейн-стан через Pulverize -> Shift Onslaught -> Отмена: исправлен сброс флага во время канала ульта, убрано смещение прицела вбок от цели, а кнопка отмены (Onslaught Release) прожимается мгновенно на 0-м тике без ожидания min_charge и поворота
+- Добавлен отдельный бинд «Клавиша комбо (с разгона)» в Core & Keybinds: основной бинд начинает как настроено в «Начало комбо», а второй бинд сразу запускает врыв с Onslaught (без переключения в меню)
+en:
+- Fixed Pulverize -> Shift Onslaught -> Release chain stun: fixed flag clearing during Pulverize channel, removed sideways cluster offset on queued Onslaught, and fires Onslaught Release immediately on frame 0 without waiting for turn/min-charge
+- Added separate 'Combo Key (Onslaught First)' bind in Core & Keybinds to open with Onslaught on demand without changing menu options
+
 [v1.2.6]
 ru:
 - Починен чейн-стан через ульт: за 0.42с до конца канала Pulverize скрипт через Shift-очередь ставит Onslaught по цели и мгновенно его отпускает на старте разгона (без ожидания min_charge), после чего сразу запускает Trample
