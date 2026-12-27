@@ -894,7 +894,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.2.7",
+	VERSION = "v1.2.8",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -908,15 +908,26 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Ускорен чейн-стан через Pulverize -> Shift Onslaught -> Отмена: исправлен сброс флага во время канала ульта, убрано смещение прицела вбок от цели, а кнопка отмены (Onslaught Release) прожимается мгновенно на 0-м тике без ожидания min_charge и поворота",
-			"Добавлен отдельный бинд «Клавиша комбо (с разгона)» в Core & Keybinds: основной бинд начинает как настроено в «Начало комбо», а второй бинд сразу запускает врыв с Onslaught (без переключения в меню)",
+			"Починен чейн-стан с талантом 25-го уровня на длительность Pulverize: Shift-очередь Onslaught ставится по старту канала (>= 0.25с после входа в ульт) и больше не зависит от расчёта остатка канала",
+			"Устранён случайный сброс флага пост-ультового разгона в переходные тики и на 25-м лвле: отмена (Release) жмётся на 0-м тике без влияния ползунков минимального заряда/погони",
 		},
 		en = {
-			"Fixed Pulverize -> Shift Onslaught -> Release chain stun: fixed flag clearing during Pulverize channel, removed sideways cluster offset on queued Onslaught, and fires Onslaught Release immediately on frame 0 without waiting for turn/min-charge",
-			"Added separate 'Combo Key (Onslaught First)' bind in Core & Keybinds to open with Onslaught on demand without changing menu options",
+			"Fixed chain-stun with the Level 25 Pulverize duration talent: Shift-queues Onslaught after >= 0.25s of channeling instead of relying on channel remaining time prediction",
+			"Fixed transient state clearing between Pulverize end and Onslaught windup so post-ult Release always fires on frame 0 without falling back to charge delay sliders",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.8",
+			ru = {
+				"Починен чейн-стан с талантом 25-го уровня на длительность Pulverize: Shift-очередь Onslaught ставится по старту канала (>= 0.25с после входа в ульт) и больше не зависит от расчёта остатка канала",
+				"Устранён случайный сброс флага пост-ультового разгона в переходные тики и на 25-м лвле: отмена (Release) жмётся на 0-м тике без влияния ползунков минимального заряда/погони",
+			},
+			en = {
+				"Fixed chain-stun with the Level 25 Pulverize duration talent: Shift-queues Onslaught after >= 0.25s of channeling instead of relying on channel remaining time prediction",
+				"Fixed transient state clearing between Pulverize end and Onslaught windup so post-ult Release always fires on frame 0 without falling back to charge delay sliders",
+			},
+		},
 		{
 			ver = "v1.2.7",
 			ru = {
@@ -2172,10 +2183,12 @@ local state = {
 	onslaught_auto_until = 0,
 	fog_tp_starts = {},
 	combo_ult_channel = false,
+	combo_ult_chan_at = 0,
 	combo_ult_ended_at = 0,
 	combo_ult_q_pending = false,
 	combo_ult_q_queued = false,
 	combo_ult_q_active = false,
+	combo_ult_q_until = 0,
 	combo_ult_q_target = nil,
 	combo_post_ult_trample = false,
 	combo_force_q_opener = false,
@@ -3969,11 +3982,15 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 
 	-- Instant frame-0 release for post-Pulverize chain-stun (bypasses min_charge, steering & dot wait)
 	if phase == "windup" and state.combo_ult_q_active then
-		local dist_q = pred and H.dist2d(mp, pred) or 0
-		if dist_q <= math.max(275, reach + kb_r - 20) then
-			if (now - (state.onslaught_last_release_at or 0)) >= 0.18 then
+		local raw_tp = (tgt and ttr) and H.target_pos(tgt, ttr) or nil
+		local dist_q = raw_tp and H.dist2d(mp, raw_tp) or 0
+		if dist_q <= math.max(340, reach + kb_r) then
+			if (now - (state.onslaught_last_release_at or 0)) >= 0.12 then
 				local ok_rel, rel_ent = H.can_cast_action(me, "release", true)
 				if ok_rel and rel_ent and H.cast_order(me, "release", nil, nil, true) then
+					state.combo_ult_q_pending = false
+					state.combo_ult_q_queued = false
+					state.combo_ult_q_until = now + 0.22
 					H.dbg(string.format("Chain-Stun Instant Release: t=%.2fs dist=%.0f", elapsed, dist_q))
 					return true
 				end
@@ -4822,11 +4839,13 @@ function H.run_combo(me, target, now)
 		if ok_rel and rel_ent and (not Ability.IsHidden(rel_ent)) then
 			local mp_r = Entity.GetAbsOrigin(me)
 			local tp_r = (target and tr) and H.target_pos(target, tr) or nil
-			if (not mp_r) or (not tp_r) or H.dist2d(mp_r, tp_r) <= 275 then
+			if (not mp_r) or (not tp_r) or H.dist2d(mp_r, tp_r) <= 340 then
 				if H.cast_order(me, "release", nil, nil, true) then
 					state.pending_cast = nil
 					state.combo_ult_q_pending = false
 					state.combo_ult_q_queued = false
+					state.combo_ult_q_active = true
+					state.combo_ult_q_until = now + 0.22
 					H.dbg("Combo Ult Chain-Stun: Instant Release")
 					return
 				end
@@ -4844,11 +4863,12 @@ function H.run_combo(me, target, now)
 	end
 	if pulv_self then
 		if not state.combo_ult_channel then
+			state.combo_ult_chan_at = now
 			state.combo_ult_q_queued = false
+			state.combo_ult_q_active = false
 		end
 		state.combo_ult_channel = true
 		state.combo_ult_q_pending = false
-		state.combo_ult_q_active = false
 		state.combo_ult_q_target = target or state.combo_ult_q_target
 		state.combo_post_ult_trample = false
 	elseif state.combo_ult_channel then
@@ -4856,15 +4876,18 @@ function H.run_combo(me, target, now)
 		state.combo_ult_ended_at = now
 		local q_on = ui.combo_ult_q_extend ~= nil and ui.combo_ult_q_extend:Get()
 			and ui.combo_abilities:Get(K.SPELLS.onslaught.menu)
-		state.combo_ult_q_pending = (q_on and target ~= nil) and true or false
-		state.combo_ult_q_target = (q_on and target ~= nil) and target or nil
-		state.combo_ult_q_active = (q_on and target ~= nil) and true or false
+		state.combo_ult_q_pending = (q_on and (target ~= nil or state.combo_ult_q_target ~= nil)) and true or false
+		state.combo_ult_q_target = q_on and (target or state.combo_ult_q_target) or nil
+		state.combo_ult_q_active = state.combo_ult_q_pending
+		state.combo_ult_q_until = state.combo_ult_q_pending and (now + 1.5) or 0
 		if not q_on then
 			state.combo_ult_q_queued = false
 		end
 		state.combo_post_ult_trample = (ui.combo_abilities:Get(K.SPELLS.trample.menu) and not H.is_trampling(me)) and true or false
 	end
-	if state.combo_ult_q_active and (not state.combo_ult_q_pending) and H.get_onslaught_phase(me) == nil
+	if state.combo_ult_q_active and (not state.combo_ult_q_pending) and (not state.combo_ult_q_queued)
+		and now > (state.combo_ult_q_until or 0)
+		and H.get_onslaught_phase(me) == nil
 		and not (state.pending_cast and state.pending_cast.id == "onslaught") then
 		state.combo_ult_q_active = false
 	end
@@ -4873,19 +4896,23 @@ function H.run_combo(me, target, now)
 	if H.get_onslaught_phase(me) ~= nil then
 		state.combo_ult_q_pending = false
 		state.combo_ult_q_queued = false
+		if state.combo_ult_q_active and H.get_onslaught_phase(me) == "charge" then
+			state.combo_ult_q_until = now + 0.05
+		end
 		if target then H.control_units(me, target, now) end
 		H.run_smart_onslaught(me, target, tr, now, false, nil)
 		return
 	end
 
-	-- 2. If Pulverize channel is active, Shift-queue Onslaught near channel end, allow Uproar/items earlier, and lock out movement
+	-- 2. If Pulverize channel is active, Shift-queue Onslaught once >=0.25s into channel (works for all durations & lvl 25 talent)
 	if H.is_pulverizing(me) then
 		if target then H.control_units(me, target, now) end
 		if target and tr and tr.alive and not tr.dormant and not tr.invuln and not tr.out_of_game and not tr.immune
 			and ui.combo_ult_q_extend ~= nil and ui.combo_ult_q_extend:Get()
 			and ui.combo_abilities:Get(K.SPELLS.onslaught.menu) then
-			local pulv_rem = H.get_pulverize_remaining(me, now)
-			if not state.combo_ult_q_queued and pulv_rem <= 0.42 then
+			local in_chan = NPC.HasModifier(me, K.MODS.pulverize_self) or (NPC.IsChannellingAbility and NPC.IsChannellingAbility(me))
+			local chan_el = now - (state.combo_ult_chan_at or now)
+			if in_chan and (not state.combo_ult_q_queued) and chan_el >= 0.25 then
 				local q_ent = H.get_action_entity(me, "onslaught")
 				if q_ent and Ability.GetLevel(q_ent) > 0 and not Ability.IsHidden(q_ent) and Ability.IsActivated(q_ent)
 					and (Ability.GetCooldown(q_ent) or 0) <= 0.05
@@ -4901,10 +4928,11 @@ function H.run_combo(me, target, now)
 							state.combo_ult_q_queued = true
 							state.combo_ult_q_target = target
 							state.combo_ult_q_active = true
+							state.combo_ult_q_until = now + 5.0
 							state.onslaught_auto_target = target
-							state.onslaught_auto_until = now + 3.0
+							state.onslaught_auto_until = now + 5.0
 							H.mark_auto_order_tick()
-							H.dbg(string.format("Combo Ult: Shift-queued Onslaught (rem=%.2fs)", pulv_rem))
+							H.dbg(string.format("Combo Ult: Shift-queued Onslaught (el=%.2fs)", chan_el))
 							return
 						end
 					end
@@ -4964,6 +4992,7 @@ function H.run_combo(me, target, now)
 					H.begin_pending_cast(me, "onslaught", sent_ent, target, used_pos, now)
 					state.combo_ult_q_pending = false
 					state.combo_ult_q_active = true
+					state.combo_ult_q_until = now + 1.5
 					state.onslaught_auto_target = target
 					state.onslaught_auto_until = now + 2.5
 					H.mark_auto_order_tick()
@@ -4973,6 +5002,7 @@ function H.run_combo(me, target, now)
 			elseif q_ent and Ability.GetCooldown(q_ent) > 0.5 then
 				state.combo_ult_q_pending = false
 				state.combo_ult_q_active = false
+				state.combo_ult_q_until = 0
 			end
 		end
 	end
@@ -6492,10 +6522,12 @@ function H.reset_state()
 	state.onslaught_last_release_at = 0
 	state.last_bind_hero_ok = nil
 	state.combo_ult_channel = false
+	state.combo_ult_chan_at = 0
 	state.combo_ult_ended_at = 0
 	state.combo_ult_q_pending = false
 	state.combo_ult_q_queued = false
 	state.combo_ult_q_active = false
+	state.combo_ult_q_until = 0
 	state.combo_ult_q_target = nil
 	state.combo_post_ult_trample = false
 	state.combo_force_q_opener = false
@@ -7858,6 +7890,7 @@ function script.OnUpdate()
 	H.update_enemies(me, now)
 	H.update_onslaught_tracker(me, now)
 	if state.combo_ult_q_active and (not state.combo_ult_q_queued) and (not state.combo_ult_q_pending)
+		and now > (state.combo_ult_q_until or 0)
 		and H.get_onslaught_phase(me) == nil
 		and not (state.pending_cast and state.pending_cast.id == "onslaught") then
 		state.combo_ult_q_active = false

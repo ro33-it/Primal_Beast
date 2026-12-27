@@ -1,3 +1,12 @@
+[v1.2.8]
+ru:
+- Починен чейн-стан с талантом 25-го уровня на длительность Pulverize: Shift-очередь Onslaught ставится по старту канала (>= 0.25с после входа в ульт) и больше не зависит от расчёта остатка канала
+- Устранён случайный сброс флага пост-ультового разгона в переходные тики и на 25-м лвле: отмена (Release) жмётся на 0-м тике без влияния ползунков минимального заряда/погони
+
+en:
+- Fixed chain-stun with the Level 25 Pulverize duration talent: Shift-queues Onslaught after >= 0.25s of channeling instead of relying on channel remaining time prediction
+- Fixed transient state clearing between Pulverize end and Onslaught windup so post-ult Release always fires on frame 0 without falling back to charge delay sliders
+
 [v1.2.7]
 ru:
 - Ускорен чейн-стан через Pulverize -> Shift Onslaught -> Отмена: исправлен сброс флага во время канала ульта, убрано смещение прицела вбок от цели, а кнопка отмены (Onslaught Release) прожимается мгновенно на 0-м тике без ожидания min_charge и поворота
