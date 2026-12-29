@@ -1,3 +1,10 @@
+[v1.3.2]
+ru:
+- В функции «Onslaught после Pulverize» порог выпуска разгона снижен с 0.36 s до 0.10 s с авто-повтором каждые 0.07 s без переполнения очереди Humanizer
+
+en:
+- Lowered 'Onslaught after Pulverize' release threshold from 0.36 s to 0.10 s with queue-safe 0.07 s retry spacing
+
 [v1.3.1]
 ru:
 - Добавлена отключаемая настройка «Кнопка отмены Onslaught» (по умолчанию выкл): во время Onslaught рядом с очередью каста над панелью предметов появляется кликабельная кнопка отмены

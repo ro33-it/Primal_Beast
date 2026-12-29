@@ -914,7 +914,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.3.1",
+	VERSION = "v1.3.2",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -928,17 +928,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Добавлена отключаемая настройка «Кнопка отмены Onslaught» (по умолчанию выкл): во время Onslaught рядом с очередью каста над панелью предметов появляется кликабельная кнопка отмены",
-			"«Быстрый выпуск при погоне»: минимум слайдера снижен до 0.00 s; при 0.00 s запрос на выпуск срабатывает в 0.10 s без искусственной задержки 0.36 s и без переполнения очереди Humanizer",
-			"Удалена функция «Анти-эскейп (скользкие герои)» из настроек комбо: комбо больше не блокирует Pulverize и Onslaught перед стартом с Trample против героев с эскейпами",
+			"В функции «Onslaught после Pulverize» порог выпуска разгона снижен с 0.36 s до 0.10 s с авто-повтором каждые 0.07 s без переполнения очереди Humanizer",
 		},
 		en = {
-			"Added optional 'Onslaught Cancel Button' toggle (disabled by default): shows a clickable cancel button above the item panel beside the cast queue during Onslaught",
-			"Lowered 'Escape Quick-Release Time' minimum to 0.00 s; at 0.00 s release fires at 0.10 s without the 0.36 s artificial clamp or Humanizer queue flooding",
-			"Removed 'Anti-Slippery Heroes' from Combo settings so Pulverize and Onslaught are no longer held behind Trample against heroes with escape abilities",
+			"Lowered 'Onslaught after Pulverize' release threshold from 0.36 s to 0.10 s with queue-safe 0.07 s retry spacing",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.3.2",
+			ru = {
+				"В функции «Onslaught после Pulverize» порог выпуска разгона снижен с 0.36 s до 0.10 s с авто-повтором каждые 0.07 s без переполнения очереди Humanizer",
+			},
+			en = {
+				"Lowered 'Onslaught after Pulverize' release threshold from 0.36 s to 0.10 s with queue-safe 0.07 s retry spacing",
+			},
+		},
 		{
 			ver = "v1.3.1",
 			ru = {
@@ -4483,13 +4488,20 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		H.check_onslaught_release_fuse(me, now, elapsed)
 	end
 
-	-- Post-Pulverize chain-stun release (respects release sub-ability 0.3s AbilityCooldown floor)
+	-- Post-Pulverize chain-stun release (0.10s threshold with 0.07s queue-safe retry)
 	if phase == "windup" and state.combo_ult_q_active then
-		local rel_floor = H.get_onslaught_release_floor(me)
+		local rel_floor = 0.10
 		local raw_tp = (tgt and ttr) and H.target_pos(tgt, ttr) or nil
 		local dist_q = raw_tp and H.dist2d(mp, raw_tp) or 0
 		if elapsed >= rel_floor and dist_q <= math.max(340, reach + kb_r) then
-			if (now - (state.onslaught_last_release_at or 0)) >= 0.12 then
+			local try_at = state.onslaught_release_try_at or 0
+			if try_at > 0 and (now - try_at) >= 0.07 then
+				state.onslaught_last_release_at = 0
+				state.onslaught_release_try_at = 0
+				local r_ent = H.get_action_entity(me, "release")
+				if r_ent and state.item_cast_cd then state.item_cast_cd[r_ent] = 0 end
+			end
+			if (now - (state.onslaught_last_release_at or 0)) >= 0.07 then
 				local ok_rel, rel_ent = H.can_cast_action(me, "release", true)
 				if ok_rel and rel_ent and H.cast_order(me, "release", nil, nil, true) then
 					state.combo_ult_q_pending = false
@@ -4547,9 +4559,9 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		local rel_floor = H.get_onslaught_release_floor(me)
 		local min_c = math.max((ui.onslaught_min_charge and ui.onslaught_min_charge:Get()) or 0.45, rel_floor)
 		local urgent = target_channeling or lethal
-		local chain_stun_hit = state.combo_ult_q_active and elapsed >= rel_floor
+		local chain_stun_hit = state.combo_ult_q_active and elapsed >= 0.10
 			and dist_p <= math.max(260, reach + kb_r - 20)
-			and (dist_p <= 130 or dot >= 0.80 or elapsed >= rel_floor)
+			and (dist_p <= 130 or dot >= 0.80 or elapsed >= 0.10)
 
 		local guaranteed_reach = reach >= (dist_p + 95)
 		local should_release = false
@@ -5479,8 +5491,15 @@ function H.run_combo(me, target, now)
 	if (state.combo_ult_q_active or state.combo_ult_q_queued) and (not H.is_pulverizing(me))
 		and H.get_onslaught_phase(me) == "windup" then
 		local elapsed_r = H.get_onslaught_reach(me, now)
-		if elapsed_r >= H.get_onslaught_release_floor(me) then
+		if elapsed_r >= 0.10 then
 			H.check_onslaught_release_fuse(me, now, elapsed_r)
+			local try_at = state.onslaught_release_try_at or 0
+			if try_at > 0 and (now - try_at) >= 0.07 then
+				state.onslaught_last_release_at = 0
+				state.onslaught_release_try_at = 0
+				local r_ent = H.get_action_entity(me, "release")
+				if r_ent and state.item_cast_cd then state.item_cast_cd[r_ent] = 0 end
+			end
 			local ok_rel, rel_ent = H.can_cast_action(me, "release", true)
 			if ok_rel and rel_ent and (not Ability.IsHidden(rel_ent)) then
 				local mp_r = Entity.GetAbsOrigin(me)
