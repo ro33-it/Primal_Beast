@@ -1,3 +1,10 @@
+[v1.3.0]
+ru:
+- В бинде «Клавиша комбо (с разгона)» полностью отключён Blink, даже если он включён в настройках
+
+en:
+- Disabled Blink completely when using 'Combo Key (Onslaught First)' even if Blink is enabled in Combo settings
+
 [v1.2.9]
 ru:
 - Исправлен выпуск Onslaught после Pulverize: минимум заряда поднят до 0.36 с (выше собственного КД отмены 0.3 с) и добавлен предохранитель авто-повтора через 0.10 с при залипании в windup

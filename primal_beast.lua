@@ -914,7 +914,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.2.9",
+	VERSION = "v1.3.0",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -928,15 +928,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Исправлен выпуск Onslaught после Pulverize: минимум заряда поднят до 0.36 с и добавлен предохранитель авто-повтора через 0.10 с при залипании в windup",
-			"Добавлен тормоз на обрывах (Cliff Brake), удлинение и боковой сдвиг линии мультихита Onslaught, двухступенчатая логика «Анти-эскейп», условный Blade Mail с защитой от Soul Ring, отход на перезарядке (Pullback) и единый порог min_range (550) для Rock Throw",
+			"В бинде «Клавиша комбо (с разгона)» полностью отключён Blink, даже если он включён в настройках",
 		},
 		en = {
-			"Fixed post-Pulverize Onslaught Release getting swallowed in its 0.3s sub-ability cooldown (0.36s floor + 0.10s stuck-windup retry fuse)",
-			"Added Cliff Brake & downhill cliff follow, Onslaught Multi-Hit line geometry, two-state Anti-Slippery Heroes combo logic, conditional Blade Mail with Soul Ring exclusion, Cooldown Pullback, and unified Rock Throw min_range (550) checks",
+			"Disabled Blink completely when using 'Combo Key (Onslaught First)' even if Blink is enabled in Combo settings",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.3.0",
+			ru = {
+				"В бинде «Клавиша комбо (с разгона)» полностью отключён Blink, даже если он включён в настройках",
+			},
+			en = {
+				"Disabled Blink completely when using 'Combo Key (Onslaught First)' even if Blink is enabled in Combo settings",
+			},
+		},
 		{
 			ver = "v1.2.9",
 			ru = {
@@ -5764,7 +5771,7 @@ function H.run_combo(me, target, now)
 	local ult_allowed_target = ok_ult and ((not tr.immune) or ui.combo_bkb_pierce_ult:Get())
 
 	local opener_onslaught = state.combo_force_q_opener or (ui.combo_opener and ui.combo_opener:Get() == 1)
-	local blink_mode = ui.combo_blink_mode:Get() -- 0=Off, 1=Engage, 2=Smart
+	local blink_mode = state.combo_force_q_opener and 0 or ui.combo_blink_mode:Get() -- 0=Off, 1=Engage, 2=Smart
 	local ok_blink, blink_ent = H.is_blink_ready(me)
 	local blink_avail = (ok_blink == true) and (blink_ent ~= nil) and (blink_mode > 0)
 	local blink_range = blink_avail and H.get_blink_max_range(me, blink_ent) or 0
@@ -6089,7 +6096,7 @@ function H.try_combo_pullback(me, target, tr, mp, tp, dist, now)
 		state.pullback_active = false
 		return false
 	end
-	if H.is_blink_ready(me) then
+	if (not state.combo_force_q_opener) and H.is_blink_ready(me) then
 		state.pullback_active = false
 		return false
 	end
