@@ -1,3 +1,14 @@
+[v1.3.1]
+ru:
+- Добавлена отключаемая настройка «Кнопка отмены Onslaught» (по умолчанию выкл): во время Onslaught рядом с очередью каста над панелью предметов появляется кликабельная кнопка отмены
+- «Быстрый выпуск при погоне»: минимум слайдера снижен до 0.00 s; при 0.00 s запрос на выпуск срабатывает в 0.10 s без искусственной задержки 0.36 s и без переполнения очереди Humanizer
+- Удалена функция «Анти-эскейп (скользкие герои)» из настроек комбо: комбо больше не блокирует Pulverize и Onslaught перед стартом с Trample против героев с эскейпами
+
+en:
+- Added optional 'Onslaught Cancel Button' toggle (disabled by default): shows a clickable cancel button above the item panel beside the cast queue during Onslaught
+- Lowered 'Escape Quick-Release Time' minimum to 0.00 s; at 0.00 s release fires at 0.10 s without the 0.36 s artificial clamp or Humanizer queue flooding
+- Removed 'Anti-Slippery Heroes' from Combo settings so Pulverize and Onslaught are no longer held behind Trample against heroes with escape abilities
+
 [v1.3.0]
 ru:
 - В бинде «Клавиша комбо (с разгона)» полностью отключён Blink, даже если он включён в настройках
