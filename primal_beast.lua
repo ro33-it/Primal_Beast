@@ -381,6 +381,10 @@ local localization = qLocalization.new({
 		pbp_combo_ult_q_extend_tip = "After the Pulverize slam, charge the stunned target with Onslaught to extend the stun; Trample starts only after the charge.",
 		pbp_combo_trample_overlap = "Onslaught + Trample Combo",
 		pbp_combo_trample_overlap_tip = "Activate Trample right before releasing Onslaught for extra Trample hits.",
+		pbp_combo_anti_slippery = "Anti-Slippery Heroes",
+		pbp_combo_anti_slippery_tip = "Avoids feeding Q/R into ready escapes: blinks in front and uses instant 0s control (Hex/Abyssal/Bloodthorn/Orchid) first, or opens with Trample and holds Q/R until the escape is spent, stunned/silenced, W CD > 1.6s, or target HP <= 30%.",
+		pbp_pullback = "Cooldown Pullback",
+		pbp_pullback_tip = "While holding Combo with Q/W/R on CD (> 1s), Blink unready, target unkillable and > 30% HP, steps back ~700u (55% away + 45% toward fountain) and re-engages as soon as a spell recovers; yields immediately for 1.5 s on manual orders or S.",
 		pbp_combo_rock_chain = "Rock Throw Chain Stun (Shard)",
 		pbp_combo_rock_chain_tip = "Automatically throw Rock Throw on fleeing targets or after Pulverize.",
 		pbp_combo_pre_bkb = "Pre-Pulverize BKB",
@@ -388,7 +392,7 @@ local localization = qLocalization.new({
 		pbp_combo_pre_shiva = "Pre-Pulverize Shiva's Guard",
 		pbp_combo_pre_shiva_tip = "Activate Shiva's Guard before/during Pulverize.",
 		pbp_combo_pre_blademail = "Pre-Pulverize Blade Mail",
-		pbp_combo_pre_blademail_tip = "Activate Blade Mail right before Pulverize or diving into enemies.",
+		pbp_combo_pre_blademail_tip = "Activate Blade Mail conditionally when a free enemy (<=950) attacks or casts a combat spell (<=700), HP drops >=8% in 600ms, or HP <=60% (excludes Soul Ring window).",
 		pbp_combo_bkb_pierce_ult = "Pulverize Through BKB",
 		pbp_combo_bkb_pierce_ult_tip = "Allow Pulverize to grab debuff-immune targets for control.",
 		pbp_aoe_cluster = "Cluster AoE Aim",
@@ -482,6 +486,12 @@ local localization = qLocalization.new({
 		pbp_onslaught_cancel_danger_tip = "Cancel Onslaught windup if the target becomes invulnerable or banished.",
 		pbp_onslaught_overlap_trample = "Auto Trample Before Release",
 		pbp_onslaught_overlap_trample_tip = "Activate Trample right before releasing Onslaught.",
+		pbp_onslaught_cliffbrake = "Cliff Brake & Downhill Follow",
+		pbp_onslaught_cliffbrake_tip = "Stops Onslaught before cliffs/impassable edges after knockback, steers 65u away from side cliffs, follows downhill knockbacks until Z levels, and lets Trample use native pathfinding across >= 95 drops.",
+		pbp_onslaught_multi_line = "Multi-Hit Line Geometry",
+		pbp_onslaught_multi_line_tip = "Extends (up to +230, cap 1900) and laterally shifts Onslaught aim to hit more heroes along the charge corridor while keeping the locked target within 120u.",
+		pbp_onslaught_multi_shift = "Multi-Hit Lateral Shift",
+		pbp_onslaught_multi_shift_tip = "Maximum sideways shift (0-120u) toward the denser enemy group.",
 
 		-- Smart Uproar
 		pbp_auto_uproar = "Enable Smart Uproar",
@@ -681,6 +691,10 @@ local localization = qLocalization.new({
 		pbp_combo_ult_q_extend_tip = "После удара Pulverize бьёт разгоном Onslaught по оглушённой цели, продлевая стан; Trample включается только после разгона.",
 		pbp_combo_trample_overlap = "Связка Onslaught + Trample",
 		pbp_combo_trample_overlap_tip = "Включать Trample прямо перед выпуском Onslaught для дополнительного урона по пути.",
+		pbp_combo_anti_slippery = "Анти-эскейп (скользкие герои)",
+		pbp_combo_anti_slippery_tip = "Не кормит побеги зарядом Q/R в лоб: блинкуется спереди и сначала даёт мгновенный контроль (Hex/Abyssal/Bloodthorn/Orchid), либо начинает с Trample и держит Q/ульт, пока побег не потрачен, цель не в стане/сайленсе, КД W <= 1.6s или HP цели > 30%.",
+		pbp_pullback = "Отход на перезарядке (Pullback)",
+		pbp_pullback_tip = "При удержании комбо: если R/Q/W на КД (> 1s), Blink не готов, цель не добивается и > 30% HP — отходит на ~700 (55% от цели + 45% к фонтану) и возвращается при откате; ручной приказ или S сразу отдаёт управление на 1.5 s.",
 		pbp_combo_rock_chain = "Чейн-стан Rock Throw (Shard)",
 		pbp_combo_rock_chain_tip = "Кидать камень с упреждением после Pulverize или по убегающей цели.",
 		pbp_combo_pre_bkb = "BKB перед Pulverize",
@@ -688,7 +702,7 @@ local localization = qLocalization.new({
 		pbp_combo_pre_shiva = "Shiva перед Pulverize",
 		pbp_combo_pre_shiva_tip = "Активировать Shiva's Guard перед или во время ульта.",
 		pbp_combo_pre_blademail = "Blade Mail перед Pulverize",
-		pbp_combo_pre_blademail_tip = "Активировать Blade Mail перед ультом или врывом.",
+		pbp_combo_pre_blademail_tip = "Включает Blade Mail по условию: рядом (<=950) есть свободный враг и он бьёт/кастует боевое (<=700), HP упало >=8% за 600 мс или HP <=60% (с защитой от Soul Ring).",
 		pbp_combo_bkb_pierce_ult = "Pulverize сквозь BKB",
 		pbp_combo_bkb_pierce_ult_tip = "Хватать ультом цели с невосприимчивостью к эффектам для удержания.",
 		pbp_aoe_cluster = "Смещение под кластер врагов",
@@ -782,6 +796,12 @@ local localization = qLocalization.new({
 		pbp_onslaught_cancel_danger_tip = "Останавливать разгон Onslaught, если цель ушла в неуязвимость или астрал.",
 		pbp_onslaught_overlap_trample = "Авто Trample перед выпуском",
 		pbp_onslaught_overlap_trample_tip = "Включать Trample прямо перед выпуском длинного Onslaught.",
+		pbp_onslaught_cliffbrake = "Тормоз на обрывах (Cliff Brake)",
+		pbp_onslaught_cliffbrake_tip = "Останавливает Onslaught перед обрывом/непроходимым краем после удара, доворачивает на 65u от боковых обрывов, едет вниз при отбрасывании со склона и отдаёт Trample нативный pathfinding при перепаде >= 95.",
+		pbp_onslaught_multi_line = "Мультихит (геометрия линии)",
+		pbp_onslaught_multi_line_tip = "Удлиняет прицел до дальнего врага (+230 запас, потолок 1900) и сдвигает линию вбок к большинству героев, удерживая залоченную цель в пределах 120u (кроме обрыва впереди).",
+		pbp_onslaught_multi_shift = "Макс. сдвиг линии вбок",
+		pbp_onslaught_multi_shift_tip = "Максимальный боковой сдвиг линии Onslaught (0–120 юнитов) в сторону большего скопления героев.",
 
 		-- Smart Uproar
 		pbp_auto_uproar = "Включить умный Uproar",
@@ -894,7 +914,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.2.8",
+	VERSION = "v1.2.9",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -908,15 +928,26 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"Починен чейн-стан с талантом 25-го уровня на длительность Pulverize: Shift-очередь Onslaught ставится по старту канала (>= 0.25с после входа в ульт) и больше не зависит от расчёта остатка канала",
-			"Устранён случайный сброс флага пост-ультового разгона в переходные тики и на 25-м лвле: отмена (Release) жмётся на 0-м тике без влияния ползунков минимального заряда/погони",
+			"Исправлен выпуск Onslaught после Pulverize: минимум заряда поднят до 0.36 с и добавлен предохранитель авто-повтора через 0.10 с при залипании в windup",
+			"Добавлен тормоз на обрывах (Cliff Brake), удлинение и боковой сдвиг линии мультихита Onslaught, двухступенчатая логика «Анти-эскейп», условный Blade Mail с защитой от Soul Ring, отход на перезарядке (Pullback) и единый порог min_range (550) для Rock Throw",
 		},
 		en = {
-			"Fixed chain-stun with the Level 25 Pulverize duration talent: Shift-queues Onslaught after >= 0.25s of channeling instead of relying on channel remaining time prediction",
-			"Fixed transient state clearing between Pulverize end and Onslaught windup so post-ult Release always fires on frame 0 without falling back to charge delay sliders",
+			"Fixed post-Pulverize Onslaught Release getting swallowed in its 0.3s sub-ability cooldown (0.36s floor + 0.10s stuck-windup retry fuse)",
+			"Added Cliff Brake & downhill cliff follow, Onslaught Multi-Hit line geometry, two-state Anti-Slippery Heroes combo logic, conditional Blade Mail with Soul Ring exclusion, Cooldown Pullback, and unified Rock Throw min_range (550) checks",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.9",
+			ru = {
+				"Исправлен выпуск Onslaught после Pulverize: минимум заряда поднят до 0.36 с и добавлен предохранитель авто-повтора через 0.10 с при залипании в windup",
+				"Добавлен тормоз на обрывах (Cliff Brake), удлинение и боковой сдвиг линии мультихита Onslaught, двухступенчатая логика «Анти-эскейп», условный Blade Mail с защитой от Soul Ring, отход на перезарядке (Pullback) и единый порог min_range (550) для Rock Throw",
+			},
+			en = {
+				"Fixed post-Pulverize Onslaught Release getting swallowed in its 0.3s sub-ability cooldown (0.36s floor + 0.10s stuck-windup retry fuse)",
+				"Added Cliff Brake & downhill cliff follow, Onslaught Multi-Hit line geometry, two-state Anti-Slippery Heroes combo logic, conditional Blade Mail with Soul Ring exclusion, Cooldown Pullback, and unified Rock Throw min_range (550) checks",
+			},
+		},
 		{
 			ver = "v1.2.8",
 			ru = {
@@ -1550,6 +1581,49 @@ local K = {
 		bex_howling_mass = true,
 	},
 
+	SLIPPERY_ABILITIES = {
+		antimage_blink = true,
+		queenofpain_blink = true,
+		faceless_void_time_walk = true,
+		puck_phase_shift = true,
+		puck_illusory_orb = true,
+		puck_ethereal_jaunt = true,
+		storm_spirit_ball_lightning = true,
+		ember_spirit_activate_fire_remnant = true,
+		void_spirit_dissimilate = true,
+		void_spirit_astral_step = true,
+		slark_pounce = true,
+		mirana_leap = true,
+		weaver_shukuchi = true,
+		morphling_waveform = true,
+		pangolier_swashbuckle = true,
+		juggernaut_blade_fury = true,
+		lifestealer_rage = true,
+		phantom_assassin_phantom_strike = true,
+		riki_tricks_of_the_trade = true,
+		obsidian_destroyer_astral_imprisonment = true,
+		shadow_demon_disruption = true,
+		sandking_burrowstrike = true,
+	},
+	SLIPPERY_ITEMS = {
+		item_blink = true,
+		item_overwhelming_blink = true,
+		item_arcane_blink = true,
+		item_swift_blink = true,
+		item_force_staff = true,
+		item_hurricane_pike = true,
+		item_cyclone = true,
+		item_wind_waker = true,
+		item_manta = true,
+		item_flicker = true,
+	},
+	SLIPPERY_INSTANT_CTRL = {
+		hex = true,
+		abyssal = true,
+		bloodthorn = true,
+		orchid = true,
+	},
+
 	IMMUNE_STATE_MAP = {
 		[Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE] = true,
 		[Enum.ModifierState.MODIFIER_STATE_MAGIC_IMMUNE] = true,
@@ -1647,6 +1721,10 @@ do
 	ui.combo_ult_q_extend:ToolTip("pbp_combo_ult_q_extend_tip")
 	ui.combo_trample_overlap = g_combo_cfg:Switch("pbp_combo_trample_overlap", true, K.SPELLS.trample.icon)
 	ui.combo_trample_overlap:ToolTip("pbp_combo_trample_overlap_tip")
+	ui.combo_anti_slippery = g_combo_cfg:Switch("pbp_combo_anti_slippery", true, K.ITEMS.hex.icon)
+	ui.combo_anti_slippery:ToolTip("pbp_combo_anti_slippery_tip")
+	ui.combo_pullback = g_combo_cfg:Switch("pbp_pullback", true, "\u{f3e5}")
+	ui.combo_pullback:ToolTip("pbp_pullback_tip")
 	ui.combo_rock_chain = g_combo_cfg:Switch("pbp_combo_rock_chain", true, K.SPELLS.rock_throw.icon)
 	ui.combo_rock_chain:ToolTip("pbp_combo_rock_chain_tip")
 	ui.combo_pre_bkb = g_combo_cfg:Switch("pbp_combo_pre_bkb", true, K.ITEMS.bkb.icon)
@@ -1849,6 +1927,13 @@ do
 	ui.onslaught_cancel_danger:ToolTip("pbp_onslaught_cancel_danger_tip")
 	ui.onslaught_overlap_trample = g_ons:Switch("pbp_onslaught_overlap_trample", true, K.SPELLS.trample.icon)
 	ui.onslaught_overlap_trample:ToolTip("pbp_onslaught_overlap_trample_tip")
+	ui.onslaught_cliffbrake = g_ons:Switch("pbp_onslaught_cliffbrake", true, "\u{f071}")
+	ui.onslaught_cliffbrake:ToolTip("pbp_onslaught_cliffbrake_tip")
+	ui.onslaught_multi_line = g_ons:Switch("pbp_onslaught_multi_line", true, "\u{f0c0}")
+	ui.onslaught_multi_line:ToolTip("pbp_onslaught_multi_line_tip")
+	ui.onslaught_multi_shift = g_ons:Slider("pbp_onslaught_multi_shift", 0, 120, 80, "%d u")
+	ui.onslaught_multi_shift:Icon("\u{f337}")
+	ui.onslaught_multi_shift:ToolTip("pbp_onslaught_multi_shift_tip")
 
 	ui.auto_uproar = g_uproar:Switch("pbp_auto_uproar", true, K.SPELLS.uproar.icon)
 	ui.auto_uproar:ToolTip("pbp_auto_uproar_tip")
@@ -2019,6 +2104,8 @@ do
 		ui.combo_onslaught_mode:Disabled(not on)
 		ui.combo_ult_q_extend:Disabled(not on)
 		ui.combo_trample_overlap:Disabled(not on)
+		if ui.combo_anti_slippery then ui.combo_anti_slippery:Disabled(not on) end
+		if ui.combo_pullback then ui.combo_pullback:Disabled(not on) end
 		ui.combo_rock_chain:Disabled(not on)
 		ui.combo_pre_bkb:Disabled(not on)
 		ui.combo_pre_shiva:Disabled(not on)
@@ -2067,6 +2154,9 @@ do
 		ui.onslaught_min_charge:Disabled(not ons_rel)
 		ui.onslaught_cancel_danger:Disabled(not on)
 		ui.onslaught_overlap_trample:Disabled(not on)
+		if ui.onslaught_cliffbrake then ui.onslaught_cliffbrake:Disabled(not on) end
+		if ui.onslaught_multi_line then ui.onslaught_multi_line:Disabled(not on) end
+		if ui.onslaught_multi_shift then ui.onslaught_multi_shift:Disabled(not (on and ui.onslaught_multi_line and ui.onslaught_multi_line:Get())) end
 
 		ui.auto_uproar:Disabled(not on)
 		ui.uproar_min_stacks:Disabled(not up_on)
@@ -2176,6 +2266,14 @@ local state = {
 	onslaught_last_steer_at = 0,
 	onslaught_last_steer_pos = nil,
 	onslaught_last_release_at = 0,
+	onslaught_release_try_at = 0,
+	onslaught_hit_units = {},
+	onslaught_hit_at = 0,
+	onslaught_hit_target = nil,
+	onslaught_follow_cliff_until = 0,
+	onslaught_cliff_steer_until = 0,
+	onslaught_cliff_steer_offset = nil,
+	onslaught_cliff_braked = false,
 	onslaught_aim_pos = nil,
 	onslaught_pred_pos = nil,
 	onslaught_auto_target = nil,
@@ -2208,6 +2306,13 @@ local state = {
 	trample_phase_at = 0,
 	trample_ww_at = 0,
 	uproar_last_cast_at = 0,
+	self_hp_hist = {},
+	last_soul_ring_at = -99,
+	soul_ring_rebased_at = -99,
+	enemy_atk_on_me = {},
+	pullback_active = false,
+	pullback_last_move_at = 0,
+	pullback_manual_until = 0,
 	pulverize_started_at = 0,
 	pulverize_ended_at = 0,
 	rock_throw_last_at = 0,
@@ -2832,8 +2937,9 @@ end
 
 function H.get_rock_stats(me, rt_ab)
 	local ab = rt_ab or NPC.GetAbility(me, K.SPELLS.rock_throw.ability)
-	local min_r = (ab and Ability.GetLevelSpecialValueFor(ab, "min_range")) or 550
-	if min_r <= 0 then min_r = 550 end
+	local def_min = K.SPELLS.rock_throw.min_range or 550
+	local min_r = (ab and Ability.GetLevelSpecialValueFor(ab, "min_range")) or def_min
+	if min_r <= 0 then min_r = def_min end
 	local max_r = (ab and Ability.GetCastRange(ab)) or 1800
 	if max_r <= 0 then max_r = 1800 end
 	local imp_r = ((ab and Ability.GetLevelSpecialValueFor(ab, "impact_radius")) or 225) + H.get_aoe_bonus(me)
@@ -2846,6 +2952,24 @@ function H.get_rock_stats(me, rt_ab)
 	local str_pct = (ab and Ability.GetLevelSpecialValueFor(ab, "damage_str_pct")) or 100
 	local str = (Hero and Hero.GetStrengthTotal and Hero.GetStrengthTotal(me)) or 0
 	return min_r, max_r, imp_r, min_t, max_t, base_dmg + str * (str_pct / 100.0)
+end
+
+function H.rock_throw_bounds(min_r, max_r, imp_r)
+	local lo = min_r - imp_r + 50
+	local hi = max_r + imp_r - 50
+	return lo, hi, min_r + 12, max_r - 12, imp_r - 35
+end
+
+function H.clamp_rock_throw_aim(mp, target_pos, min_r, max_r, imp_r)
+	local _, _, clamp_min, clamp_max, max_err = H.rock_throw_bounds(min_r, max_r, imp_r)
+	local d = H.dist2d(mp, target_pos)
+	local aim = target_pos
+	if d < clamp_min then
+		aim = H.extend2d(mp, target_pos, clamp_min)
+	elseif d > clamp_max then
+		aim = H.extend2d(mp, target_pos, clamp_max)
+	end
+	return aim, d, H.dist2d(aim, target_pos) <= max_err, H.clamp(d, clamp_min, clamp_max)
 end
 
 function H.get_uproar_radius(me, up_ab)
@@ -3135,6 +3259,7 @@ function H.cast_order(me, id, target, pos, fast, queue)
 			state.item_cast_cd = {}
 		elseif id == "release" then
 			state.onslaught_last_release_at = now
+			state.onslaught_release_try_at = now
 			state.item_cast_cd[ent] = now + 0.25
 		elseif id == "trample" then
 			state.trample_started_at = now
@@ -3679,12 +3804,14 @@ end
 function H.update_onslaught_tracker(me, now)
 	local phase, mod = H.get_onslaught_phase(me)
 	if phase == "windup" then
+		H.clear_onslaught_cliff_state()
 		if state.onslaught_windup_at <= 0 then
 			local ct = mod and Modifier.GetCreationTime and Modifier.GetCreationTime(mod) or 0
 			state.onslaught_windup_at = (ct > 0 and ct <= now) and ct or now
 		end
 		state.onslaught_charge_at = 0
 	elseif phase == "charge" then
+		state.onslaught_release_try_at = 0
 		if state.onslaught_charge_at <= 0 then
 			local ct = mod and Modifier.GetCreationTime and Modifier.GetCreationTime(mod) or 0
 			state.onslaught_charge_at = (ct > 0 and ct <= now) and ct or now
@@ -3692,8 +3819,10 @@ function H.update_onslaught_tracker(me, now)
 	else
 		state.onslaught_windup_at = 0
 		state.onslaught_charge_at = 0
+		state.onslaught_release_try_at = 0
 		state.onslaught_pred_pos = nil
 		state.onslaught_last_steer_pos = nil
+		H.clear_onslaught_cliff_state()
 	end
 
 	if H.is_trampling(me) then
@@ -3731,6 +3860,356 @@ function H.get_onslaught_reach(me, now)
 	local frac = H.clamp(base_p + (1.0 - base_p) * (elapsed / math.max(0.1, max_ct)), base_p, 1.0)
 	local reach = max_d * frac
 	return elapsed, frac, kb_dmg * frac, spd, max_ct, cup_t, reach, kb_r
+end
+
+function H.get_onslaught_release_floor(me)
+	local floor_cd = 0.36
+	local rel_ent = H.get_action_entity(me, "release")
+	if rel_ent and Ability.GetLevelSpecialValueFor then
+		local kv_cd = Ability.GetLevelSpecialValueFor(rel_ent, "AbilityCooldown") or 0
+		if kv_cd > 0 and kv_cd < 2.0 then
+			floor_cd = math.max(floor_cd, kv_cd + 0.06)
+		end
+	end
+	return floor_cd
+end
+
+function H.check_onslaught_release_fuse(me, now, elapsed)
+	local try_at = state.onslaught_release_try_at or 0
+	if try_at <= 0 or (now - try_at) < 0.10 then
+		return false
+	end
+	state.onslaught_last_release_at = 0
+	state.onslaught_release_try_at = 0
+	H.clear_onslaught_cliff_state()
+	local rel_ent = H.get_action_entity(me, "release")
+	if rel_ent and state.item_cast_cd then
+		state.item_cast_cd[rel_ent] = 0
+	end
+	H.dbg(string.format("Onslaught Release Fuse: still in windup after 0.10s (t=%.2fs), retrying", elapsed or 0))
+	return true
+end
+
+function H.clear_onslaught_cliff_state()
+	state.onslaught_hit_units = {}
+	state.onslaught_hit_at = 0
+	state.onslaught_hit_target = nil
+	state.onslaught_follow_cliff_until = 0
+	state.onslaught_cliff_steer_until = 0
+	state.onslaught_cliff_steer_offset = nil
+	state.onslaught_cliff_braked = false
+end
+
+function H.issue_onslaught_stop(me)
+	local pl = Players.GetLocal()
+	if not pl then return false end
+	Player.PrepareUnitOrders(pl, Enum.UnitOrder.DOTA_UNIT_ORDER_STOP, nil, Vector(0, 0, 0), nil, Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY, me, false, false, false, true, K.ORDER_ID, false)
+	return true
+end
+
+function H.is_cliff_point(ref_z, x, y)
+	local gz = H.ground_z(x, y, ref_z)
+	local dz = gz - ref_z
+	local blocked = GridNav and type(GridNav.IsTraversable) == "function"
+		and (not GridNav.IsTraversable(Vector(x, y, gz)))
+	return (blocked or math.abs(dz) >= 95), dz, blocked, gz
+end
+
+function H.scan_dir_cliff(from_pos, ref_z, dx, dy, max_d, step_d)
+	local res = { has_cliff = false, down_traversable = false }
+	local st = step_d or 50
+	local md = max_d or 260
+	for d = st, md, st do
+		local is_c, dz, blocked = H.is_cliff_point(ref_z, from_pos.x + dx * d, from_pos.y + dy * d)
+		if is_c then
+			res.has_cliff = true
+		end
+		if dz <= -95 and not blocked then
+			res.down_traversable = true
+		end
+	end
+	return res
+end
+
+function H.has_safe_second_hero_ahead(me, mp, mp_gz, fwd, now)
+	for u, htr in pairs(state.enemies) do
+		if htr.alive and not htr.dormant and htr.pos and not htr.invuln and not htr.out_of_game
+			and not (state.onslaught_hit_units and state.onslaught_hit_units[u]) then
+			local d = H.dist2d(mp, htr.pos)
+			if d > 25 and d <= 450 then
+				local ux, uy, ulen = H.norm2d(htr.pos.x - mp.x, htr.pos.y - mp.y)
+				if ulen > 1 and (fwd.x * ux + fwd.y * uy) >= 0.45 then
+					local scan = H.scan_dir_cliff(mp, mp_gz, ux, uy, math.min(450, d), 55)
+					if not scan.has_cliff then
+						return u
+					end
+				end
+			end
+		end
+	end
+	return nil
+end
+
+function H.detect_onslaught_charge_hit(me, mp, kb_r, now)
+	local charge_t = state.onslaught_charge_at or now
+	for u, htr in pairs(state.enemies) do
+		if htr.alive and not htr.dormant and htr.pos and not htr.invuln and not htr.out_of_game
+			and not (state.onslaught_hit_units and state.onslaught_hit_units[u]) then
+			local d = H.dist2d(mp, htr.pos)
+			if d <= (kb_r + 140) then
+				local mods = NPC.GetModifiers(u)
+				if mods then
+					for i = 1, #mods do
+						local m = mods[i]
+						local nm = Modifier.GetName(m) or ""
+						local ct = Modifier.GetCreationTime and Modifier.GetCreationTime(m) or 0
+						if ct >= (charge_t - 0.05) and (now - ct) <= 0.16 then
+							if nm == "modifier_knockback" or nm:find("onslaught", 1, true) then
+								return u, htr
+							elseif nm == "modifier_stunned" and Modifier.GetAbility then
+								local mab = Modifier.GetAbility(m)
+								if mab and Ability.GetName(mab) == K.SPELLS.onslaught.ability then
+									return u, htr
+								end
+							end
+						end
+					end
+				end
+			end
+			if d <= (kb_r + 28) and not htr.immune then
+				return u, htr
+			end
+		end
+	end
+	return nil, nil
+end
+
+function H.process_onslaught_cliffbrake(me, mp, fwd, kb_r, now)
+	if state.onslaught_cliff_braked or not (ui.onslaught_cliffbrake and ui.onslaught_cliffbrake:Get()) then
+		return false
+	end
+	local mp_gz = H.ground_z(mp.x, mp.y, mp.z)
+
+	if (state.onslaught_follow_cliff_until or 0) > 0 and state.onslaught_hit_target then
+		local hit_el = now - (state.onslaught_hit_at or now)
+		if now > state.onslaught_follow_cliff_until then
+			state.onslaught_follow_cliff_until = 0
+		elseif hit_el >= 0.18 then
+			local htr = state.enemies[state.onslaught_hit_target]
+			if htr and htr.pos then
+				local tgt_gz = H.ground_z(htr.pos.x, htr.pos.y, htr.pos.z)
+				if math.abs(mp_gz - tgt_gz) < 80 then
+					if not H.has_safe_second_hero_ahead(me, mp, mp_gz, fwd, now) and H.issue_onslaught_stop(me) then
+						state.onslaught_cliff_braked = true
+						state.onslaught_follow_cliff_until = 0
+						H.dbg(string.format("Onslaught CliffBrake: leveled downhill (z_gap=%.0f)", math.abs(mp_gz - tgt_gz)))
+						return true
+					end
+				end
+			end
+		end
+	end
+
+	local hit_u, hit_tr = H.detect_onslaught_charge_hit(me, mp, kb_r, now)
+	if not hit_u or not hit_tr or not hit_tr.pos then
+		return false
+	end
+
+	state.onslaught_hit_units = state.onslaught_hit_units or {}
+	state.onslaught_hit_units[hit_u] = now
+	state.onslaught_hit_at = now
+	state.onslaught_hit_target = hit_u
+
+	-- Direction-based knockback vector (do NOT rely on tr.vx/tr.vy which zeroes > 1400 u/s)
+	local kx, ky, klen = H.norm2d(hit_tr.pos.x - mp.x, hit_tr.pos.y - mp.y)
+	if klen < 10 then
+		kx, ky = fwd.x, fwd.y
+	end
+
+	-- Side cliff check at impact -> steer 65 units toward the safe side
+	local lx, ly = -fwd.y, fwd.x
+	local rx, ry = fwd.y, -fwd.x
+	local left_cliff = H.is_cliff_point(mp_gz, mp.x + fwd.x * 90 + lx * 140, mp.y + fwd.y * 90 + ly * 140)
+		or H.is_cliff_point(mp_gz, mp.x + lx * 145, mp.y + ly * 145)
+	local right_cliff = H.is_cliff_point(mp_gz, mp.x + fwd.x * 90 + rx * 140, mp.y + fwd.y * 90 + ry * 140)
+		or H.is_cliff_point(mp_gz, mp.x + rx * 145, mp.y + ry * 145)
+	if left_cliff and not right_cliff then
+		state.onslaught_cliff_steer_offset = { x = rx * 65, y = ry * 65 }
+		state.onslaught_cliff_steer_until = now + 0.30
+	elseif right_cliff and not left_cliff then
+		state.onslaught_cliff_steer_offset = { x = lx * 65, y = ly * 65 }
+		state.onslaught_cliff_steer_until = now + 0.30
+	end
+
+	local kb_scan = H.scan_dir_cliff(mp, mp_gz, kx, ky, 260, 50)
+	local fwd_scan = H.scan_dir_cliff(mp, mp_gz, fwd.x, fwd.y, 260, 50)
+	local land_gz = H.ground_z(hit_tr.pos.x + kx * 200, hit_tr.pos.y + ky * 200, mp_gz)
+	local hit_gz = H.ground_z(hit_tr.pos.x, hit_tr.pos.y, mp_gz)
+	local kb_goes_down = ((mp_gz - land_gz) >= 80) or ((mp_gz - hit_gz) >= 80) or kb_scan.down_traversable
+
+	if kb_goes_down then
+		state.onslaught_follow_cliff_until = now + 0.90
+		H.dbg("Onslaught CliffBrake: knockback downhill, holding brake 0.90s (0.18s obs)")
+	elseif kb_scan.has_cliff or fwd_scan.has_cliff then
+		if H.has_safe_second_hero_ahead(me, mp, mp_gz, fwd, now) then
+			H.dbg("Onslaught CliffBrake: 2nd hero ahead <= 450u, continuing charge")
+		elseif H.issue_onslaught_stop(me) then
+			state.onslaught_cliff_braked = true
+			H.dbg("Onslaught CliffBrake: cliff/impassable drop at knockback, stopping")
+			return true
+		end
+	end
+	return false
+end
+
+function H.onslaught_multi_line_aim(me, mp, target, base_pred, raw_p, kb_r, spd, is_charge, now)
+	if not (ui.onslaught_multi_line and ui.onslaught_multi_line:Get()) then
+		return base_pred, false
+	end
+	if not mp or not base_pred or not target then
+		return base_pred, false
+	end
+
+	local bx, by, base_len = H.norm2d(base_pred.x - mp.x, base_pred.y - mp.y)
+	if base_len < 10 then
+		return base_pred, false
+	end
+	local px, py = -by, bx
+	local corr_r = kb_r or 190
+
+	local cands = {}
+	local left_cnt, right_cnt = 0, 0
+	for h, htr in pairs(state.enemies) do
+		if not H.same_entity(h, target) and H.is_real_enemy_hero(h)
+			and htr.alive and not htr.dormant and htr.pos and not htr.invuln and not htr.out_of_game then
+			local d_h = H.dist2d(mp, htr.pos)
+			local t_h = math.min(0.60, (d_h / math.max(1, spd or 1200)) * 0.70)
+			local h_pos = H.predict_enemy_pos(h, t_h, now) or htr.pos
+			local along = (h_pos.x - mp.x) * bx + (h_pos.y - mp.y) * by
+			local side = (h_pos.x - mp.x) * px + (h_pos.y - mp.y) * py
+			local rel_along = along - base_len
+			if along > 0 and rel_along >= -120 and rel_along <= 900 and math.abs(side) <= 250 then
+				cands[#cands + 1] = { pos = h_pos, along = along, side = side }
+				if side > 10 then
+					left_cnt = left_cnt + 1
+				elseif side < -10 then
+					right_cnt = right_cnt + 1
+				end
+			end
+		end
+	end
+
+	if #cands == 0 then
+		return base_pred, false
+	end
+
+	local ref_z = H.ground_z(base_pred.x, base_pred.y, mp.z)
+	local cliff_ahead = H.scan_dir_cliff(base_pred, ref_z, bx, by, 260, 60).has_cliff
+
+	local function eval_corridor(ux, uy, allow_ext)
+		local ppx, ppy = -uy, ux
+		local hits = 1 -- locked target
+		local max_t = base_len
+		local base_reach_limit = base_len + 95
+
+		-- Pass 1: determine achievable extension along (ux, uy) if not cliff_ahead
+		local ext_end = base_len
+		if allow_ext then
+			for i = 1, #cands do
+				local cp = cands[i].pos
+				local ct = (cp.x - mp.x) * ux + (cp.y - mp.y) * uy
+				local cperp = math.abs((cp.x - mp.x) * ppx + (cp.y - mp.y) * ppy)
+				if ct >= -60 and ct <= 1900 and cperp <= corr_r then
+					if ct > max_t then
+						max_t = ct
+					end
+				end
+			end
+			if max_t > base_len then
+				ext_end = math.min(1900, math.max(base_len, max_t + 230))
+			end
+		end
+
+		local reach_limit = allow_ext and math.max(base_reach_limit, ext_end) or base_reach_limit
+		for i = 1, #cands do
+			local cp = cands[i].pos
+			local ct = (cp.x - mp.x) * ux + (cp.y - mp.y) * uy
+			local cperp = math.abs((cp.x - mp.x) * ppx + (cp.y - mp.y) * ppy)
+			if ct >= -60 and ct <= reach_limit and cperp <= corr_r then
+				hits = hits + 1
+			end
+		end
+		return hits, ext_end
+	end
+
+	-- Baseline hits on original line (without extension or sideways shift)
+	local orig_hits = eval_corridor(bx, by, false)
+
+	local best_hits = orig_hits
+	local best_ux, best_uy = bx, by
+	local best_end = base_len
+
+	-- Try unshifted (allows forward extension without unnecessary sideways wobble)
+	if not cliff_ahead then
+		local h0, end0 = eval_corridor(bx, by, true)
+		if h0 > best_hits then
+			best_hits = h0
+			best_ux, best_uy = bx, by
+			best_end = end0
+		end
+	end
+
+	-- Try sideways shift toward the side with more heroes (hard rule: locked target stays <= 120u from new line)
+	local max_shift = (ui.onslaught_multi_shift and ui.onslaught_multi_shift:Get()) or 80
+	if max_shift >= 5 then
+		local try_signs = {}
+		if left_cnt > right_cnt then
+			try_signs = { 1 }
+		elseif right_cnt > left_cnt then
+			try_signs = { -1 }
+		else
+			try_signs = { 1, -1 }
+		end
+		for _, sign in ipairs(try_signs) do
+			local try_s = sign * max_shift
+			while math.abs(try_s) >= 5 do
+				local end_x = mp.x + bx * base_len + px * try_s
+				local end_y = mp.y + by * base_len + py * try_s
+				local cx, cy, clen = H.norm2d(end_x - mp.x, end_y - mp.y)
+				if clen > 1 then
+					local lock_perp = math.abs((base_pred.x - mp.x) * (-cy) + (base_pred.y - mp.y) * cx)
+					local raw_ok = true
+					if raw_p then
+						local raw_base_perp = math.abs((raw_p.x - mp.x) * px + (raw_p.y - mp.y) * py)
+						if raw_base_perp <= 120 then
+							local raw_new_perp = math.abs((raw_p.x - mp.x) * (-cy) + (raw_p.y - mp.y) * cx)
+							if raw_new_perp > 120 then raw_ok = false end
+						end
+					end
+					if lock_perp <= 120 and raw_ok then
+						local hs, ends = eval_corridor(cx, cy, not cliff_ahead)
+						if hs > best_hits then
+							best_hits = hs
+							best_ux, best_uy = cx, cy
+							best_end = ends
+						end
+						break
+					end
+				end
+				try_s = try_s * 0.5
+			end
+		end
+	end
+
+	-- Change aim only if the number of corridor targets strictly increased
+	if best_hits <= orig_hits then
+		return base_pred, false
+	end
+
+	local aim_dist = is_charge and math.max(math.min(base_len, 180), best_end - 450) or best_end
+	local ax = mp.x + best_ux * aim_dist
+	local ay = mp.y + best_uy * aim_dist
+	return Vector(ax, ay, H.ground_z(ax, ay, base_pred.z)), true
 end
 
 function H.try_trample_boosters(me, target, dist, now, allow_windwaker)
@@ -3876,7 +4355,15 @@ function H.run_trample_orbit(me, target, tr, now, allow_cast_trample, allow_wind
 	end
 
 	if (now - (state.trample_last_move_at or 0)) >= 0.08 and H.queue_len() < 3 then
-		local wp = target and H.compute_trample_waypoint(me, mp, tp, tr_rad, now) or H.find_traversable_near(mp, tp, 200)
+		local mp_gz = H.ground_z(mp.x, mp.y, mp.z)
+		local cliff_pathfinding = ui.onslaught_cliffbrake and ui.onslaught_cliffbrake:Get() and target and tp
+			and math.abs(mp_gz - H.ground_z(tp.x, tp.y, tp.z)) >= 95
+		local wp = cliff_pathfinding and H.copy_vec(tp)
+			or (target and H.compute_trample_waypoint(me, mp, tp, tr_rad, now) or H.find_traversable_near(mp, tp, 200))
+		if wp and (not cliff_pathfinding) and ui.onslaught_cliffbrake and ui.onslaught_cliffbrake:Get()
+			and math.abs(mp_gz - H.ground_z(wp.x, wp.y, mp.z)) >= 95 and tp then
+			wp = H.copy_vec(tp)
+		end
 		if wp then
 			NPC.MoveTo(me, wp, false, false, false, false, K.ORDER_ID, false)
 			state.trample_last_move_at = now
@@ -3958,8 +4445,14 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		if raw_p then
 			local d_raw = H.dist2d(mp, raw_p)
 			local t_fly = d_raw / math.max(1, spd)
-			pred = H.predict_enemy_pos(tgt, math.min(0.9, t_fly * 0.85), now) or raw_p
-			pred = H.cluster_aim(me, tgt, pred, kb_r, 0.35)
+			local base_pred = H.predict_enemy_pos(tgt, math.min(0.9, t_fly * 0.85), now) or raw_p
+			local multi_used = false
+			if not state.combo_ult_q_active then
+				pred, multi_used = H.onslaught_multi_line_aim(me, mp, tgt, base_pred, raw_p, kb_r, spd, phase == "charge", now)
+			end
+			if not multi_used then
+				pred = H.cluster_aim(me, tgt, base_pred, kb_r, 0.35)
+			end
 		end
 	elseif esc_pos then
 		pred = H.copy_vec(esc_pos)
@@ -3972,25 +4465,32 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 	-- Safe Cancel if target became invulnerable / out of game during windup
 	if phase == "windup" and ui.onslaught_cancel_danger:Get() and tgt and ttr
 		and (ttr.invuln or ttr.out_of_game) and elapsed >= 0.12 then
-		local pl = Players.GetLocal()
-		if pl then
-			Player.PrepareUnitOrders(pl, Enum.UnitOrder.DOTA_UNIT_ORDER_STOP, nil, Vector(0, 0, 0), nil, Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY, me, false, false, false, true, K.ORDER_ID, false)
+		if H.issue_onslaught_stop(me) then
 			H.dbg("Onslaught: Safe cancel (target invuln/banished)")
 			return true
 		end
 	end
 
-	-- Instant frame-0 release for post-Pulverize chain-stun (bypasses min_charge, steering & dot wait)
+	if phase == "charge" and H.process_onslaught_cliffbrake(me, mp, fwd, kb_r, now) then
+		return true
+	end
+
+	if phase == "windup" then
+		H.check_onslaught_release_fuse(me, now, elapsed)
+	end
+
+	-- Post-Pulverize chain-stun release (respects release sub-ability 0.3s AbilityCooldown floor)
 	if phase == "windup" and state.combo_ult_q_active then
+		local rel_floor = H.get_onslaught_release_floor(me)
 		local raw_tp = (tgt and ttr) and H.target_pos(tgt, ttr) or nil
 		local dist_q = raw_tp and H.dist2d(mp, raw_tp) or 0
-		if dist_q <= math.max(340, reach + kb_r) then
+		if elapsed >= rel_floor and dist_q <= math.max(340, reach + kb_r) then
 			if (now - (state.onslaught_last_release_at or 0)) >= 0.12 then
 				local ok_rel, rel_ent = H.can_cast_action(me, "release", true)
 				if ok_rel and rel_ent and H.cast_order(me, "release", nil, nil, true) then
 					state.combo_ult_q_pending = false
 					state.combo_ult_q_queued = false
-					state.combo_ult_q_until = now + 0.22
+					state.combo_ult_q_until = now + 0.30
 					H.dbg(string.format("Chain-Stun Instant Release: t=%.2fs dist=%.0f", elapsed, dist_q))
 					return true
 				end
@@ -4001,7 +4501,11 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 
 	-- Steer during windup (70 deg/s) and active charge (50 deg/s)
 	if pred and ui.onslaught_steer:Get() and (now - (state.onslaught_last_steer_at or 0)) >= 0.06 and H.queue_len() < 3 then
-		local steer_pt = (phase == "charge") and H.extend2d(mp, pred, 450, fwd) or pred
+		local steer_src = pred
+		if phase == "charge" and state.onslaught_cliff_steer_offset and now <= (state.onslaught_cliff_steer_until or 0) then
+			steer_src = Vector(pred.x + state.onslaught_cliff_steer_offset.x, pred.y + state.onslaught_cliff_steer_offset.y, pred.z)
+		end
+		local steer_pt = (phase == "charge") and H.extend2d(mp, steer_src, 450, fwd) or steer_src
 		local same_steer = state.onslaught_last_steer_pos and H.dist2d(steer_pt, state.onslaught_last_steer_pos) < 35 and (now - (state.onslaught_last_steer_at or 0)) < 0.35
 		if not same_steer then
 			NPC.MoveTo(me, steer_pt, false, false, false, false, K.ORDER_ID, false)
@@ -4036,10 +4540,12 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 		local target_channeling = is_fog_aim or (ttr ~= nil and (ttr.channel_tp or ttr.channel_spell))
 		local target_hp = (tgt and Entity.IsEntity(tgt) and not (ttr and ttr.dormant)) and Entity.GetHealth(tgt) or 99999
 		local lethal = (tgt ~= nil) and (H.phys_damage_to(me, tgt, est_dmg, true) >= target_hp * 0.95)
-		local min_c = (ui.onslaught_min_charge and ui.onslaught_min_charge:Get()) or 0.45
+		local rel_floor = H.get_onslaught_release_floor(me)
+		local min_c = math.max((ui.onslaught_min_charge and ui.onslaught_min_charge:Get()) or 0.45, rel_floor)
 		local urgent = target_channeling or lethal
-		local chain_stun_hit = state.combo_ult_q_active and dist_p <= math.max(260, reach + kb_r - 20)
-			and (dist_p <= 130 or dot >= 0.80 or elapsed >= 0.12)
+		local chain_stun_hit = state.combo_ult_q_active and elapsed >= rel_floor
+			and dist_p <= math.max(260, reach + kb_r - 20)
+			and (dist_p <= 130 or dot >= 0.80 or elapsed >= rel_floor)
 
 		local guaranteed_reach = reach >= (dist_p + 95)
 		local should_release = false
@@ -4047,9 +4553,9 @@ function H.run_smart_onslaught(me, target, tr, now, is_escape, esc_pos)
 			should_release = true
 		elseif elapsed >= (cup_t - 0.16) then
 			should_release = true
-		elseif aligned and guaranteed_reach and (elapsed >= min_c or urgent or elapsed >= max_ct) then
+		elseif elapsed >= rel_floor and aligned and guaranteed_reach and (elapsed >= min_c or urgent or elapsed >= max_ct) then
 			should_release = true
-		elseif aligned and elapsed >= max_ct and dist_p <= (reach + kb_r) then
+		elseif elapsed >= rel_floor and aligned and elapsed >= max_ct and dist_p <= (reach + kb_r) then
 			should_release = true
 		end
 
@@ -4313,8 +4819,8 @@ function H.try_self_items(me, now, in_combo)
 				elseif id == "phase_boots" then
 					fire = (in_combo and nearby > 0 and closest_d <= 850) or H.is_trampling(me)
 				elseif id == "blade_mail" then
-					fire = (not NPC.HasModifier(me, "modifier_item_blade_mail_reflect"))
-						and ((in_combo and nearby > 0 and closest_d <= 750) or (nearby > 0 and (enemy_attacking_me or hp_pct <= bkb_hp_thr + 20)))
+					fire = ((not in_combo) or ui.combo_pre_blademail:Get())
+						and H.should_cast_blademail(me, mp, now)
 				elseif id == "lotus" then
 					fire = (silenced_or_rooted or ((in_combo or hp_pct <= bkb_hp_thr + 20) and nearby > 0))
 						and not NPC.HasModifier(me, "modifier_item_lotus_orb_active")
@@ -4750,6 +5256,112 @@ function H.scan_enemy_interrupts(u, tr)
 	return has_int, max_r
 end
 
+function H.target_has_ready_escape(target, tr, now)
+	if not target or not Entity.IsEntity(target) or not H.is_real_enemy_hero(target) then return false end
+	if tr and tr.esc_scan_at and now >= tr.esc_scan_at and (now - tr.esc_scan_at) < 0.08 then
+		return tr.has_ready_escape == true
+	end
+	local mana = NPC.GetMana(target) or 0
+	local silenced = tr and tr.silenced or NPC.IsSilenced(target)
+	local muted = NPC.HasState(target, Enum.ModifierState.MODIFIER_STATE_MUTED)
+	local ready = false
+
+	if not silenced then
+		for i = 0, 12 do
+			local ab = NPC.GetAbilityByIndex(target, i)
+			if ab and (Ability.GetLevel(ab) or 0) > 0 and Ability.IsActivated(ab) and not Ability.IsHidden(ab) then
+				local nm = Ability.GetName(ab)
+				if nm and K.SLIPPERY_ABILITIES[nm] then
+					local cd = Ability.GetCooldown(ab) or 0
+					local mc = Ability.GetManaCost(ab) or 0
+					if cd <= 0.35 and mana >= mc then
+						ready = true
+						break
+					end
+				end
+			end
+		end
+	end
+
+	if (not ready) and (not muted) then
+		for _, slot in ipairs({ 0, 1, 2, 3, 4, 5, 16 }) do
+			local it = NPC.GetItemByIndex(target, slot)
+			if it and Item.IsItemEnabled(it) then
+				local iname = Ability.GetName(it)
+				if iname and K.SLIPPERY_ITEMS[iname] then
+					local cd = Ability.GetCooldown(it) or 0
+					local mc = Ability.GetManaCost(it) or 0
+					if cd <= 0.35 and mana >= mc then
+						ready = true
+						break
+					end
+				end
+			end
+		end
+	end
+
+	if tr then
+		tr.esc_scan_at = now
+		tr.has_ready_escape = ready
+	end
+	return ready
+end
+
+function H.pick_instant_slippery_control(me, target, tr, now)
+	if not ui.items_enable:Get() or not target or not tr or tr.dormant or tr.linken then
+		return nil, nil, 0
+	end
+	for _, menu_name in ipairs(ui.items:ListEnabled() or {}) do
+		local id, def = H.find_item_by_menu(menu_name)
+		if id and K.SLIPPERY_INSTANT_CTRL[id] and def and H.is_hud_item_enabled(id, "off") then
+			local ok, ent = H.can_cast_action(me, id, false)
+			if ok and ent and ((not tr.immune) or def.pierce)
+				and not H.shield_blocks_action(me, id, ent, def, target, tr, now) then
+				if not ((id == "orchid" or id == "bloodthorn")
+					and (NPC.HasModifier(target, "modifier_bloodthorn_debuff") or NPC.HasModifier(target, "modifier_orchid_malevolence_debuff"))) then
+					local r = H.spell_cast_range(me, ent, def, id)
+					return id, ent, r + 15
+				end
+			end
+		end
+	end
+	return nil, nil, 0
+end
+
+function H.eval_anti_slippery(me, target, tr, dist, blink_avail, blink_range, now)
+	if not (ui.combo_anti_slippery and ui.combo_anti_slippery:Get()) then return nil end
+	if not target or not tr or tr.dormant or tr.invuln or tr.out_of_game then return nil end
+
+	-- Automatic unlock conditions: threat gone, target stunned/silenced, W CD > 1.6s, target low HP
+	local w_ent = H.get_action_entity(me, "trample")
+	local w_cd = (w_ent and Ability.GetCooldown(w_ent)) or 0
+	if w_cd > 1.6 or H.hp_pct(target) <= 30 then
+		return nil
+	end
+	local in_cc_or_silence = tr.silenced or tr.stunned or tr.is_hex or tr.nightmared or tr.pulverized
+		or (((tr.hard_disable_end or 0) - now) > 0.15)
+		or (state.hex_flight and state.hex_flight.target == target and now < state.hex_flight.expire_at)
+	if in_cc_or_silence then
+		return nil
+	end
+	if not H.target_has_ready_escape(target, tr, now) then
+		return nil
+	end
+
+	-- State (A): instant 0s control (hex / abyssal / bloodthorn / orchid) reaches now or right after front Blink
+	local ctrl_id, ctrl_ent, ctrl_r = H.pick_instant_slippery_control(me, target, tr, now)
+	if ctrl_id and ctrl_ent then
+		local direct_reach = dist <= ctrl_r
+		local blink_reach = blink_avail and (dist <= (blink_range + math.max(0, ctrl_r - 95)))
+		if direct_reach or blink_reach then
+			return "control", ctrl_id, ctrl_ent, ctrl_r
+		end
+	end
+
+	-- State (B): no instant control -> front Blink + Trample, hold Q & Ult until unlocked
+	return "trample_wait", nil, nil, 0
+end
+
 function H.should_pre_bkb_for_ult(me, target, tr, center_pos, now)
 	if not ui.items_enable:Get() or not ui.combo_pre_bkb:Get() then return false end
 	if NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE)
@@ -4798,6 +5410,138 @@ function H.should_pre_bkb_for_ult(me, target, tr, center_pos, now)
 	return false
 end
 
+function H.get_recent_soul_ring_at(me, now)
+	local best_t = state.last_soul_ring_at or -99
+	local sr = NPC.GetItem(me, "item_soul_ring")
+	if sr and Ability.SecondsSinceLastUse then
+		local used = Ability.SecondsSinceLastUse(sr) or -1
+		if used >= 0 and used <= 1.0 then
+			local t = now - used
+			if t > best_t then best_t = t end
+		end
+	end
+	local mods = NPC.GetModifiers(me)
+	if mods then
+		for i = 1, #mods do
+			local m = mods[i]
+			if Modifier.GetName(m) == "modifier_item_soul_ring_buff" and Modifier.GetCreationTime then
+				local ct = Modifier.GetCreationTime(m) or 0
+				if ct > 0 and ct <= now and ct > best_t then
+					best_t = ct
+				end
+			end
+		end
+	end
+	return best_t
+end
+
+function H.update_self_hp_history(me, now)
+	local hp_p = H.hp_pct(me)
+	local sr_t = H.get_recent_soul_ring_at(me, now)
+	local hist = state.self_hp_hist
+	if type(hist) ~= "table" then
+		hist = {}
+		state.self_hp_hist = hist
+	end
+	if sr_t > (state.soul_ring_rebased_at or -99) and (now - sr_t) <= 0.30 then
+		for i = 1, #hist do
+			if hist[i].t <= (sr_t + 0.05) and hist[i].hp > hp_p then
+				hist[i].hp = hp_p
+			end
+		end
+		state.soul_ring_rebased_at = sr_t
+	end
+	if #hist == 0 or (now - hist[#hist].t) >= 0.03 then
+		hist[#hist + 1] = { t = now, hp = hp_p }
+	end
+	while #hist > 0 and (now - hist[1].t) > 0.62 do
+		table.remove(hist, 1)
+	end
+end
+
+function H.should_cast_blademail(me, center_pos, now)
+	if not me or NPC.HasModifier(me, "modifier_item_blade_mail_reflect") then
+		return false
+	end
+	local sr_t = H.get_recent_soul_ring_at(me, now)
+	if sr_t > 0 and (now - sr_t) >= 0 and (now - sr_t) < 0.20 then
+		return false
+	end
+	local cpos = center_pos or Entity.GetAbsOrigin(me)
+	if not cpos then return false end
+
+	local has_free_enemy = false
+	local direct_threat = false
+	for h, etr in pairs(state.enemies) do
+		if H.is_real_enemy_hero(h) and etr.alive and not etr.dormant and etr.pos
+			and not etr.invuln and not etr.out_of_game then
+			local free = (not etr.stunned) and (not etr.is_hex)
+				and ((etr.hard_disable_end or 0) <= now)
+				and (not etr.rooted) and (not H.is_leashed(h))
+				and ((etr.cc_end or 0) <= now)
+				and ((etr.cyclone_end or 0) <= now)
+				and (not etr.nightmared) and (not etr.pulverized)
+			if free then
+				local hd = H.dist2d(cpos, etr.pos)
+				if hd <= 950 then
+					has_free_enemy = true
+				end
+				if hd <= 700 and not direct_threat then
+					if state.enemy_atk_on_me and (now - (state.enemy_atk_on_me[h] or -99)) <= 0.45 then
+						direct_threat = true
+					elseif NPC.IsAttacking(h) then
+						local h_fwd = H.get_forward(h)
+						if not h_fwd or hd <= 160 then
+							direct_threat = true
+						else
+							local tx, ty, tlen = H.norm2d(cpos.x - etr.pos.x, cpos.y - etr.pos.y)
+							if tlen > 1 and (h_fwd.x * tx + h_fwd.y * ty) >= 0.45 then
+								direct_threat = true
+							end
+						end
+					elseif etr.channel_spell then
+						direct_threat = true
+					elseif Ability.IsInAbilityPhase then
+						for i = 0, 10 do
+							local ab = NPC.GetAbilityByIndex(h, i)
+							if ab and Ability.IsInAbilityPhase(ab) then
+								local ab_nm = Ability.GetName(ab) or ""
+								if not K.TP_CHANNEL_ABILITIES[ab_nm] then
+									direct_threat = true
+									break
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+
+	if not has_free_enemy then
+		return false
+	end
+
+	local cur_hp = H.hp_pct(me)
+	if direct_threat or cur_hp <= 60 then
+		return true
+	end
+
+	local hist = state.self_hp_hist
+	if type(hist) == "table" and #hist > 0 then
+		local max_hp = cur_hp
+		for i = 1, #hist do
+			if (now - hist[i].t) <= 0.60 and hist[i].hp > max_hp then
+				max_hp = hist[i].hp
+			end
+		end
+		if (max_hp - cur_hp) >= 8.0 then
+			return true
+		end
+	end
+	return false
+end
+
 function H.control_units(me, target, now)
 	if not ui.unit_control:Get() or not ui.unit_attack:Get() or not target then return end
 	if now - (state.last_unit_order_at or 0) < 0.30 or H.queue_len() >= 2 then return end
@@ -4833,21 +5577,26 @@ end
 function H.run_combo(me, target, now)
 	local tr = target and state.enemies[target] or nil
 
-	-- Immediate post-Pulverize chain-stun release as soon as Onslaught Release activates (0ms wait)
-	if (state.combo_ult_q_active or state.combo_ult_q_queued) and (not H.is_pulverizing(me)) then
-		local ok_rel, rel_ent = H.can_cast_action(me, "release", true)
-		if ok_rel and rel_ent and (not Ability.IsHidden(rel_ent)) then
-			local mp_r = Entity.GetAbsOrigin(me)
-			local tp_r = (target and tr) and H.target_pos(target, tr) or nil
-			if (not mp_r) or (not tp_r) or H.dist2d(mp_r, tp_r) <= 340 then
-				if H.cast_order(me, "release", nil, nil, true) then
-					state.pending_cast = nil
-					state.combo_ult_q_pending = false
-					state.combo_ult_q_queued = false
-					state.combo_ult_q_active = true
-					state.combo_ult_q_until = now + 0.22
-					H.dbg("Combo Ult Chain-Stun: Instant Release")
-					return
+	-- Post-Pulverize chain-stun release once windup passes release sub-ability 0.3s AbilityCooldown floor
+	if (state.combo_ult_q_active or state.combo_ult_q_queued) and (not H.is_pulverizing(me))
+		and H.get_onslaught_phase(me) == "windup" then
+		local elapsed_r = H.get_onslaught_reach(me, now)
+		if elapsed_r >= H.get_onslaught_release_floor(me) then
+			H.check_onslaught_release_fuse(me, now, elapsed_r)
+			local ok_rel, rel_ent = H.can_cast_action(me, "release", true)
+			if ok_rel and rel_ent and (not Ability.IsHidden(rel_ent)) then
+				local mp_r = Entity.GetAbsOrigin(me)
+				local tp_r = (target and tr) and H.target_pos(target, tr) or nil
+				if (not mp_r) or (not tp_r) or H.dist2d(mp_r, tp_r) <= 340 then
+					if H.cast_order(me, "release", nil, nil, true) then
+						state.pending_cast = nil
+						state.combo_ult_q_pending = false
+						state.combo_ult_q_queued = false
+						state.combo_ult_q_active = true
+						state.combo_ult_q_until = now + 0.30
+						H.dbg(string.format("Combo Ult Chain-Stun: Release (t=%.2fs)", elapsed_r))
+						return
+					end
 				end
 			end
 		end
@@ -5007,9 +5756,28 @@ function H.run_combo(me, target, now)
 		end
 	end
 
-	-- Keep defensive & speed items active in combat (skip pre-ult BKB/Blade Mail overlap before engaging if already handled by pre-ult step)
-	H.try_self_items(me, now, true)
-	H.try_neutral_saves(me, true, now)
+	local ok_ult, ult_ent = false, nil
+	if ui.combo_abilities:Get(K.SPELLS.pulverize.menu) and not H.ult_blocked_by_trample(me) then
+		ok_ult, ult_ent = H.can_cast_action(me, "pulverize", false)
+	end
+	local ult_range = ok_ult and ult_ent and H.spell_cast_range(me, ult_ent, K.SPELLS.pulverize, "pulverize") or 200
+	local ult_allowed_target = ok_ult and ((not tr.immune) or ui.combo_bkb_pierce_ult:Get())
+
+	local opener_onslaught = state.combo_force_q_opener or (ui.combo_opener and ui.combo_opener:Get() == 1)
+	local blink_mode = ui.combo_blink_mode:Get() -- 0=Off, 1=Engage, 2=Smart
+	local ok_blink, blink_ent = H.is_blink_ready(me)
+	local blink_avail = (ok_blink == true) and (blink_ent ~= nil) and (blink_mode > 0)
+	local blink_range = blink_avail and H.get_blink_max_range(me, blink_ent) or 0
+	local blink_can_reach = blink_avail and (dist <= (blink_range + ult_range + 220))
+
+	local slip_mode, slip_ctrl_id, slip_ctrl_ent, slip_ctrl_r = H.eval_anti_slippery(me, target, tr, dist, blink_avail, blink_range, now)
+	local slip_hold_qr = (slip_mode ~= nil)
+
+	-- Keep defensive & speed items active in combat (in State A instant control goes first; slow blade_mail/shiva/force yield)
+	if slip_mode ~= "control" then
+		H.try_self_items(me, now, true)
+		H.try_neutral_saves(me, true, now)
+	end
 
 	-- Smart Uproar (stack burst / Aghanim Break / pre-combo steroid)
 	if ui.combo_abilities:Get(K.SPELLS.uproar.menu) then
@@ -5020,6 +5788,16 @@ function H.run_combo(me, target, now)
 	if tr.invuln or tr.out_of_game then
 		H.try_attack_or_move(me, target, tr, now)
 		return
+	end
+
+	-- State (A): fire instant 0s control (hex / abyssal / bloodthorn / orchid) immediately if in range before slow items
+	if slip_mode == "control" and slip_ctrl_id and dist <= slip_ctrl_r then
+		local sent, sent_ent = H.cast_order(me, slip_ctrl_id, target, tp, true)
+		if sent then
+			H.begin_pending_cast(me, slip_ctrl_id, sent_ent, target, tp, now)
+			H.dbg("Combo Anti-Slippery Control: " .. slip_ctrl_id)
+			return
+		end
 	end
 
 	-- 2c. Activate Trample right after Pulverize finishes (or right after post-ult Onslaught stun extend finishes)
@@ -5042,20 +5820,6 @@ function H.run_combo(me, target, now)
 		end
 	end
 
-	local ok_ult, ult_ent = false, nil
-	if ui.combo_abilities:Get(K.SPELLS.pulverize.menu) and not H.ult_blocked_by_trample(me) then
-		ok_ult, ult_ent = H.can_cast_action(me, "pulverize", false)
-	end
-	local ult_range = ok_ult and ult_ent and H.spell_cast_range(me, ult_ent, K.SPELLS.pulverize, "pulverize") or 200
-	local ult_allowed_target = ok_ult and ((not tr.immune) or ui.combo_bkb_pierce_ult:Get())
-
-	local opener_onslaught = state.combo_force_q_opener or (ui.combo_opener and ui.combo_opener:Get() == 1)
-	local blink_mode = ui.combo_blink_mode:Get() -- 0=Off, 1=Engage, 2=Smart
-	local ok_blink, blink_ent = H.is_blink_ready(me)
-	local blink_avail = (ok_blink == true) and (blink_ent ~= nil) and (blink_mode > 0)
-	local blink_range = blink_avail and H.get_blink_max_range(me, blink_ent) or 0
-	local blink_can_reach = blink_avail and (dist <= (blink_range + ult_range + 220))
-
 	-- 3. Gap-Close A: Onslaught (Q)
 	--    Pulverize First (default): saves Q for post-ult chain stun when Blink/Ult can reach; uses Q as engage only if Blink can't reach or Pulverize is on CD.
 	--    Onslaught First: checks Q before Blink to initiate with Onslaught first.
@@ -5063,7 +5827,7 @@ function H.run_combo(me, target, now)
 	local skip_ons_for_bkb_ult = ult_allowed_target and tr.immune and dist <= 450
 	local trampling_now = H.is_trampling(me)
 	local trample_q_allow = (not trampling_now) or ((not ult_allowed_target or ons_mode == 2) and dist >= 360)
-	if ons_mode > 0 and (not skip_ons_for_bkb_ult) and (not tr.immune) and ui.combo_abilities:Get(K.SPELLS.onslaught.menu)
+	if (not slip_hold_qr) and ons_mode > 0 and (not skip_ons_for_bkb_ult) and (not tr.immune) and ui.combo_abilities:Get(K.SPELLS.onslaught.menu)
 		and trample_q_allow and not tr.pulverized then
 		local ok_q, q_ent = H.can_cast_action(me, "onslaught", false)
 		if ok_q and q_ent then
@@ -5093,8 +5857,11 @@ function H.run_combo(me, target, now)
 				end
 			end
 			if want_q then
-				local pred = H.predict_enemy_pos(target, 0.35, now) or tp
-				pred = H.cluster_aim(me, target, pred, 190, 0.35) or pred
+				local base_pred = H.predict_enemy_pos(target, 0.35, now) or tp
+				local pred, multi_used = H.onslaught_multi_line_aim(me, mp, target, base_pred, tp, 190, 1200, false, now)
+				if not multi_used then
+					pred = H.cluster_aim(me, target, base_pred, 190, 0.35) or base_pred
+				end
 				local sent, sent_ent, used_pos = H.cast_order(me, "onslaught", nil, pred, true)
 				if sent then
 					H.begin_pending_cast(me, "onslaught", sent_ent, target, used_pos, now)
@@ -5108,13 +5875,15 @@ function H.run_combo(me, target, now)
 	-- 4. Gap-Close B: Blink Dagger / Overwhelming Blink (supports Edge Clamp, Cluster Offset & Smart mode)
 	if ok_blink and blink_ent and blink_mode > 0 then
 		local b_range = H.get_blink_max_range(me, blink_ent)
-		local smart_can_skip = (blink_mode == 2) and (not ok_ult) and (not H.can_cast_action(me, "trample", false)) and dist <= 520
-		local need_blink = (not smart_can_skip) and ((blink_mode == 1 and dist > 260) or (blink_mode == 2 and dist > 330))
+		local smart_can_skip = (blink_mode == 2) and (slip_mode ~= "control") and (not ok_ult) and (not H.can_cast_action(me, "trample", false)) and dist <= 520
+		local need_blink = (not smart_can_skip) and ((blink_mode == 1 and dist > 260) or (blink_mode == 2 and dist > 330) or (slip_mode == "control" and dist > slip_ctrl_r and dist > 180))
 		local max_engage_d = b_range + ult_range + 220
 		if need_blink and dist <= max_engage_d then
 			local pred = H.predict_enemy_pos(target, 0.12 + H.ping(), now) or tp
 			local desired = pred
-			if blink_mode == 2 and ui.aoe_cluster:Get() then
+			if slip_mode ~= nil then
+				desired = H.extend2d(pred, mp, 95)
+			elseif blink_mode == 2 and ui.aoe_cluster:Get() then
 				local cl = H.cluster_aim(me, target, pred, math.min(500, ult_range + 260), 0.45)
 				if cl and H.dist2d(cl, pred) <= (ult_range + 25) then
 					desired = cl
@@ -5127,7 +5896,7 @@ function H.run_combo(me, target, now)
 			end
 			local land_pt = H.find_traversable_near(mp, desired, b_range - 15)
 			if land_pt and H.dist2d(mp, land_pt) <= (b_range - 10) and H.dist2d(land_pt, pred) <= (ult_range + 260) then
-				if H.should_pre_bkb_for_ult(me, target, tr, land_pt, now) then
+				if slip_mode ~= "control" and H.should_pre_bkb_for_ult(me, target, tr, land_pt, now) then
 					local ok_bkb, bkb = H.can_cast_action(me, "bkb", false)
 					if ok_bkb and bkb then
 						H.cast_order(me, "bkb", nil, nil, true)
@@ -5136,7 +5905,7 @@ function H.run_combo(me, target, now)
 				local sent, sent_ent, used_pos = H.cast_order(me, "blink", nil, land_pt, true)
 				if sent then
 					H.begin_pending_cast(me, "blink", sent_ent, target, used_pos, now)
-					H.dbg("Combo Blink engage (mode=" .. tostring(blink_mode) .. ", d=" .. tostring(math.floor(dist)) .. ")")
+					H.dbg("Combo Blink engage (mode=" .. tostring(blink_mode) .. ", d=" .. tostring(math.floor(dist)) .. (slip_mode and (", slip=" .. slip_mode) or "") .. ")")
 					return
 				end
 			end
@@ -5144,7 +5913,7 @@ function H.run_combo(me, target, now)
 	end
 
 	-- 5. Harpoon pull before Onslaught/Pulverize when in mid-range (300..700u)
-	if ui.items_enable:Get() and H.is_hud_item_enabled("harpoon", "off") and dist >= 300 and dist <= 700
+	if slip_mode ~= "control" and ui.items_enable:Get() and H.is_hud_item_enabled("harpoon", "off") and dist >= 300 and dist <= 700
 		and not tr.immune and not tr.linken and not tr.lotus and not tr.dormant then
 		local ok_hp, hp_ent = H.can_cast_action(me, "harpoon", false)
 		if ok_hp and hp_ent then
@@ -5165,25 +5934,27 @@ function H.run_combo(me, target, now)
 	end
 
 	-- 7. Pre-Pulverize Offensive Control / Amps (Hex, Abyssal, Bloodthorn, Orchid, Shiva [if pre-shiva on], Veil, Nullifier)
-	local picked_id = H.pick_smart_item(me, target, dist, tr, now, true)
-	if picked_id then
-		local tgt_arg = (K.ITEMS[picked_id].target == "enemy") and target or nil
-		local pos_arg = (K.ITEMS[picked_id].target == "point") and (H.predict_enemy_pos(target, 0.15, now) or tp) or tp
-		if picked_id == "fallen_sky" and ui.aoe_cluster:Get() then
-			pos_arg = H.cluster_aim(me, target, pos_arg, 260, 0.45)
-		end
-		local sent, sent_ent, used_pos = H.cast_order(me, picked_id, tgt_arg, pos_arg, true)
-		if sent then
-			H.begin_pending_cast(me, picked_id, sent_ent, target, used_pos, now)
-			H.dbg("Combo Pre-Ult Item: " .. picked_id)
-			if not K.INSTANT_SELF_ITEMS[picked_id] then
-				return
+	if slip_mode ~= "control" then
+		local picked_id = H.pick_smart_item(me, target, dist, tr, now, true)
+		if picked_id then
+			local tgt_arg = (K.ITEMS[picked_id].target == "enemy") and target or nil
+			local pos_arg = (K.ITEMS[picked_id].target == "point") and (H.predict_enemy_pos(target, 0.15, now) or tp) or tp
+			if picked_id == "fallen_sky" and ui.aoe_cluster:Get() then
+				pos_arg = H.cluster_aim(me, target, pos_arg, 260, 0.45)
+			end
+			local sent, sent_ent, used_pos = H.cast_order(me, picked_id, tgt_arg, pos_arg, true)
+			if sent then
+				H.begin_pending_cast(me, picked_id, sent_ent, target, used_pos, now)
+				H.dbg("Combo Pre-Ult Item: " .. picked_id)
+				if not K.INSTANT_SELF_ITEMS[picked_id] then
+					return
+				end
 			end
 		end
 	end
 
 	-- 8. Pre-Pulverize Buffs + Pulverize! (Fires buffs 1 server tick BEFORE Pulverize so channel never drops them)
-	if ult_allowed_target and dist <= (ult_range + 45) and not tr.dormant and not tr.linken
+	if (not slip_hold_qr) and ult_allowed_target and dist <= (ult_range + 45) and not tr.dormant and not tr.linken
 		and not H.shield_blocks_action(me, "pulverize", ult_ent, K.SPELLS.pulverize, target, tr, now) then
 		local fired_pre = false
 		if H.should_pre_bkb_for_ult(me, target, tr, mp, now) then
@@ -5194,7 +5965,7 @@ function H.run_combo(me, target, now)
 			end
 		end
 		if ui.items_enable:Get() and ui.combo_pre_blademail:Get()
-			and not NPC.HasModifier(me, "modifier_item_blade_mail_reflect") then
+			and H.should_cast_blademail(me, mp, now) then
 			local ok_bm, bm_ent = H.can_cast_action(me, "blade_mail", false)
 			if ok_bm and bm_ent and H.cast_order(me, "blade_mail", nil, nil, true) then
 				H.dbg("Combo Pre-Pulverize Blade Mail")
@@ -5229,16 +6000,11 @@ function H.run_combo(me, target, now)
 			local t_est = min_t + (max_t - min_t) * H.clamp((dist - min_r) / math.max(1, max_r - min_r), 0, 1)
 			local pred_rt = H.predict_enemy_pos(target, 0.25 + t_est + H.ping(), now) or tp
 			local shifted = H.cluster_aim(me, target, pred_rt, imp_r, 0.40) or pred_rt
-			local d_rt = H.dist2d(mp, shifted)
+			local lo_r, hi_r, _, _, max_err = H.rock_throw_bounds(min_r, max_r, imp_r)
+			local aim, d_rt = H.clamp_rock_throw_aim(mp, shifted, min_r, max_r, imp_r)
 			local hard_rem = math.max(0, (tr.hard_disable_end or 0) - now)
-			if d_rt >= (min_r - imp_r + 50) and d_rt <= (max_r + imp_r - 50) and hard_rem <= (0.25 + t_est + 0.18) then
-				local aim = shifted
-				if d_rt < (min_r + 12) then
-					aim = H.extend2d(mp, shifted, min_r + 12)
-				elseif d_rt > (max_r - 12) then
-					aim = H.extend2d(mp, shifted, max_r - 12)
-				end
-				if H.dist2d(aim, pred_rt) <= (imp_r - 35) then
+			if d_rt >= lo_r and d_rt <= hi_r and hard_rem <= (0.25 + t_est + 0.18) then
+				if H.dist2d(aim, pred_rt) <= max_err then
 					local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, aim, true)
 					if sent then
 						H.begin_pending_cast(me, "rock_throw", sent_ent, target, used_pos, now)
@@ -5251,18 +6017,20 @@ function H.run_combo(me, target, now)
 	end
 
 	-- 10. Secondary Offensive / Neutral Items
-	local sec_id = H.pick_smart_item(me, target, dist, tr, now, false)
-	if sec_id then
-		local tgt_arg = (K.ITEMS[sec_id].target == "enemy") and target or nil
-		local pos_arg = (K.ITEMS[sec_id].target == "point") and (H.predict_enemy_pos(target, 0.18, now) or tp) or tp
-		if sec_id == "fallen_sky" and ui.aoe_cluster:Get() then
-			pos_arg = H.cluster_aim(me, target, pos_arg, 260, 0.45)
-		end
-		local sent, sent_ent, used_pos = H.cast_order(me, sec_id, tgt_arg, pos_arg, true)
-		if sent then
-			H.begin_pending_cast(me, sec_id, sent_ent, target, used_pos, now)
-			H.dbg("Combo Item: " .. sec_id)
-			if not K.INSTANT_SELF_ITEMS[sec_id] then return end
+	if slip_mode ~= "control" then
+		local sec_id = H.pick_smart_item(me, target, dist, tr, now, false)
+		if sec_id then
+			local tgt_arg = (K.ITEMS[sec_id].target == "enemy") and target or nil
+			local pos_arg = (K.ITEMS[sec_id].target == "point") and (H.predict_enemy_pos(target, 0.18, now) or tp) or tp
+			if sec_id == "fallen_sky" and ui.aoe_cluster:Get() then
+				pos_arg = H.cluster_aim(me, target, pos_arg, 260, 0.45)
+			end
+			local sent, sent_ent, used_pos = H.cast_order(me, sec_id, tgt_arg, pos_arg, true)
+			if sent then
+				H.begin_pending_cast(me, sec_id, sent_ent, target, used_pos, now)
+				H.dbg("Combo Item: " .. sec_id)
+				if not K.INSTANT_SELF_ITEMS[sec_id] then return end
+			end
 		end
 	end
 
@@ -5277,7 +6045,7 @@ function H.run_combo(me, target, now)
 
 	-- 12. Trample + 140u Step-Distance Orbit Abuse
 	-- If Pulverize is ready and Trample blocks it (trample_no_ult), or post-ult Onslaught is pending/active, hold Trample so combo runs Ult -> Onslaught -> Trample
-	local hold_trample_for_ult = ok_ult and ui.trample_no_ult:Get() and ult_allowed_target
+	local hold_trample_for_ult = (not slip_hold_qr) and ok_ult and ui.trample_no_ult:Get() and ult_allowed_target
 		and not tr.dormant and not tr.invuln and not tr.out_of_game and not tr.linken
 		and not H.shield_blocks_action(me, "pulverize", ult_ent, K.SPELLS.pulverize, target, tr, now)
 	local hold_trample_for_q = state.combo_ult_q_pending or state.combo_ult_q_active or state.combo_ult_q_queued
@@ -5291,8 +6059,116 @@ function H.run_combo(me, target, now)
 		end
 	end
 
-	-- 13. Fallback Melee Attack / Chase
+	-- 13. Pullback on Cooldown -> Fallback Melee Attack / Chase
+	if (not hold_trample_for_q) and (not state.combo_post_ult_trample)
+		and H.try_combo_pullback(me, target, tr, mp, tp, dist, now) then
+		return
+	end
 	H.try_attack_or_move(me, target, tr, now)
+end
+
+function H.is_point_under_enemy_tower(me, pt)
+	if not me or not pt or not Towers or type(Towers.GetAll) ~= "function" then return false end
+	for _, tw in ipairs(Towers.GetAll() or {}) do
+		if tw and Entity.IsEntity(tw) and Entity.IsAlive(tw) and not Entity.IsSameTeam(me, tw) then
+			local twp = Entity.GetAbsOrigin(tw)
+			if twp and H.dist2d(pt, twp) <= 860 then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+function H.try_combo_pullback(me, target, tr, mp, tp, dist, now)
+	if not (ui.combo_pullback and ui.combo_pullback:Get()) or not target or not tr or not mp or not tp then
+		state.pullback_active = false
+		return false
+	end
+	if H.is_pulverizing(me) or H.get_onslaught_phase(me) ~= nil or H.is_trampling(me) then
+		state.pullback_active = false
+		return false
+	end
+	if H.is_blink_ready(me) then
+		state.pullback_active = false
+		return false
+	end
+
+	for _, id in ipairs({ "pulverize", "onslaught", "trample" }) do
+		local ab = H.get_action_entity(me, id)
+		if (not ab) or Ability.GetLevel(ab) <= 0 or (Ability.GetCooldown(ab) or 0) <= 1.0 then
+			state.pullback_active = false
+			return false
+		end
+	end
+
+	if H.hp_pct(target) <= 30 or H.can_burst_kill_now(me, target, tr) then
+		state.pullback_active = false
+		return false
+	end
+	local atk_r = (NPC.GetAttackRange(me) or 150) + (NPC.GetAttackRangeBonus(me) or 0)
+	local me_dmg = (NPC.GetTrueDamage and NPC.GetTrueDamage(me)) or (NPC.GetMinDamage and NPC.GetMinDamage(me)) or 70
+	if dist <= (atk_r + 140) and Entity.GetHealth(target) <= H.phys_damage_to(me, target, me_dmg * 2.0, false) then
+		state.pullback_active = false
+		return false
+	end
+
+	-- Respect manual orders / S key immediately (1.5s window) without letting fallback attack overwrite
+	if now < (state.pullback_manual_until or 0) then
+		state.pullback_active = false
+		return true
+	end
+
+	state.pullback_active = true
+	if dist >= 660 then
+		return true
+	end
+
+	if (now - (state.pullback_last_move_at or 0)) < 0.12 or H.queue_len() >= 3 then
+		return true
+	end
+
+	local fpos = H.get_fountain_pos(me)
+	local fwd = H.get_forward(me) or Vector(1, 0, 0)
+	local ax, ay, alen = H.norm2d(mp.x - tp.x, mp.y - tp.y)
+	if alen < 5 then
+		ax, ay = -fwd.x, -fwd.y
+	end
+	local fx, fy, flen = H.norm2d(fpos.x - mp.x, fpos.y - mp.y)
+	if flen < 5 then
+		fx, fy = ax, ay
+	end
+
+	local step_d = H.clamp(700 - dist, 280, 700)
+	local function build_retreat(w_away, w_fount)
+		local bx, by, blen = H.norm2d(ax * w_away + fx * w_fount, ay * w_away + fy * w_fount)
+		if blen < 0.01 then bx, by = ax, ay end
+		local raw = Vector(mp.x + bx * step_d, mp.y + by * step_d, H.ground_z(mp.x + bx * step_d, mp.y + by * step_d, mp.z))
+		if H.dist2d(raw, tp) < 500 then
+			raw = H.extend2d(tp, raw, 700)
+		end
+		return H.find_traversable_near(mp, raw, 760)
+	end
+
+	local dst = build_retreat(0.55, 0.45)
+	if dst and H.is_point_under_enemy_tower(me, dst) and not H.is_point_under_enemy_tower(me, mp) then
+		local alt_fount = build_retreat(0.20, 0.80)
+		if alt_fount and H.dist2d(alt_fount, tp) >= 500 and not H.is_point_under_enemy_tower(me, alt_fount) then
+			dst = alt_fount
+		else
+			local alt_away = build_retreat(1.0, 0.0)
+			if alt_away and H.dist2d(alt_away, tp) >= 500 and not H.is_point_under_enemy_tower(me, alt_away) then
+				dst = alt_away
+			end
+		end
+	end
+
+	if dst and H.dist2d(dst, tp) >= 500 then
+		NPC.MoveTo(me, dst, false, false, false, false, K.ORDER_ID, false)
+		state.pullback_last_move_at = now
+		state.last_move_at = now
+	end
+	return true
 end
 
 -- ============================================================================
@@ -5739,13 +6615,10 @@ function H.run_auto_interrupt(me, now)
 				local ok, rt = H.can_cast_action(me, "rock_throw", false)
 				if ok and rt then
 					local min_r, max_r, imp_r, min_t, max_t = H.get_rock_stats(me, rt)
-					if dist >= (min_r - imp_r + 45) and dist <= (max_r + imp_r - 45) then
-						local aim = tr_t.pos
-						local throw_d = H.clamp(dist, min_r + 12, max_r - 12)
-						if dist < (min_r + 12) or dist > (max_r - 12) then
-							aim = H.extend2d(mp, tr_t.pos, throw_d)
-						end
-						if H.dist2d(aim, tr_t.pos) <= (imp_r - 35) then
+					local lo_r, hi_r = H.rock_throw_bounds(min_r, max_r, imp_r)
+					if dist >= lo_r and dist <= hi_r then
+						local aim, _, in_splash, throw_d = H.clamp_rock_throw_aim(mp, tr_t.pos, min_r, max_r, imp_r)
+						if in_splash then
 							local t_est = min_t + (max_t - min_t) * H.clamp((throw_d - min_r) / math.max(1, max_r - min_r), 0, 1)
 							local tp_ok = (not target_is_tp) or (not tr_t.tp_rem) or tr_t.tp_rem <= 0 or tr_t.tp_rem >= (0.25 + t_est + ping + 0.05)
 							if tp_ok then
@@ -5839,7 +6712,8 @@ function H.can_burst_kill_now(me, target, tr)
 		local ok_rt, rt = H.can_cast_action(me, "rock_throw", false)
 		if ok_rt and rt then
 			local min_r, max_r, imp_r, _, _, raw_rt = H.get_rock_stats(me, rt)
-			if dist >= (min_r - imp_r + 50) and dist <= (max_r + imp_r - 50) then
+			local lo_r, hi_r = H.rock_throw_bounds(min_r, max_r, imp_r)
+			if dist >= lo_r and dist <= hi_r then
 				total = total + H.phys_damage_to(me, target, raw_rt, true)
 			end
 		end
@@ -5895,22 +6769,15 @@ function H.run_auto_ks(me, now)
 						local ok, rt = H.can_cast_action(me, "rock_throw", false)
 						if ok and rt then
 							local min_r, max_r, imp_r, min_t, max_t, raw_rt = H.get_rock_stats(me, rt)
+							local lo_r, hi_r = H.rock_throw_bounds(min_r, max_r, imp_r)
 							local t_est = min_t + (max_t - min_t) * H.clamp((dist - min_r) / math.max(1, max_r - min_r), 0, 1)
 							local lead_t = 0.25 + t_est + ping
 							if H.phys_damage_to(me, h, raw_rt, true) >= (hp + regen * lead_t + 8) then
 								local pred = H.predict_enemy_pos(h, lead_t, now) or tr.pos
-								local pd = H.dist2d(mp, pred)
-								if pd >= (min_r - imp_r + 50) and pd <= (max_r + imp_r - 50) then
-									local aim = pred
-									if pd < (min_r + 12) then
-										aim = H.extend2d(mp, pred, min_r + 12)
-									elseif pd > (max_r - 12) then
-										aim = H.extend2d(mp, pred, max_r - 12)
-									end
-									if H.dist2d(aim, pred) <= (imp_r - 40) then
-										local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, aim, true)
-										if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "rock_throw", sent_ent, h, used_pos, now); return true end
-									end
+								local aim, pd, in_splash = H.clamp_rock_throw_aim(mp, pred, min_r, max_r, imp_r)
+								if pd >= lo_r and pd <= hi_r and in_splash then
+									local sent, sent_ent, used_pos = H.cast_order(me, "rock_throw", nil, aim, true)
+									if sent then H.mark_auto_order_tick(); H.begin_pending_cast(me, "rock_throw", sent_ent, h, used_pos, now); return true end
 								end
 							end
 						end
@@ -6520,6 +7387,8 @@ function H.reset_state()
 	state.onslaught_last_steer_at = 0
 	state.onslaught_last_steer_pos = nil
 	state.onslaught_last_release_at = 0
+	state.onslaught_release_try_at = 0
+	H.clear_onslaught_cliff_state()
 	state.last_bind_hero_ok = nil
 	state.combo_ult_channel = false
 	state.combo_ult_chan_at = 0
@@ -6550,6 +7419,13 @@ function H.reset_state()
 	state.trample_phase_at = 0
 	state.trample_ww_at = 0
 	state.uproar_last_cast_at = 0
+	state.self_hp_hist = {}
+	state.last_soul_ring_at = -99
+	state.soul_ring_rebased_at = -99
+	state.enemy_atk_on_me = {}
+	state.pullback_active = false
+	state.pullback_last_move_at = 0
+	state.pullback_manual_until = 0
 	state.pulverize_started_at = 0
 	state.pulverize_ended_at = 0
 	state.rock_throw_last_at = 0
@@ -7872,6 +8748,9 @@ function script.OnUpdate()
 		state.onslaught_auto_target = nil
 		state.onslaught_auto_pos = nil
 		state.onslaught_auto_until = 0
+		state.self_hp_hist = {}
+		state.enemy_atk_on_me = {}
+		state.last_soul_ring_at = -99
 		state.was_in_combo = false
 		state.was_in_escape = false
 		return
@@ -7888,6 +8767,7 @@ function script.OnUpdate()
 	state.last_game_time = now
 
 	H.update_enemies(me, now)
+	H.update_self_hp_history(me, now)
 	H.update_onslaught_tracker(me, now)
 	if state.combo_ult_q_active and (not state.combo_ult_q_queued) and (not state.combo_ult_q_pending)
 		and now > (state.combo_ult_q_until or 0)
@@ -7919,6 +8799,9 @@ function script.OnUpdate()
 		state.combo_ult_q_target = nil
 		state.combo_post_ult_trample = false
 		state.combo_force_q_opener = false
+		state.pullback_active = false
+		state.pullback_last_move_at = 0
+		state.pullback_manual_until = 0
 	end
 
 	if escape_down and not state.was_in_escape then
@@ -7948,7 +8831,11 @@ function script.OnUpdate()
 				local mp = Entity.GetAbsOrigin(me)
 				local tp = (target and tr) and H.target_pos(target, tr) or Input.GetWorldCursorPos()
 				if mp and tp then
-					local pred = (target and tr) and (H.predict_enemy_pos(target, 0.35, now) or tp) or tp
+					local base_pred = (target and tr) and (H.predict_enemy_pos(target, 0.35, now) or tp) or tp
+					local pred = base_pred
+					if target and tr then
+						pred = H.onslaught_multi_line_aim(me, mp, target, base_pred, tp, 190, 1200, false, now)
+					end
 					local sent, sent_ent, used_pos = H.cast_order(me, "onslaught", nil, pred, true)
 					if sent then H.begin_pending_cast(me, "onslaught", sent_ent, target, used_pos, now) end
 				end
@@ -8059,6 +8946,17 @@ function script.OnPrepareUnitOrders(data)
 		or ord == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET
 		or ord == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_NO_TARGET then
 		state.last_manual_t = now
+		state.pullback_manual_until = now + 1.50
+		if data.ability and Ability.GetName(data.ability) == "item_soul_ring" then
+			state.last_soul_ring_at = now
+		end
+	elseif ord == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_POSITION
+		or ord == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_TARGET
+		or ord == Enum.UnitOrder.DOTA_UNIT_ORDER_ATTACK_MOVE
+		or ord == Enum.UnitOrder.DOTA_UNIT_ORDER_ATTACK_TARGET
+		or ord == Enum.UnitOrder.DOTA_UNIT_ORDER_STOP
+		or (Enum.UnitOrder.DOTA_UNIT_ORDER_HOLD_POSITION and ord == Enum.UnitOrder.DOTA_UNIT_ORDER_HOLD_POSITION) then
+		state.pullback_manual_until = now + 1.50
 	end
 
 	-- Protect active Pulverize channel from accidental manual movement/attack clicks while holding Combo
@@ -8081,6 +8979,9 @@ function script.OnProjectile(data)
 		if (not state.last_atk_target) or H.same_entity(data.target, state.last_atk_target) or (not NPC.IsAttacking(me)) then
 			state.last_atk_launch_at = H.now()
 		end
+	elseif data.isAttack and H.same_entity(data.target, me) and data.source then
+		state.enemy_atk_on_me = state.enemy_atk_on_me or {}
+		state.enemy_atk_on_me[data.source] = H.now()
 	end
 end
 

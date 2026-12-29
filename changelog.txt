@@ -1,3 +1,22 @@
+[v1.2.9]
+ru:
+- Исправлен выпуск Onslaught после Pulverize: минимум заряда поднят до 0.36 с (выше собственного КД отмены 0.3 с) и добавлен предохранитель авто-повтора через 0.10 с при залипании в windup
+- Добавлен тормоз на обрывах (Cliff Brake) для Onslaught и перевод Trample на нативный поиск пути при перепаде высот >= 95
+- Добавлен режим «Анти-эскейп» (два состояния: мгновенный контроль спереди или старт с Trample с удержанием Q/R)
+- Добавлена геометрия линии мультихита Onslaught (удлинение до +230 и сдвиг до N юнитов с удержанием основной цели в пределах 120u)
+- Blade Mail перед Pulverize и в бою теперь прожимается по условию (свободный враг с угрозой/просадка HP/HP <= 60% и защита 0.2 с от Soul Ring)
+- Добавлен автоматический отход на перезарядке (Pullback) с возвратом управления по ручному клику или клавише S
+- Унифицированы проверки минимальной дистанции и сплеша Rock Throw (min_range 550)
+
+en:
+- Fixed post-Pulverize Onslaught Release getting swallowed in its 0.3s sub-ability cooldown (0.36s min charge floor + 0.10s stuck-windup retry fuse)
+- Added Onslaught Cliff Brake & downhill follow plus native Trample pathfinding across >= 95 elevation drops
+- Added two-state Anti-Slippery Heroes combo logic (instant 0s control after front Blink, or Trample opener holding Q/R until unlocked)
+- Added Onslaught Multi-Hit line geometry (up to +230 extension capped at 1900 and lateral shift keeping locked target within 120u)
+- Made Pre-Pulverize / combat Blade Mail conditional on real free-enemy threats or HP thresholds with a 0.2s Soul Ring exclusion window
+- Added Cooldown Pullback in Combo with instant 1.5s manual/Stop override
+- Unified Rock Throw minimum range (550) and splash tolerance checks across Combo, Auto Interrupt, Killable Indicator, and Auto KS
+
 [v1.2.8]
 ru:
 - Починен чейн-стан с талантом 25-го уровня на длительность Pulverize: Shift-очередь Onslaught ставится по старту канала (>= 0.25с после входа в ульт) и больше не зависит от расчёта остатка канала
