@@ -914,7 +914,7 @@ local K = {
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c",
 	ORDER_ID = "pbp_cast",
 	DB_KEY = "primal_beast_pro",
-	VERSION = "v1.3.2",
+	VERSION = "v1.3.3",
 	UPD_HEAD_API = "https://api.github.com/repos/ro33-it/Primal_Beast/git/ref/heads/main",
 	UPD_MIRRORS = {
 		{ name = "GitHub Raw", base = "https://raw.githubusercontent.com/ro33-it/Primal_Beast/", bust = true },
@@ -928,13 +928,22 @@ local K = {
 	UPD_CHECK_SEC = 300,
 	CHANGELOG = {
 		ru = {
-			"В функции «Onslaught после Pulverize» порог выпуска разгона снижен с 0.36 s до 0.10 s с авто-повтором каждые 0.07 s без переполнения очереди Humanizer",
+			"Убраны все защищённые обёртки вызовов (11 мест) с заменой на прямые вызовы API и явные проверки типов, методов и валидности сущностей",
 		},
 		en = {
-			"Lowered 'Onslaught after Pulverize' release threshold from 0.36 s to 0.10 s with queue-safe 0.07 s retry spacing",
+			"Removed all protected-call wrappers (11 call sites), replacing them with direct API calls and explicit type, method, and entity-validity guards",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.3.3",
+			ru = {
+				"Убраны все защищённые обёртки вызовов (11 мест) с заменой на прямые вызовы API и явные проверки типов, методов и валидности сущностей",
+			},
+			en = {
+				"Removed all protected-call wrappers (11 call sites), replacing them with direct API calls and explicit type, method, and entity-validity guards",
+			},
+		},
 		{
 			ver = "v1.3.2",
 			ru = {
@@ -2550,15 +2559,21 @@ function H.same_entity(a, b)
 end
 
 function H.has_behavior(ent, flag)
-	if not ent or not flag then return false end
-	local ok, raw = pcall(Ability.GetBehavior, ent)
-	if not ok or type(raw) ~= "number" then return false end
-	if bit and type(bit.band) == "function" then
-		local ok_b, res_b = pcall(bit.band, raw, flag)
-		if ok_b and type(res_b) == "number" then return res_b ~= 0 end
+	if not ent or type(flag) ~= "number" or not Ability or type(Ability.GetBehavior) ~= "function" then
+		return false
 	end
-	local ok2, res = pcall(function() return (raw & flag) ~= 0 end)
-	return ok2 and res == true
+	if Entity and type(Entity.IsAbility) == "function" and not Entity.IsAbility(ent) then
+		return false
+	end
+	local raw = Ability.GetBehavior(ent)
+	if type(raw) ~= "number" or raw ~= raw or raw == math.huge or raw == -math.huge then
+		return false
+	end
+	if bit and type(bit.band) == "function" then
+		local res_b = bit.band(raw, flag)
+		if type(res_b) == "number" then return res_b ~= 0 end
+	end
+	return (math.floor(raw) & math.floor(flag)) ~= 0
 end
 
 function H.is_order_for_me(me, data)
@@ -3458,15 +3473,25 @@ function H.is_target_type_allowed(unit)
 end
 
 local function decode_cc_bits(raw_es)
+	if type(raw_es) ~= "number" or raw_es ~= raw_es or raw_es == math.huge or raw_es == -math.huge
+		or not Enum or not Enum.ModifierState then
+		return false, false, false
+	end
+	local st_bit = Enum.ModifierState.MODIFIER_STATE_STUNNED
+	local hx_bit = Enum.ModifierState.MODIFIER_STATE_HEXED
+	local rt_bit = Enum.ModifierState.MODIFIER_STATE_ROOTED
+	if type(st_bit) ~= "number" or type(hx_bit) ~= "number" or type(rt_bit) ~= "number" then
+		return false, false, false
+	end
 	local n = math.floor(raw_es)
 	if bit and type(bit.band) == "function" and type(bit.rshift) == "function" then
-		return bit.band(bit.rshift(n, Enum.ModifierState.MODIFIER_STATE_STUNNED), 1) ~= 0,
-			bit.band(bit.rshift(n, Enum.ModifierState.MODIFIER_STATE_HEXED), 1) ~= 0,
-			bit.band(bit.rshift(n, Enum.ModifierState.MODIFIER_STATE_ROOTED), 1) ~= 0
+		return bit.band(bit.rshift(n, st_bit), 1) ~= 0,
+			bit.band(bit.rshift(n, hx_bit), 1) ~= 0,
+			bit.band(bit.rshift(n, rt_bit), 1) ~= 0
 	end
-	return ((n >> Enum.ModifierState.MODIFIER_STATE_STUNNED) & 1) ~= 0,
-		((n >> Enum.ModifierState.MODIFIER_STATE_HEXED) & 1) ~= 0,
-		((n >> Enum.ModifierState.MODIFIER_STATE_ROOTED) & 1) ~= 0
+	return ((n >> st_bit) & 1) ~= 0,
+		((n >> hx_bit) & 1) ~= 0,
+		((n >> rt_bit) & 1) ~= 0
 end
 
 function H.target_pos(unit, tr)
@@ -3589,14 +3614,12 @@ function H.update_enemies(me, now)
 						if mname == "modifier_black_king_bar_immune" and die_t > bkb_end then
 							bkb_end = die_t
 						end
-						local raw_es = Modifier.GetState(m)
+						local raw_es = Modifier.GetState and Modifier.GetState(m)
 						if type(raw_es) == "number" and raw_es ~= 0 then
-							local ok_st, m_stun, m_hex, m_root = pcall(decode_cc_bits, raw_es)
-							if ok_st then
-								if m_hex then is_hex = true end
-								if (m_stun or m_hex) and die_t > hard_end then hard_end = die_t end
-								if (m_stun or m_hex or m_root) and die_t > cc_end then cc_end = die_t end
-							end
+							local m_stun, m_hex, m_root = decode_cc_bits(raw_es)
+							if m_hex then is_hex = true end
+							if (m_stun or m_hex) and die_t > hard_end then hard_end = die_t end
+							if (m_stun or m_hex or m_root) and die_t > cc_end then cc_end = die_t end
 						end
 					end
 				end
@@ -3614,9 +3637,9 @@ function H.update_enemies(me, now)
 					lotus = true
 					reflect_end = math.max(reflect_end, now + 0.5)
 				end
-				if tr.immune and bkb_end <= now and NPC.GetStatesDuration then
-					local ok_sd, st_d = pcall(NPC.GetStatesDuration, u, K.IMMUNE_STATE_MAP)
-					if ok_sd and type(st_d) == "table" then
+				if tr.immune and bkb_end <= now and Entity.IsEntity(u) and type(NPC.GetStatesDuration) == "function" and K.IMMUNE_STATE_MAP then
+					local st_d = NPC.GetStatesDuration(u, K.IMMUNE_STATE_MAP)
+					if type(st_d) == "table" and Enum and Enum.ModifierState then
 						local d1 = st_d[Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE] or 0
 						local d2 = st_d[Enum.ModifierState.MODIFIER_STATE_MAGIC_IMMUNE] or 0
 						local max_imm = math.max(type(d1) == "number" and d1 or 0, type(d2) == "number" and d2 or 0)
@@ -6766,9 +6789,10 @@ function H.check_builtin_conflict()
 			or Menu.Find("Heroes", "Hero List", "Primal Beast", "Main Settings", "Main", "Enable")
 	end
 	local active = false
-	if state.builtin_pb_widget and type(state.builtin_pb_widget.Get) == "function" then
-		local ok_g, val = pcall(state.builtin_pb_widget.Get, state.builtin_pb_widget)
-		if ok_g and val == true then
+	local w = state.builtin_pb_widget
+	if w and type(w.Get) == "function" and (type(w.IsValid) ~= "function" or w:IsValid()) then
+		local val = w:Get()
+		if val == true then
 			active = true
 		end
 	end
@@ -7516,10 +7540,10 @@ function H.upd_validate_script(body, target_ver)
 		H.upd_log("Update validate failed: missing 'return script' at EOF")
 		return false
 	end
-	if type(load) == "function" then
-		local ok_p, chunk, lerr = pcall(load, body, "primal_beast_upd", "t")
-		if not ok_p or not chunk then
-			H.upd_log("Update validate failed: Lua syntax error: " .. tostring(lerr or chunk))
+	if type(load) == "function" and type(body) == "string" then
+		local chunk, lerr = load(body, "primal_beast_upd", "t")
+		if not chunk then
+			H.upd_log("Update validate failed: Lua syntax error: " .. tostring(lerr))
 			return false
 		end
 	end
@@ -9045,18 +9069,24 @@ end
 
 function H.migrate_tools_110()
 	if H.upd_kv_get("mig_pb_110", "") == "1" then return end
-	if ui.escape_items then
+	if ui.escape_items and type(ui.escape_items.Set) == "function" then
 		for _, id in ipairs({ "blink", "flicker", "psychic_headband", "idol_of_screeauk" }) do
-			if K.ITEMS[id] then pcall(ui.escape_items.Set, ui.escape_items, K.ITEMS[id].menu, true) end
+			if K.ITEMS[id] and K.ITEMS[id].menu then
+				ui.escape_items:Set(K.ITEMS[id].menu, true)
+			end
 		end
 	end
-	if ui.ks_tools then
-		pcall(ui.ks_tools.Set, ui.ks_tools, K.SPELLS.uproar.menu, true)
-		pcall(ui.ks_tools.Set, ui.ks_tools, K.SPELLS.pulverize.menu, true)
+	if ui.ks_tools and type(ui.ks_tools.Set) == "function" then
+		if K.SPELLS.uproar and K.SPELLS.uproar.menu then
+			ui.ks_tools:Set(K.SPELLS.uproar.menu, true)
+		end
+		if K.SPELLS.pulverize and K.SPELLS.pulverize.menu then
+			ui.ks_tools:Set(K.SPELLS.pulverize.menu, true)
+		end
 	end
 	H.upd_kv_set("mig_pb_110", "1")
 end
 
-pcall(H.migrate_tools_110)
+H.migrate_tools_110()
 
 return script

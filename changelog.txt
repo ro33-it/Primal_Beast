@@ -1,3 +1,10 @@
+[v1.3.3]
+ru:
+- Убраны все защищённые обёртки вызовов (11 мест) с заменой на прямые вызовы API и явные проверки типов, методов и валидности сущностей
+
+en:
+- Removed all protected-call wrappers (11 call sites), replacing them with direct API calls and explicit type, method, and entity-validity guards
+
 [v1.3.2]
 ru:
 - В функции «Onslaught после Pulverize» порог выпуска разгона снижен с 0.36 s до 0.10 s с авто-повтором каждые 0.07 s без переполнения очереди Humanizer
